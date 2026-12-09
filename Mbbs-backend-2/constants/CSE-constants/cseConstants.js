@@ -1,0 +1,29 @@
+"use strict";
+
+const ELIGIBILITY_STATUS = {
+    ELIGIBLE: "ELIGIBLE",
+    NEEDS_NEET: "NEEDS_NEET",
+    ACADEMIC_MISMATCH: "ACADEMIC_MISMATCH",
+    EXCEEDS_BUDGET: "EXCEEDS_BUDGET",
+    NOT_ELIGIBLE: "NOT_ELIGIBLE"
+};
+
+const QUESTION_TYPES = {
+    NUMBER: "number",
+    SELECT: "select",
+    BOOLEAN: "boolean",
+    RANGE: "range"
+};
+
+const SCORING_WEIGHTS = {
+    ACADEMIC_PCB: 0.35,
+    NEET_SCORE: 0.25,
+    BUDGET_FIT: 0.30,
+    WORLD_RANK: 0.10
+};
+
+module.exports = {
+    ELIGIBILITY_STATUS,
+    QUESTION_TYPES,
+    SCORING_WEIGHTS
+};

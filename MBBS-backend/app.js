@@ -1,0 +1,217 @@
+const express = require('express');
+const cors = require("cors");
+const helmet = require("helmet");
+const app = express();
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./swagger');
+const swaggerAuth = require('./middleware/swaggerAuth.middleware');
+const apiMetricsController = require('./controllers/apiMetricsController');
+const templateRouter = require("./routes/blog-routes/template.routes");
+const categoryRouter = require("./routes/blog-routes/category.routes");
+const tagRouter = require("./routes/blog-routes/tag.routes");
+const authorRouter = require("./routes/blog-routes/aurthor.routes");
+const blogRouter = require("./routes/blog-routes/blog.routes");
+const mediaRouter = require("./routes/blog-routes/media");
+const seoRouter = require("./routes/blog-routes/seo.routes");
+const {
+    publicReviewRouter,
+    adminReviewRouter
+} = require("./routes/blog-routes/review.routes");
+const searchRouter = require("./routes/blog-routes/search.routes");
+const analyticsRouter = require("./routes/blog-routes/analytics.routes");
+const pageRouter = require("./routes/blog-routes/page.routes");
+const { aiRouter } = require("./src/modules/ai");
+const ucatTestSessionRouter = require("./routes/ucat-routes/testSession.routes");
+const ucatPreviousYearRouter = require("./routes/ucat-routes/previousYear.routes");
+const ucatStreakRouter = require("./routes/ucat-routes/streak.routes");
+const ucatChatRouter = require("./routes/ucat-routes/chat.routes");
+const ucatZoneInsightRouter = require("./routes/ucat-routes/zoneInsight.routes");
+const ucatAdminRouter = require("./routes/ucat-routes/admin.routes");
+const {
+    apiLimiter,
+    mutationLimiter,
+    adminLimiter,
+    aiLimiter
+} = require("./middleware/rateLimit.middleware");
+const { rejectUnsafeRequestKeys } = require("./middleware/security.middleware");
+const {
+    authRouter,
+    platformAdminRouter,
+    testQuestionRouter,
+    previousYearQuestionRouter,
+    chatRouter,
+    studentActivityRouter,
+    userActivityRouter,
+    studentProfileRouter,
+    questionFeedbackRouter,
+    reviewCommentRouter,
+    notificationRouter,
+    testLeaderboardRouter,
+    authorFollowRouter,
+    blogEngagementRouter,
+    learningReportRouter
+} = require("./routes/neet-routes");
+const agencyAuthRouter = require("./routes/b2b-routes/agencyAuth.routes");
+const internalOpsRouter = require("./routes/b2b-routes/internalOps.routes");
+const agencyRouter = require("./routes/b2b-routes/agency.routes");
+const partnershipRouter = require("./routes/b2b-routes/partnership.routes");
+const adminPartnershipRouter = require("./routes/b2b-routes/adminPartnership.routes");
+const counsellorRouter = require("./routes/b2b-routes/counsellor.routes");
+const studentLeadRouter = require("./routes/b2b-routes/studentLead.routes");
+const collaborationRouter = require("./routes/b2b-routes/collaboration.routes");
+const applicationRouter = require("./routes/b2b-routes/application.routes");
+const offerRouter = require("./routes/b2b-routes/offer.routes");
+const cseExpertLeadRouter = require("./routes/cse-routes/expertLead.routes");
+const knowledgeBaseRouter = require("./routes/knowledgeBase-routes/knowledgeBase.routes");
+
+
+
+const { corsMiddleware } = require("./middleware/cors.middleware");
+const { cspMiddleware } = require("./middleware/csp.middleware");
+const { permissionsPolicyMiddleware } = require("./middleware/permissionsPolicy.middleware");
+
+// Railway terminates HTTPS at its proxy. This also makes req.ip use forwarded data.
+app.set("trust proxy", 1);
+
+app.use(corsMiddleware);
+app.use(cspMiddleware);
+app.use(permissionsPolicyMiddleware);
+
+app.disable("x-powered-by");
+app.use(helmet({
+    contentSecurityPolicy: false,
+    crossOriginEmbedderPolicy: { policy: "require-corp" }
+}));
+
+app.use(express.json({
+    limit: "1mb",
+    strict: true,
+    type: "application/json"
+}));
+app.use(rejectUnsafeRequestKeys);
+
+// A simple landing response makes it clear that the backend domain is routed
+// correctly when it is opened directly in a browser.
+app.get("/", (req, res) => {
+    res.status(200).json({
+        status: "success",
+        message: "MBBS NEET API is running",
+        health: "/health",
+        documentation: "/api-docs"
+    });
+});
+
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        status: "success",
+        message: "MBBS NEET API is running",
+        timestamp: new Date().toISOString()
+    });
+});
+
+// Dynamic Route Calculation & Ecosystem Metrics APIs
+app.get("/api/routes-count", apiMetricsController.getRoutesCount);
+app.get("/api/routes", apiMetricsController.getRoutesCount);
+app.get("/api/v1/meta/api-metrics", apiMetricsController.getApiMetrics);
+app.get("/api/meta/api-metrics", apiMetricsController.getApiMetrics);
+
+
+// Interactive API documentation & OpenAPI specifications protected with Basic Authentication.
+app.get(['/api-docs.json', '/openapi.json', '/swagger.json'], swaggerAuth, (req, res) => {
+    res.type('application/json').send(swaggerDocument);
+});
+app.use('/api-docs', swaggerAuth, swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
+// API routes. Keep admin before student routers because admin login is public
+app.use("/api/v1", apiLimiter);
+app.use("/api/v1", mutationLimiter);
+app.use('/api/v1/internal/ops', internalOpsRouter);
+app.use('/api/v1/auth/agency', agencyAuthRouter);
+app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/agencies', agencyRouter);
+app.use('/api/v1/partnerships', partnershipRouter);
+app.use('/api/v1/agency/counsellors', counsellorRouter);
+app.use('/api/v1/agency/students', studentLeadRouter);
+app.use('/api/v1/collaborations', (req, res, next) => {
+    if (process.env.ENABLE_LEGACY_P2P === "true") {
+        return collaborationRouter(req, res, next);
+    }
+    return res.status(410).json({
+        status: "fail",
+        code: "ENDPOINT_DECOMMISSIONED",
+        message: "P2P bilateral agency collaborations have been decommissioned. MBBS.net operates as the sole fulfillment partner. Please submit applications directly via POST /api/v1/applications."
+    });
+});
+app.use('/api/v1/applications', applicationRouter);
+app.use('/api/v1/offers', offerRouter);
+app.use('/api/v1/admin/b2b/partnerships', adminLimiter, (req, res, next) => {
+    if (process.env.ENABLE_LEGACY_P2P === "true") {
+        return adminPartnershipRouter(req, res, next);
+    }
+    return res.status(410).json({
+        status: "fail",
+        code: "ENDPOINT_DECOMMISSIONED",
+        message: "External agency university partnership claims are decommissioned. University partnerships belong centrally to MBBS.net in CSE.universities."
+    });
+});
+app.use("/api/v1/blog-reviews", publicReviewRouter);
+app.use("/api/v1/blog-search", searchRouter);
+app.use("/api/v1/pages", pageRouter);
+app.use("/api/v1/admin/blog-templates", adminLimiter, templateRouter);
+app.use("/api/v1/admin/blog-categories", adminLimiter, categoryRouter);
+app.use("/api/v1/admin/blog-tags", adminLimiter, tagRouter);
+app.use("/api/v1/admin/blog-authors", adminLimiter, authorRouter);
+app.use("/api/v1/admin/blogs", adminLimiter, blogRouter);
+app.use("/api/v1/admin/blog-media", adminLimiter, mediaRouter);
+app.use("/api/v1/admin/blog-seo", adminLimiter, seoRouter);
+app.use("/api/v1/admin/blog-reviews", adminLimiter, adminReviewRouter);
+app.use("/api/v1/admin/blog-analytics", adminLimiter, analyticsRouter);
+app.use("/api/v1/admin/ai", adminLimiter, aiRouter);
+app.use("/api/v1/admin", adminLimiter, platformAdminRouter);
+app.use("/api/v1/ucat/test", ucatTestSessionRouter);
+app.use("/api/v1/ucat/previous-year-tests", ucatPreviousYearRouter);
+app.use("/api/v1/ucat/streaks", ucatStreakRouter);
+app.use("/api/v1/ucat/chat", ucatChatRouter);
+app.use("/api/v1/ucat/insights", ucatZoneInsightRouter);
+app.use("/api/v1/ucat/admin", adminLimiter, ucatAdminRouter);
+app.use("/api/v1/cse", cseExpertLeadRouter);
+app.use("/api/v1/knowledge-base", aiLimiter, knowledgeBaseRouter);
+app.use("/api/v1/admin", (req, res) => {
+    return res.status(404).json({
+        status: "fail",
+        message: "Admin route not found. Check the API URL and HTTP method."
+    });
+});
+
+app.use("/api/v1", testQuestionRouter);
+app.use("/api/v1", testLeaderboardRouter);
+app.use("/api/v1/previous-year-tests", previousYearQuestionRouter);
+app.use("/api/v1", chatRouter);
+app.use("/api/v1", studentActivityRouter);
+app.use("/api/v1", userActivityRouter);
+app.use("/api/v1", studentProfileRouter);
+app.use("/api/v1", questionFeedbackRouter);
+app.use("/api/v1", reviewCommentRouter);
+app.use("/api/v1", notificationRouter);
+app.use("/api/v1", authorFollowRouter);
+app.use("/api/v1", blogEngagementRouter);
+app.use("/api/v1", learningReportRouter);
+
+app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+    const malformedJson = error.type === "entity.parse.failed";
+    const statusCode = error.statusCode || (malformedJson ? 400 : 500);
+    const responsePayload = {
+        status: "fail",
+        message: malformedJson
+            ? "Request body contains invalid JSON."
+            : error.statusCode
+                ? error.message
+                : "An unexpected server error occurred."
+    };
+    if (error.code) responsePayload.code = error.code;
+    return res.status(statusCode).json(responsePayload);
+});
+
+
+module.exports = app;

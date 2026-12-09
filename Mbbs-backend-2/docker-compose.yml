@@ -1,0 +1,45 @@
+services:
+  mbbs-backend-2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "3000"
+    environment:
+      - PORT=${PORT:-3000}
+      - NODE_ENV=${NODE_ENV:-production}
+      - CONNECTION_STRING=${CONNECTION_STRING}
+      - SECRET_KEY=${SECRET_KEY}
+      - REFRESH_SECRET_KEY=${REFRESH_SECRET_KEY}
+      - LOGIN_EXPIRES=${LOGIN_EXPIRES:-30d}
+      - REFRESH_TOKEN_EXPIRES=${REFRESH_TOKEN_EXPIRES:-30d}
+      - PUBLIC_API_URL=${PUBLIC_API_URL:-https://api2.mbbs.net}
+      - FRONTEND_URL=${FRONTEND_URL:-https://mbbs.net}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-https://mbbs.net,https://www.mbbs.net,https://admin.mbbs.net,https://api.mbbs.net,https://api2.mbbs.net}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_API_KEY_2=${GEMINI_API_KEY_2}
+      - GEMINI_API_KEY_3=${GEMINI_API_KEY_3}
+      - KNOWLEDGEBASE_API_KEY=${KNOWLEDGEBASE_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL}
+      - GEMINI_FALLBACK_MODEL=${GEMINI_FALLBACK_MODEL}
+      - GEMINI_TEMPERATURE=${GEMINI_TEMPERATURE}
+      - GEMINI_MAX_OUTPUT_TOKENS=${GEMINI_MAX_OUTPUT_TOKENS}
+      - GEMINI_TIMEOUT_MS=${GEMINI_TIMEOUT_MS}
+      - CLOUDINARY_CLOUD_NAME=${CLOUDINARY_CLOUD_NAME}
+      - CLOUDINARY_API_KEY=${CLOUDINARY_API_KEY}
+      - CLOUDINARY_API_SECRET=${CLOUDINARY_API_SECRET}
+      - SWAGGER_USER=${SWAGGER_USER}
+      - SWAGGER_PASSWORD=${SWAGGER_PASSWORD}
+    restart: always
+    networks:
+      - dokploy-network
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.mbbs-backend-2.rule=Host(`api2.mbbs.net`)"
+      - "traefik.http.routers.mbbs-backend-2.entrypoints=web,websecure"
+      - "traefik.http.routers.mbbs-backend-2.tls.certresolver=letsencrypt"
+      - "traefik.http.services.mbbs-backend-2.loadbalancer.server.port=3000"
+
+networks:
+  dokploy-network:
+    external: true

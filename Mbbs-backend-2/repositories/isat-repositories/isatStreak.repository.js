@@ -1,0 +1,98 @@
+"use strict";
+
+const IsatStreak = require("../../models/isat-models/IsatStreak");
+
+class IsatStreakRepository {
+    /**
+     * Get streak record for student
+     */
+    async getStreakByStudent(studentIdentifier) {
+        let record = await IsatStreak.findOne({
+            $or: [
+                { student_id: String(studentIdentifier) },
+                { userId: studentIdentifier },
+                { userId: String(studentIdentifier) }
+            ]
+        }).lean();
+
+        if (!record) {
+            return {
+                student_id: String(studentIdentifier),
+                currentStreak: 0,
+                longestStreak: 0,
+                lastActivityDate: null,
+                history: []
+            };
+        }
+
+        return record;
+    }
+
+    /**
+     * Record new activity and update consecutive streak
+     */
+    async recordActivity(studentIdentifier, { activityType = "PRACTICE_TEST", date = null } = {}) {
+        const idStr = String(studentIdentifier);
+        const todayStr = date || new Date().toISOString().split("T")[0]; // YYYY-MM-DD
+
+        let streakDoc = await IsatStreak.findOne({
+            $or: [
+                { student_id: idStr },
+                { userId: studentIdentifier },
+                { userId: idStr }
+            ]
+        });
+
+        if (!streakDoc) {
+            streakDoc = new IsatStreak({
+                student_id: idStr,
+                userId: studentIdentifier,
+                currentStreak: 1,
+                longestStreak: 1,
+                lastActivityDate: todayStr,
+                history: [{ date: todayStr, activityType, timestamp: new Date() }]
+            });
+            await streakDoc.save();
+            return streakDoc.toObject();
+        }
+
+        const lastDateStr = streakDoc.lastActivityDate;
+
+        if (lastDateStr === todayStr) {
+            // Already logged today, append activity to history
+            streakDoc.history.push({ date: todayStr, activityType, timestamp: new Date() });
+            await streakDoc.save();
+            return streakDoc.toObject();
+        }
+
+        // Check if yesterday
+        const today = new Date(todayStr);
+        const lastDate = lastDateStr ? new Date(lastDateStr) : null;
+        
+        let diffDays = 999;
+        if (lastDate) {
+            const diffTime = Math.abs(today - lastDate);
+            diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+        }
+
+        if (diffDays === 1) {
+            // Consecutive day
+            streakDoc.currentStreak = (streakDoc.currentStreak || 0) + 1;
+        } else {
+            // Broken streak, restart
+            streakDoc.currentStreak = 1;
+        }
+
+        if (streakDoc.currentStreak > (streakDoc.longestStreak || 0)) {
+            streakDoc.longestStreak = streakDoc.currentStreak;
+        }
+
+        streakDoc.lastActivityDate = todayStr;
+        streakDoc.history.push({ date: todayStr, activityType, timestamp: new Date() });
+
+        await streakDoc.save();
+        return streakDoc.toObject();
+    }
+}
+
+module.exports = new IsatStreakRepository();
