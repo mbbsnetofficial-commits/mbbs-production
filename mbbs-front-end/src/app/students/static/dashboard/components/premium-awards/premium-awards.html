@@ -1,0 +1,25 @@
+<section class="premium-awards-section limitwidth" aria-labelledby="premium-awards-heading">
+  <div class="awards-container">
+    <h2 id="premium-awards-heading" class="awards-heading">{{ sectionHeading }}</h2>
+
+    <p class="awards-description">
+      MBBS.NET has earned prestigious accolades in the field of overseas education. Proudly standing among the Top
+      10 Recommended Consultancies, we are celebrated as the Most Trusted Overseas Consultancy and honoured
+      as a Times Education Icon and Great Place to Work, establishing our reputation as a
+      <strong class="highlight-text">trusted Education Consultancy India</strong> students can rely on for their overseas education needs.
+    </p>
+
+    <div class="awards-badges-grid">
+      @for (award of awards; track award.id) {
+        <div class="award-badge-card" [attr.aria-label]="award.title">
+          <img
+            [src]="award.image"
+            [alt]="award.alt"
+            class="award-badge-img"
+            loading="lazy"
+          />
+        </div>
+      }
+    </div>
+  </div>
+</section>

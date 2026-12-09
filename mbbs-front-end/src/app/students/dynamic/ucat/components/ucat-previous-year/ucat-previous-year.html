@@ -1,0 +1,570 @@
+<div class="ucat-container">
+  @if (view() !== 'test' && view() !== 'result') {
+    <!-- Top Nav Bar -->
+    <header class="top-nav-bar">
+      <div class="brand-title">
+        <span class="icon-mark" aria-hidden="true">PY</span>
+        <div>
+          <h1>UCAT previous papers</h1>
+          <small>Past-paper practice and performance review</small>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <a routerLink="/dynamic/ucat" class="tab-btn">Practice tests</a>
+        <button type="button" class="tab-btn active">Previous papers</button>
+      </div>
+    </header>
+
+    <!-- UCAT Daily Streak Banner Widget -->
+    @if (streakData(); as streak) {
+      <div class="streak-widget-banner">
+        <div class="streak-main">
+          <div class="flame-badge" [class.active]="streak.currentStreak > 0">
+            <span class="flame-icon">🔥</span>
+            <span class="streak-num">{{ streak.currentStreak }}</span>
+          </div>
+          <div class="streak-info">
+            <h3>
+              @if (streak.currentStreak > 0) {
+                🔥 Keep your streak alive!
+              } @else {
+                Start a past paper exam today to kick off your streak!
+              }
+            </h3>
+            <p>
+              Current Streak:
+              <strong
+                >{{ streak.currentStreak }} {{ streak.currentStreak === 1 ? 'day' : 'days' }}</strong
+              >
+              • Longest Streak:
+              <strong
+                >{{ streak.longestStreak }} {{ streak.longestStreak === 1 ? 'day' : 'days' }}</strong
+              >
+              @if (streak.lastActivityDate) {
+                • Last Activity: <strong>{{ streak.lastActivityDate }}</strong>
+              }
+            </p>
+          </div>
+        </div>
+
+        @if (streak.history && streak.history.length > 0) {
+          <div class="streak-history-pills">
+            <span class="history-label">Recent Activity:</span>
+            @for (item of streak.history.slice(-3); track item._id || item.date) {
+              <span class="history-chip">
+                ✅ {{ item.activityType.replace('_', ' ') }} ({{ item.date }})
+              </span>
+            }
+          </div>
+        }
+      </div>
+    }
+  }
+
+  <!-- Global Error Banner -->
+  @if (errorMessage()) {
+    <div class="alert alert-error">
+      <span class="alert-icon">⚠️</span>
+      <div class="alert-content">
+        <p>{{ errorMessage() }}</p>
+      </div>
+      <button type="button" class="close-btn" (click)="errorMessage.set(null)">✕</button>
+    </div>
+  }
+
+  <!-- STEP 1: PAPER LIST VIEW -->
+  @if (view() === 'papers') {
+    <div class="paper-list-container">
+      <div class="section-header">
+        <div class="section-intro">
+          <h2>Available Previous Year Exam Papers</h2>
+          <p>
+            Select an official UCAT past paper to simulate full-length exam conditions and track
+            topic mastery.
+          </p>
+        </div>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            placeholder="Search papers e.g. UCAT 2024..."
+            [ngModel]="searchQuery()"
+            (ngModelChange)="searchQuery.set($event)"
+          />
+        </div>
+      </div>
+
+      @if (isLoadingPapers()) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Fetching official UCAT past papers from server...</p>
+        </div>
+      } @else if (filteredPapers().length === 0) {
+        <div class="empty-state">
+          <span class="empty-icon">📂</span>
+          <h3>No Papers Found</h3>
+          <p>No past papers match your search criteria. Try a different term or refresh.</p>
+          <button type="button" class="btn btn-secondary" (click)="loadPapers()">
+            ↻ Refresh Papers List
+          </button>
+        </div>
+      } @else {
+        <div class="papers-grid">
+          @for (paper of filteredPapers(); track paper.id) {
+            <div class="paper-card">
+              <div class="card-top">
+                <span class="paper-badge">Official Paper</span>
+                <span class="paper-year">{{ paper.name.replace('UCAT_', '') }}</span>
+              </div>
+
+              <h3 class="paper-title">{{ paper.name.replace('_', ' ') }}</h3>
+
+              <div class="card-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary btn-start-paper"
+                  [disabled]="isStartingTest()"
+                  (click)="onStartTest(paper)"
+                >
+                  @if (isStartingTest() && selectedPaper()?.id === paper.id) {
+                    <span class="btn-spinner"></span>
+                    Starting...
+                  } @else {
+                    Start Paper →
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <!-- STEP 3: REUSED QUESTION ENGINE RUNNER -->
+  @if (view() === 'test' && activeSession()) {
+    <div class="test-runner-container">
+      <!-- Test Header -->
+      <header class="test-runner-header">
+        <div class="runner-header-left">
+          <p class="runner-eyebrow">UCAT Previous Paper</p>
+          <h1 class="runner-title">{{ resultTestTitle() }}</h1>
+        </div>
+
+        <div class="runner-header-center">
+          <div class="progress-info">
+            <span class="progress-text">
+              Question <strong>{{ currentQuestionIndex() + 1 }}</strong> of {{ questionStates().length }}
+            </span>
+            <span class="progress-pct">{{ progressPercentage() }}% answered</span>
+          </div>
+          <div class="progress-bar-track" role="progressbar" [attr.aria-valuenow]="progressPercentage()" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar-fill" [style.width.%]="progressPercentage()"></div>
+          </div>
+        </div>
+
+        <div class="runner-header-right">
+          <div class="timer-card" [class.urgent]="remainingSeconds() <= 120">
+            <span class="timer-label">Time Remaining</span>
+            <strong class="timer-value">⏱ {{ formattedRemainingTime() }}</strong>
+          </div>
+        </div>
+      </header>
+
+      @if (errorMessage()) {
+        <div class="alert alert-error test-runner-alert" role="alert">
+          <span>{{ errorMessage() }}</span>
+          <button class="btn-dismiss" type="button" (click)="errorMessage.set(null)">×</button>
+        </div>
+      }
+
+      <!-- Main Two-Column Exam Workspace -->
+      <div class="test-workspace">
+        <!-- Question Column -->
+        <main class="question-workspace">
+          @if (currentQuestion(); as q) {
+            <article class="runner-question-card">
+              <div class="card-top-bar">
+                <div class="badge-group">
+                  <span class="q-index-pill">Question {{ currentQuestionIndex() + 1 }}</span>
+                  @if (q.subject) {
+                    <span class="badge badge-subject">{{ q.subject.replace('_', ' ') }}</span>
+                  }
+                  @if (q.topic_name) {
+                    <span class="badge badge-topic">{{ q.topic_name }}</span>
+                  }
+                </div>
+                <button
+                  type="button"
+                  class="mobile-palette-toggle"
+                  (click)="showReviewModal.set(true)"
+                  aria-label="Open Question Navigator"
+                >
+                  📋 Palette ({{ answeredCount() }}/{{ questionStates().length }})
+                </button>
+              </div>
+
+              <h2 class="runner-question-text">{{ q.question }}</h2>
+
+              <div class="runner-options-list" role="radiogroup" aria-label="Question options">
+                @for (key of optionKeys; track key) {
+                  <button
+                    type="button"
+                    role="radio"
+                    class="runner-option-row"
+                    [class.selected]="currentQuestionState()?.selectedOption === key"
+                    [attr.aria-checked]="currentQuestionState()?.selectedOption === key"
+                    (click)="selectOption(key)"
+                  >
+                    <span class="option-indicator">{{ key }}</span>
+                    <span class="option-content-text">{{
+                      key === 'A'
+                        ? q.option_a
+                        : key === 'B'
+                          ? q.option_b
+                          : key === 'C'
+                            ? q.option_c
+                            : q.option_d
+                    }}</span>
+                  </button>
+                }
+              </div>
+
+              <!-- Question Bottom Actions -->
+              <div class="question-bottom-actions">
+                <button
+                  type="button"
+                  class="btn-nav btn-previous"
+                  [disabled]="currentQuestionIndex() === 0"
+                  (click)="prevQuestion()"
+                >
+                  ← Previous
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-nav btn-skip"
+                  (click)="skipQuestion()"
+                >
+                  Skip Question
+                </button>
+
+                @if (currentQuestionIndex() < questionStates().length - 1) {
+                  <button
+                    type="button"
+                    class="btn-nav btn-next"
+                    (click)="nextQuestion()"
+                  >
+                    Next Question →
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    class="btn-nav btn-submit-final"
+                    [disabled]="isSubmittingTest()"
+                    (click)="openReviewModal()"
+                  >
+                    {{ isSubmittingTest() ? 'Submitting...' : 'Submit Test' }}
+                  </button>
+                }
+              </div>
+            </article>
+          }
+        </main>
+
+        <!-- Right-Side Question Navigator -->
+        <aside class="navigator-sidebar">
+          <div class="navigator-card">
+            <div class="navigator-header">
+              <h3>QUESTION NAVIGATOR</h3>
+              <div class="navigator-stats">
+                <span class="stat-item answered"><strong>{{ answeredCount() }}</strong> Answered</span>
+                <span class="stat-item unanswered"><strong>{{ skippedCount() }}</strong> Unanswered</span>
+              </div>
+            </div>
+
+            <div class="navigator-grid-container">
+              <div class="navigator-grid">
+                @for (st of questionStates(); track $index) {
+                  <button
+                    type="button"
+                    class="nav-cell"
+                    [class.current]="currentQuestionIndex() === $index"
+                    [class.answered]="st.selectedOption !== null"
+                    [class.visited]="st.visited && st.selectedOption === null"
+                    [attr.aria-label]="'Question ' + ($index + 1) + (st.selectedOption ? ' Answered' : ' Unanswered')"
+                    (click)="jumpToQuestion($index)"
+                  >
+                    {{ $index + 1 }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="navigator-legend">
+              <div class="legend-item"><span class="legend-dot answered"></span> Answered</div>
+              <div class="legend-item"><span class="legend-dot visited"></span> Unanswered</div>
+              <div class="legend-item"><span class="legend-dot current"></span> Current</div>
+            </div>
+
+            <div class="navigator-footer">
+              <button
+                type="button"
+                class="btn-sidebar-submit"
+                [disabled]="isSubmittingTest()"
+                (click)="openReviewModal()"
+              >
+                {{ isSubmittingTest() ? 'Submitting...' : 'Submit Test' }}
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Review Before Submit Modal Overlay -->
+      @if (showReviewModal()) {
+        <div class="modal-overlay" (click)="closeReviewModal()">
+          <div class="modal-card" (click)="$event.stopPropagation()">
+            <header class="modal-header">
+              <h2>Review Before Submission</h2>
+              <button type="button" class="btn-close" (click)="closeReviewModal()">×</button>
+            </header>
+
+            <main class="modal-body">
+              <div class="review-stats">
+                <div class="stat-box answered">
+                  <span class="num">{{ answeredCount() }}</span>
+                  <span class="lbl">Answered</span>
+                </div>
+                <div class="stat-box unanswered">
+                  <span class="num">{{ skippedCount() }}</span>
+                  <span class="lbl">Unanswered</span>
+                </div>
+                <div class="stat-box total">
+                  <span class="num">{{ questionStates().length }}</span>
+                  <span class="lbl">Total</span>
+                </div>
+              </div>
+
+              <h3>Questions Status</h3>
+              <div class="modal-grid">
+                @for (st of questionStates(); track $index) {
+                  <button
+                    type="button"
+                    class="modal-q-btn"
+                    [class.answered]="st.selectedOption !== null"
+                    [class.current]="currentQuestionIndex() === $index"
+                    (click)="jumpToQuestion($index)"
+                  >
+                    <span class="q-label">Q{{ $index + 1 }}</span>
+                    <small class="q-val">{{
+                      st.selectedOption ? 'Option ' + st.selectedOption : 'Skipped'
+                    }}</small>
+                  </button>
+                }
+              </div>
+            </main>
+
+            <footer class="modal-footer">
+              <button type="button" class="btn-modal-back" (click)="closeReviewModal()">
+                Back to Test
+              </button>
+              <button
+                type="button"
+                class="btn-modal-submit"
+                [disabled]="isSubmittingTest()"
+                (click)="onSubmitTest()"
+              >
+                {{ isSubmittingTest() ? 'Submitting...' : 'Confirm & Submit' }}
+              </button>
+            </footer>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- STEP 4: REUSED SINGLE SOURCE OF TRUTH RESULT DASHBOARD -->
+  @if (view() === 'result') {
+    <div class="result-page-container">
+      @if (isLoadingResult()) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Retrieving full official result report from server...</p>
+        </div>
+      } @else if (testResult(); as res) {
+        <!-- Header -->
+        <header class="result-header">
+          <div>
+            <p class="eyebrow">TEST COMPLETED</p>
+            <h1>{{ resultTestTitle() }} Result</h1>
+            <p class="result-subtitle">Your result is ready. Review your performance below.</p>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn-back-learning" (click)="backToLearningReport()">
+              Back to Learning Report
+            </button>
+          </div>
+        </header>
+
+        <!-- Result Summary -->
+        <section class="result-summary">
+          <article class="score-card">
+            <span class="stat-label">Score</span>
+            <strong class="stat-val">{{ res.score }}</strong>
+          </article>
+          <article class="accuracy-card">
+            <span class="stat-label">Accuracy</span>
+            <strong class="stat-val">{{ res.accuracy }}%</strong>
+          </article>
+          <article class="correct-stat">
+            <span class="stat-label">Correct</span>
+            <strong class="stat-val">{{ res.correct }}</strong>
+          </article>
+          <article class="wrong-stat">
+            <span class="stat-label">Wrong</span>
+            <strong class="stat-val">{{ res.wrong }}</strong>
+          </article>
+          <article class="skipped-stat">
+            <span class="stat-label">Skipped</span>
+            <strong class="stat-val">{{ res.skipped }}</strong>
+          </article>
+        </section>
+
+        <!-- Test Metadata Bar -->
+        @if (res.subjects?.length || res.duration || res.started_at || res.submitted_at) {
+          <div class="test-meta-bar">
+            @if (res.subjects && res.subjects.length) {
+              <div class="meta-item">
+                <span class="meta-label">Subjects:</span>
+                <strong class="meta-value">{{ res.subjects.join(', ') }}</strong>
+              </div>
+            }
+            @if (res.duration) {
+              <div class="meta-item">
+                <span class="meta-label">Duration:</span>
+                <strong class="meta-value">{{ res.duration }} mins</strong>
+              </div>
+            }
+            @if (res.started_at) {
+              <div class="meta-item">
+                <span class="meta-label">Started:</span>
+                <strong class="meta-value">{{ res.started_at | date: 'medium' }}</strong>
+              </div>
+            }
+            @if (res.submitted_at) {
+              <div class="meta-item">
+                <span class="meta-label">Submitted:</span>
+                <strong class="meta-value">{{ res.submitted_at | date: 'medium' }}</strong>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Answer Analysis Section -->
+        <section class="review-section">
+          <div class="review-heading">
+            <div>
+              <p class="eyebrow">ANSWER ANALYSIS</p>
+              <h2>Review attempted questions</h2>
+              <p class="section-subtext">Review your answers and understand where you lost or gained marks.</p>
+            </div>
+            <div class="result-filters" aria-label="Filter reviewed answers">
+              <button
+                type="button"
+                class="filter-pill"
+                [class.active]="resultFilter() === 'all'"
+                (click)="setResultFilter('all')"
+              >
+                All ({{ allReviewQuestions().length }})
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                [class.active]="resultFilter() === 'correct'"
+                (click)="setResultFilter('correct')"
+              >
+                Correct ({{ res.correct }})
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                [class.active]="resultFilter() === 'wrong'"
+                (click)="setResultFilter('wrong')"
+              >
+                Wrong ({{ res.wrong }})
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                [class.active]="resultFilter() === 'skipped'"
+                (click)="setResultFilter('skipped')"
+              >
+                Skipped ({{ res.skipped }})
+              </button>
+            </div>
+          </div>
+
+          @if (filteredReview().length === 0) {
+            <div class="empty-review">No answers match this filter.</div>
+          } @else {
+            <div class="review-list">
+              @for (item of filteredReview(); track item.question_id || item.id || $index; let index = $index) {
+                <article class="review-card">
+                  <div class="review-card-header">
+                    <div class="header-left">
+                      <strong>Question {{ index + 1 }}</strong>
+                      @if (item.subject) {
+                        <span class="badge badge-subject">{{ item.subject.replace('_', ' ') }}</span>
+                      }
+                      @if (item.topic_name) {
+                        <span class="badge badge-topic">{{ item.topic_name }}</span>
+                      }
+                    </div>
+                    <div class="header-right">
+                      @if (item.isCorrect || item.is_correct) {
+                        <span class="review-status correct">Correct</span>
+                      } @else if (item.is_skipped || (!item.selected && !item.selected_option)) {
+                        <span class="review-status skipped">Skipped</span>
+                      } @else {
+                        <span class="review-status wrong">Wrong</span>
+                      }
+                      @if (item.time_spent !== undefined && item.time_spent !== null) {
+                        <small class="time-spent">{{ formatSeconds(item.time_spent) }}</small>
+                      }
+                    </div>
+                  </div>
+
+                  <p class="review-question">{{ item.question }}</p>
+
+                  <div class="review-options">
+                    @for (key of optionKeys; track key) {
+                      <div class="review-option-row" [ngClass]="reviewOptionClass(item, key)">
+                        <span class="option-letter">{{ key }}</span>
+                        <span class="option-text">{{ getReviewOptionText(item, key) }}</span>
+                        @if (key === item.correct_answer) {
+                          <small class="option-tag tag-correct">Correct answer</small>
+                        } @else if (key === (item.selected || item.selected_option)) {
+                          <small class="option-tag tag-your-answer">Your answer</small>
+                        }
+                      </div>
+                    }
+                  </div>
+
+                  @if (item.explanation) {
+                    <div class="review-explanation">
+                      <strong>Explanation</strong>
+                      <p>{{ item.explanation }}</p>
+                    </div>
+                  }
+                </article>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+  }
+</div>

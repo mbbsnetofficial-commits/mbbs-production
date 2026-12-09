@@ -1,0 +1,38 @@
+<section class="media-coverage-section" aria-label="Featured Media Coverage">
+  <div class="media-scrolling-container">
+    <!-- Gradient Fade Masks (Matching Gostudy Edge Fade Blur) -->
+    <div class="scroll-blurred-mask scroll-blurred-left" aria-hidden="true"></div>
+    <div class="scroll-blurred-mask scroll-blurred-right" aria-hidden="true"></div>
+
+    <!-- Continuous Infinite Marquee Track (Smooth Gostudy Movement) -->
+    <div class="media-marquee-track">
+      <!-- Primary Group -->
+      <div class="media-logo-group">
+        @for (outlet of duplicatedOutlets; track $index) {
+          <div class="media-logo-cell">
+            <img
+              [src]="outlet.logoUrl"
+              [alt]="outlet.alt"
+              class="media-logo-img"
+              loading="lazy"
+            />
+          </div>
+        }
+      </div>
+
+      <!-- Loop Clone Group (Enables seamless, stutter-free infinite marquee) -->
+      <div class="media-logo-group" aria-hidden="true">
+        @for (outlet of duplicatedOutlets; track 'clone-' + $index) {
+          <div class="media-logo-cell">
+            <img
+              [src]="outlet.logoUrl"
+              [alt]="outlet.alt"
+              class="media-logo-img"
+              loading="lazy"
+            />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

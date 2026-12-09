@@ -1,0 +1,185 @@
+<div class="opportunities-page">
+
+
+
+
+  <!-- ═══════════════════════════════════════════
+       MAIN OPPORTUNITIES CONTAINER
+       (bordered white card — matches reference)
+  ══════════════════════════════════════════════ -->
+  <div class="opportunities-inbox-container">
+
+    <!-- ── TOOLBAR ROW: Count + Search + Sort ── -->
+    <div class="inbox-toolbar-row">
+
+      <!-- Left: Dynamic count + subtitle -->
+      <div class="count-left">
+        <span class="opportunities-count">
+          {{ summary().total }} {{ summary().total === 1 ? 'Opportunity' : 'Opportunities' }} Available
+        </span>
+        <span class="count-subtitle">Universities matching your profile</span>
+        @if (activeFilter() !== 'ALL' || searchQuery()) {
+          <span class="showing-badge">{{ filteredInvites().length }} shown</span>
+        }
+      </div>
+
+      <!-- Right: Edit Profile Pill -->
+      <div class="controls-right">
+        <div class="profile-compact-wrapper">
+          <a routerLink="/dynamic/profile" class="profile-compact-pill" title="View or edit your student profile">
+            <span class="pill-tag">
+              <app-icon name="check" [size]="11" />
+              <span>Profile {{ profile().completionPercentage || 0 }}%</span>
+            </span>
+            @if (profile().personal.fullName) {
+              <span class="pill-name">{{ profile().personal.fullName }}</span>
+            }
+            <span class="pill-action">Edit Profile</span>
+            <app-icon name="arrow-right" [size]="12" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FILTER AND SEARCH ROW: Filters & Search Bar in the same straight line ── -->
+    <div class="filter-and-search-row">
+
+      <!-- Status Filter Tabs -->
+      <nav class="status-filter-bar" aria-label="Opportunity Status Filters">
+
+      <button
+        type="button"
+        class="filter-tab-btn filter-tab-btn--all"
+        [class.active]="activeFilter() === 'ALL'"
+        (click)="onFilterSelected('ALL')"
+      >
+        <span class="tab-dot tab-dot--all"></span>
+        <span class="tab-label">All Opportunities</span>
+        <span class="tab-count">{{ summary().total }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="filter-tab-btn filter-tab-btn--review"
+        [class.active]="activeFilter() === 'VIEWED'"
+        (click)="onFilterSelected('VIEWED')"
+      >
+        <span class="tab-dot tab-dot--review"></span>
+        <span class="tab-label">Under Review</span>
+        <span class="tab-count">{{ summary().viewed }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="filter-tab-btn filter-tab-btn--action"
+        [class.active]="activeFilter() === 'PENDING'"
+        (click)="onFilterSelected('PENDING')"
+      >
+        <span class="tab-dot tab-dot--action"></span>
+        <span class="tab-label">Needs Action</span>
+        <span class="tab-count">{{ summary().pending }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="filter-tab-btn filter-tab-btn--accepted"
+        [class.active]="activeFilter() === 'ACCEPTED'"
+        (click)="onFilterSelected('ACCEPTED')"
+      >
+        <span class="tab-dot tab-dot--accepted"></span>
+        <span class="tab-label">Accepted</span>
+        <span class="tab-count">{{ summary().accepted }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="filter-tab-btn filter-tab-btn--declined"
+        [class.active]="activeFilter() === 'DECLINED'"
+        (click)="onFilterSelected('DECLINED')"
+      >
+        <span class="tab-dot tab-dot--declined"></span>
+        <span class="tab-label">Declined</span>
+        <span class="tab-count">{{ summary().declined }}</span>
+      </button>
+    </nav>
+
+    <!-- Search (straight across from / in line with the filters) -->
+    <div class="search-input-wrap">
+      <app-icon name="search" [size]="14" class="search-ico" />
+      <input
+        type="text"
+        placeholder="Search universities, countries, or programs..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onSearchChanged($event)"
+        aria-label="Search universities"
+      />
+      @if (searchQuery()) {
+        <button type="button" class="btn-clear-search" (click)="onSearchChanged('')" aria-label="Clear search">
+          <app-icon name="close" [size]="12" />
+        </button>
+      }
+    </div>
+
+  </div>
+
+  <!-- ── OPPORTUNITY CARDS LIST ── -->
+  <div class="opportunity-list-content">
+
+      @if (loading() && filteredInvites().length === 0) {
+        <!-- Loading state -->
+        <div class="feed-loading-box" aria-live="polite">
+          <div class="feed-spinner"></div>
+          <p>Loading admission opportunities...</p>
+        </div>
+
+      } @else if (error() && filteredInvites().length === 0) {
+        <!-- Error state -->
+        <div class="feed-error-box" role="alert">
+          <div class="error-circle">
+            <app-icon name="close" [size]="20" />
+          </div>
+          <h3>Unable to load opportunities</h3>
+          <p>{{ error() }}</p>
+          <button type="button" class="btn-feed-retry" (click)="retry()">
+            <app-icon name="history" [size]="14" />
+            <span>Try Again</span>
+          </button>
+        </div>
+
+      } @else if (filteredInvites().length > 0) {
+        <!-- Cards list -->
+        <div class="opportunity-cards-group">
+          @for (invite of filteredInvites(); track invite.id) {
+            <app-invite-card [invite]="invite" />
+          }
+        </div>
+
+      } @else {
+        <!-- Empty state -->
+        <div class="feed-empty-box">
+          <div class="empty-badge">
+            <app-icon name="sparkles" [size]="22" />
+          </div>
+          <h2>{{ searchQuery() ? 'No Matching Opportunities Found' : 'No university opportunities yet' }}</h2>
+          <p class="empty-msg">
+            {{ searchQuery()
+              ? 'No university opportunities matched your keywords. Try clearing your search query or selecting a different status.'
+              : 'When universities matching your profile become available, they will appear here.' }}
+          </p>
+          @if (!searchQuery()) {
+            <a routerLink="/dynamic/profile" class="btn-empty-action">
+              <span>Complete Student Profile</span>
+              <app-icon name="arrow-right" [size]="14" />
+            </a>
+          } @else {
+            <button type="button" class="btn-clear-filters" (click)="onSearchChanged(''); onFilterSelected('ALL')">
+              <span>Reset Filters</span>
+            </button>
+          }
+        </div>
+      }
+
+    </div>
+  </div>
+
+</div>

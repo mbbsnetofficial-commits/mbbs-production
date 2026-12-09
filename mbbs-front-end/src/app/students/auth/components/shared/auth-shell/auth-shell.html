@@ -1,0 +1,25 @@
+<main class="auth-shell">
+  <div class="auth-card">
+    <div class="brand-header">
+      <a class="brand-logo-link" routerLink="/dynamic/ai-chat" aria-label="MBBS home">
+        <span class="brand-mark">
+          <img src="/images/app-logo.png" alt="MBBS Logo" class="brand-logo-img" />
+        </span>
+        <img
+          src="/images/mbbs-logo.png?v=2"
+          alt="MBBS"
+          class="brand-name-img"
+        />
+      </a>
+    </div>
+
+    <div class="form-container">
+      <ng-content />
+    </div>
+  </div>
+
+  <footer class="auth-footer">
+    <span>© 2026 MBBS.NET</span>
+    <a routerLink="/">Back to home</a>
+  </footer>
+</main>

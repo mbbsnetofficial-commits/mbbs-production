@@ -1,0 +1,83 @@
+:host {
+  display: block;
+  width: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+.staff-picks {
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  padding: 18px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.section-title {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+.picks-list {
+  display: grid;
+  gap: 0;
+}
+.pick-item {
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.pick-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.author-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.author-avatar {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.author-info {
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.author-info strong {
+  color: var(--ink-soft);
+}
+.pick-title {
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.pick-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.pick-title a:hover {
+  color: var(--brand);
+}
+.pick-date {
+  color: var(--ink-muted);
+  font-size: 7px;
+}
+.see-full-list {
+  display: inline-flex;
+  margin-top: 10px;
+  color: var(--brand);
+  font-size: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.empty-picks {
+  color: var(--ink-muted);
+  font-size: 9px;
+}

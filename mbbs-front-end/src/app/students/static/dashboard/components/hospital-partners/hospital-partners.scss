@@ -1,0 +1,148 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.hospital-partners-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(28px, 3vw, 42px) 0 clamp(26px, 2.8vw, 40px) 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: none;
+}
+
+.hospital-partners-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3vw, 48px);
+  box-sizing: border-box;
+}
+
+// Centered Title (Increased font size & clear prominence)
+.hospital-partners-title {
+  margin: 0 0 clamp(28px, 3.2vw, 44px) 0;
+  text-align: center;
+  font-family: var(--font-sans, 'Satoshi', system-ui, -apple-system, sans-serif);
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+// Logos Row Wrapper (Single horizontal row across desktop)
+.hospital-logos-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+.hospital-logos-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: clamp(20px, 3vw, 52px);
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+
+// Enlarged Logo Item (Increased visual size)
+.hospital-logo-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: clamp(56px, 5.5vw, 68px);
+  cursor: default;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease;
+  user-select: none;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.08));
+  }
+
+  .hospital-svg {
+    height: 100%;
+    width: auto;
+    max-height: 66px;
+    display: block;
+  }
+}
+
+// Scaled SVG widths for prominent 5-logo cluster
+.logo-mayo .hospital-svg {
+  max-width: 285px;
+}
+
+.logo-toronto .hospital-svg {
+  max-width: 305px;
+}
+
+.logo-cleveland .hospital-svg {
+  max-width: 285px;
+}
+
+.logo-mass-general .hospital-svg {
+  max-width: 300px;
+}
+
+.logo-hopkins .hospital-svg {
+  max-width: 300px;
+}
+
+@media (max-width: 1100px) {
+  .hospital-logos-row {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hospital-partners-section {
+    padding: 24px 0 16px 0;
+  }
+
+  .hospital-partners-title {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .hospital-logos-wrapper {
+    justify-content: flex-start;
+    padding: 0 16px;
+  }
+
+  .hospital-logos-row {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 28px;
+    width: auto;
+  }
+
+  .hospital-logo-item {
+    height: 44px;
+
+    .hospital-svg {
+      max-height: 44px;
+    }
+  }
+}

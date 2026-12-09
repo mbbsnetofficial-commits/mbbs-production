@@ -1,0 +1,85 @@
+<section class="partner-testimonials-section limitwidth" aria-labelledby="partner-testimonials-heading">
+  <div class="partner-testimonials-container">
+    <!-- Header with Section Title and Slide Controls (Matching User Reference Image) -->
+    <div class="partner-section-header">
+      <h2 id="partner-testimonials-heading" class="partner-section-heading">
+        Hear from our University Partners
+      </h2>
+
+      <!-- Navigation Arrows (Matching GoStudy carousel controls) -->
+      <div class="partner-nav-controls" role="group" aria-label="University partner carousel controls">
+        <button
+          type="button"
+          class="nav-arrow-btn prev-btn"
+          (click)="scrollPrev()"
+          [disabled]="!canScrollLeft()"
+          aria-label="Previous partner stories"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="nav-arrow-btn next-btn"
+          (click)="scrollNext()"
+          [disabled]="!canScrollRight()"
+          aria-label="Next partner stories"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Cards Track -->
+    <div
+      #scrollTrack
+      class="partner-cards-track"
+      (scroll)="onScroll()"
+      tabindex="0"
+      role="region"
+      aria-label="University partner stories list"
+    >
+      @for (partner of partners; track partner.id) {
+        <article class="partner-card" [class.is-expanded]="expandedCardId() === partner.id">
+          <!-- Card Header: Name & Designation (Round circle avatar removed as requested) -->
+          <div class="partner-card-header">
+            <div class="partner-info-box">
+              <h3 class="partner-name">{{ partner.name }}</h3>
+              <p class="partner-role">{{ partner.role }}</p>
+            </div>
+          </div>
+
+          <!-- Testimonial Quote -->
+          <div class="partner-card-body">
+            <p
+              class="partner-quote-text"
+              [class.show-more]="expandedCardId() === partner.id"
+            >
+              {{ partner.quote }}
+            </p>
+          </div>
+
+          <!-- Read Story CTA -->
+          <div class="partner-card-footer">
+            <button
+              type="button"
+              class="read-story-btn"
+              (click)="toggleStory(partner.id)"
+              [attr.aria-expanded]="expandedCardId() === partner.id"
+            >
+              @if (expandedCardId() === partner.id) {
+                <span>Show Less</span>
+              } @else {
+                <span>Read {{ partner.name }}'s Story</span>
+              }
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,136 @@
+<div class="agency-shell">
+  <!-- Mobile Backdrop -->
+  @if (sidebarMobileOpen()) {
+    <div class="sidebar-backdrop" (click)="closeSidebar()"></div>
+  }
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar" [class.sidebar-open]="sidebarMobileOpen()">
+    <div class="sidebar-header">
+      <a routerLink="/agencies/dashboard" class="brand-link" (click)="closeSidebar()">
+        <div class="brand-logo">
+          <app-icon name="graduation-cap" [size]="22"></app-icon>
+        </div>
+        <div class="brand-details">
+          <span class="brand-title">MBBS.NET</span>
+          <span class="brand-badge">Agency Partner</span>
+        </div>
+      </a>
+      <button class="mobile-close-btn" type="button" aria-label="Close menu" (click)="closeSidebar()">
+        <app-icon name="close" [size]="18"></app-icon>
+      </button>
+    </div>
+
+    <!-- Agency Identity Card -->
+    <div class="agency-context-card">
+      <div class="agency-info">
+        <span class="agency-name">{{ agency()?.brand_name || agency()?.legal_business_name || 'My Agency' }}</span>
+        <span class="agency-id">{{ agency()?.agency_id || 'ID Pending' }}</span>
+      </div>
+      <div class="status-pill" [class]="'status-' + verificationStatus()">
+        {{ verificationStatus() === 'verified' ? 'KYC Verified' : (verificationStatus() === 'under_review' ? 'In Review' : 'KYC Pending') }}
+      </div>
+    </div>
+
+    <!-- Navigation List -->
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        @for (item of navItems; track item.route) {
+          <li class="nav-item">
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="nav-link-active"
+              class="nav-link"
+              (click)="closeSidebar()"
+            >
+              <app-icon [name]="item.icon" [size]="20" class="nav-icon"></app-icon>
+              <span class="nav-label">{{ item.label }}</span>
+              @if (item.badge) {
+                <span class="nav-badge">{{ item.badge }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- Sidebar Footer / User Card -->
+    <div class="sidebar-footer">
+      <div class="user-strip">
+        <div class="user-avatar">{{ userInitials() }}</div>
+        <div class="user-meta">
+          <span class="user-name">{{ user()?.full_name || 'Team Member' }}</span>
+          <span class="user-role-badge">{{ roleBadge() }}</span>
+        </div>
+        <button class="logout-icon-btn" type="button" title="Sign Out" (click)="logout()">
+          <app-icon name="logout" [size]="18"></app-icon>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Wrapper -->
+  <div class="main-wrapper">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" type="button" aria-label="Open sidebar" (click)="toggleSidebar()">
+          <app-icon name="menu" [size]="22"></app-icon>
+        </button>
+        <div class="breadcrumb-trail">
+          <span class="portal-tag">B2B Agency Portal</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Quick Action Buttons -->
+        <a routerLink="/agencies/leads/create" class="action-btn action-btn-secondary">
+          <app-icon name="plus" [size]="16"></app-icon>
+          <span>New Lead</span>
+        </a>
+        <a routerLink="/agencies/applications/create" class="action-btn action-btn-primary">
+          <app-icon name="sparkles" [size]="16"></app-icon>
+          <span>New Application</span>
+        </a>
+
+        <!-- User Menu Dropdown -->
+        <div class="profile-dropdown-container">
+          <button class="profile-trigger" type="button" (click)="toggleUserMenu()">
+            <div class="user-avatar-sm">{{ userInitials() }}</div>
+            <span class="user-trigger-name">{{ user()?.full_name }}</span>
+            <app-icon name="chevron" [size]="14"></app-icon>
+          </button>
+
+          @if (userMenuOpen()) {
+            <div class="dropdown-menu">
+              <div class="dropdown-header">
+                <strong>{{ user()?.full_name }}</strong>
+                <span>{{ user()?.email }}</span>
+                <span class="dropdown-role">{{ roleBadge() }}</span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a routerLink="/agencies/workspace" class="dropdown-item" (click)="closeUserMenu()">
+                <app-icon name="settings" [size]="16"></app-icon>
+                <span>Agency Settings & KYC</span>
+              </a>
+              <a routerLink="/agencies/team" class="dropdown-item" (click)="closeUserMenu()">
+                <app-icon name="categories" [size]="16"></app-icon>
+                <span>Team Caseload</span>
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout-item" type="button" (click)="logout(); closeUserMenu()">
+                <app-icon name="logout" [size]="16"></app-icon>
+                <span>Sign Out</span>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Body Outlet -->
+    <main class="page-content" (click)="closeUserMenu()">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

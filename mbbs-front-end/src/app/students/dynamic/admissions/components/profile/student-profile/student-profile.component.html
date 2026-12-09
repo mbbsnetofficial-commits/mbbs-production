@@ -1,0 +1,732 @@
+<div class="profile-page">
+  <!-- Profile Hero Header -->
+  <app-profile-header
+    [profile]="profile()"
+    (toggleDiscoverability)="onToggleDiscoverability()"
+    (photoSelected)="onPhotoSelected($event)"
+    (editModeToggled)="startEditPersonal()"
+  />
+
+  <!-- Main Profile Dashboard Section Cards -->
+  <main class="profile-sections-container">
+    <!-- Section 1: Personal Information -->
+    <section class="section-card" id="personal-section">
+        <div class="section-header">
+          <div class="title-wrap">
+            <div class="icon-wrap">
+              <app-icon name="profile" [size]="20" />
+            </div>
+            <div>
+              <h2>Personal Information</h2>
+              <p>Candidate identity, contact details, and residential information</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            @if (editingPersonal()) {
+              <button type="button" class="btn-cancel" [disabled]="isSavingPersonal()" (click)="cancelEditPersonal()">Cancel</button>
+              <button type="button" class="btn-save" [disabled]="isSavingPersonal()" (click)="savePersonal()">
+                <app-icon name="check" [size]="16" />
+                <span>{{ isSavingPersonal() ? 'Saving...' : 'Save' }}</span>
+              </button>
+            } @else {
+              <button type="button" class="btn-edit" (click)="startEditPersonal()">
+                <app-icon name="pencil" [size]="16" />
+                <span>Edit</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (editingPersonal()) {
+          <div class="form-grid">
+            <div class="form-group col-2">
+              <label>Full Legal Name (as per Passport / 10th Certificate)</label>
+              <input type="text" [(ngModel)]="personalDraft.fullName" required />
+            </div>
+            <!-- Enhanced Date of Birth Section -->
+            <div class="form-group col-2 dob-custom-card">
+              <div class="dob-card-header">
+                <div class="dob-title-meta">
+                  <label class="dob-main-label">
+                    Date of Birth <span class="required-asterisk">*</span>
+                  </label>
+                  <span class="dob-subtitle">Official candidate record • Must strictly match Class 10th Certificate or Passport</span>
+                </div>
+
+                @if (dobAge() !== null) {
+                  <div class="dob-age-badge" [class.eligible]="isMbbsAgeEligible() === true" [class.warning]="isMbbsAgeEligible() === false">
+                    @if (isMbbsAgeEligible() === true) {
+                      <app-icon name="check" [size]="14" />
+                      <span><strong>{{ dobAge() }} Years Old</strong> • MBBS Eligible</span>
+                    } @else {
+                      <app-icon name="clock" [size]="14" />
+                      <span><strong>{{ dobAge() }} Years Old</strong> • Under 17 yrs</span>
+                    }
+                  </div>
+                }
+              </div>
+
+              <!-- Process Step 1: Selectors for Day, Month, Year -->
+              <div class="dob-selectors-grid">
+                <!-- Day Select -->
+                <div class="dob-input-col">
+                  <label class="dob-part-label" for="dob-day-select">
+                    <span>Day</span>
+                    <span class="dob-part-hint">(DD)</span>
+                  </label>
+                  <div class="dob-select-wrapper">
+                    <select
+                      id="dob-day-select"
+                      class="dob-native-select"
+                      [ngModel]="dobDay()"
+                      (ngModelChange)="dobDay.set($event); onDobPartsChanged()"
+                    >
+                      <option value="">Select Day</option>
+                      @for (day of daysInMonth(); track day) {
+                        <option [value]="day < 10 ? '0' + day : '' + day">
+                          {{ day < 10 ? '0' + day : day }}
+                        </option>
+                      }
+                    </select>
+                    <app-icon name="chevron" [size]="14" class="select-arrow" />
+                  </div>
+                </div>
+
+                <!-- Month Select -->
+                <div class="dob-input-col month-col">
+                  <label class="dob-part-label" for="dob-month-select">
+                    <span>Month</span>
+                    <span class="dob-part-hint">(MM)</span>
+                  </label>
+                  <div class="dob-select-wrapper">
+                    <select
+                      id="dob-month-select"
+                      class="dob-native-select"
+                      [ngModel]="dobMonth()"
+                      (ngModelChange)="dobMonth.set($event); onDobPartsChanged()"
+                    >
+                      <option value="">Select Month</option>
+                      @for (m of monthsList; track m.value) {
+                        <option [value]="m.value">{{ m.name }}</option>
+                      }
+                    </select>
+                    <app-icon name="chevron" [size]="14" class="select-arrow" />
+                  </div>
+                </div>
+
+                <!-- Year Select -->
+                <div class="dob-input-col">
+                  <label class="dob-part-label" for="dob-year-select">
+                    <span>Year</span>
+                    <span class="dob-part-hint">(YYYY)</span>
+                  </label>
+                  <div class="dob-select-wrapper">
+                    <select
+                      id="dob-year-select"
+                      class="dob-native-select"
+                      [ngModel]="dobYear()"
+                      (ngModelChange)="dobYear.set($event); onDobPartsChanged()"
+                    >
+                      <option value="">Select Year</option>
+                      @for (year of birthYears; track year) {
+                        <option [value]="'' + year">{{ year }}</option>
+                      }
+                    </select>
+                    <app-icon name="chevron" [size]="14" class="select-arrow" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Process Step 2: Quick Student Year Selectors -->
+              <div class="dob-quick-row">
+                <span class="quick-title">Quick Student Birth Years:</span>
+                <div class="quick-buttons-wrap">
+                  @for (y of popularStudentYears; track y) {
+                    <button
+                      type="button"
+                      class="dob-quick-btn"
+                      [class.active]="dobYear() === '' + y"
+                      (click)="selectPopularYear(y)"
+                    >
+                      <span>{{ y }}</span>
+                      <small>({{ 2026 - y }}y)</small>
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <!-- Process Step 3: Verification & Official Format Preview -->
+              @if (formattedDobPreview()) {
+                <div class="dob-feedback-box success">
+                  <div class="feedback-left">
+                    <div class="feedback-badge-icon">
+                      <app-icon name="check" [size]="16" />
+                    </div>
+                    <div class="feedback-details">
+                      <span class="feedback-title">Official Recorded Date of Birth</span>
+                      <strong class="feedback-value">{{ formattedDobPreview() }}</strong>
+                    </div>
+                  </div>
+                  <div class="feedback-right">
+                    <span class="verification-tag">
+                      <app-icon name="sparkles" [size]="13" /> Verified Entry
+                    </span>
+                  </div>
+                </div>
+              } @else {
+                <div class="dob-feedback-box info">
+                  <div class="feedback-badge-icon info">
+                    <app-icon name="lightbulb" [size]="16" />
+                  </div>
+                  <div class="feedback-details">
+                    <span class="feedback-title">Process Instruction</span>
+                    <p class="feedback-hint">
+                      Please pick Day, Month, and Year. Medical Council guidelines require candidates to be at least 17 years old. Future dates are strictly disabled.
+                    </p>
+                  </div>
+                </div>
+              }
+            </div>
+
+            <div class="form-group">
+              <label>Gender</label>
+              <select [(ngModel)]="personalDraft.gender">
+                <option value="MALE">Male</option>
+                <option value="FEMALE">Female</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Nationality</label>
+              <input type="text" [(ngModel)]="personalDraft.nationality" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" [(ngModel)]="personalDraft.email" required />
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp Number</label>
+              <input type="tel" [(ngModel)]="personalDraft.phone" required />
+            </div>
+            <div class="form-group">
+              <label>City / District</label>
+              <input type="text" [(ngModel)]="personalDraft.city" required />
+            </div>
+            <div class="form-group">
+              <label>State / Province</label>
+              <input type="text" [(ngModel)]="personalDraft.state" required />
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <input type="text" [(ngModel)]="personalDraft.country" required />
+            </div>
+          </div>
+        } @else {
+          <div class="view-grid">
+            <div class="field-item"><span class="field-label">Full Name</span><strong class="field-value">{{ profile().personal.fullName || '—' }}</strong></div>
+            <div class="field-item">
+              <span class="field-label">Date of Birth</span>
+              <strong class="field-value dob-view-value">
+                <span>{{ formatDate(profile().personal.dob) }}</span>
+                @if (getAge(profile().personal.dob) !== null) {
+                  <span class="dob-view-age-pill">{{ getAge(profile().personal.dob) }} yrs</span>
+                }
+              </strong>
+            </div>
+            <div class="field-item"><span class="field-label">Gender</span><strong class="field-value">{{ formatGender(profile().personal.gender) }}</strong></div>
+            <div class="field-item"><span class="field-label">Nationality</span><strong class="field-value">{{ profile().personal.nationality || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">Email</span><strong class="field-value">{{ profile().personal.email || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">Phone</span><strong class="field-value">{{ profile().personal.phone || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">City</span><strong class="field-value">{{ profile().personal.city || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">State</span><strong class="field-value">{{ profile().personal.state || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">Country</span><strong class="field-value">{{ profile().personal.country || '—' }}</strong></div>
+          </div>
+        }
+      </section>
+
+      <!-- Section 2: Academic Records -->
+      <section class="section-card" id="academic-section">
+        <div class="section-header">
+          <div class="title-wrap">
+            <div class="icon-wrap">
+              <app-icon name="graduation-cap" [size]="20" />
+            </div>
+            <div>
+              <h2>Academic Records</h2>
+              <p>Senior secondary marks, board of education, and PCB aggregate</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            @if (editingAcademic()) {
+              <button type="button" class="btn-cancel" [disabled]="isSavingAcademic()" (click)="cancelEditAcademic()">Cancel</button>
+              <button type="button" class="btn-save" [disabled]="isSavingAcademic()" (click)="saveAcademic()">
+                <app-icon name="check" [size]="16" />
+                <span>{{ isSavingAcademic() ? 'Saving...' : 'Save' }}</span>
+              </button>
+            } @else {
+              <button type="button" class="btn-edit" (click)="startEditAcademic()">
+                <app-icon name="pencil" [size]="16" />
+                <span>Edit</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (editingAcademic()) {
+          <div class="form-grid">
+            <div class="form-group col-2">
+              <label>High School / Junior College Name</label>
+              <input type="text" [(ngModel)]="academicDraft.schoolName" placeholder="School name" />
+            </div>
+            <div class="form-group">
+              <label>Education Board</label>
+              <select [(ngModel)]="academicDraft.boardName">
+                @for (b of educationBoards; track b) {
+                  <option [value]="b">{{ b }}</option>
+                }
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Class 12th Passing Year</label>
+              <input type="number" [(ngModel)]="academicDraft.twelfthYear" placeholder="2026" />
+            </div>
+            <div class="form-group">
+              <label>Physics Score (out of 100)</label>
+              <input type="number" [(ngModel)]="academicDraft.physicsScore" max="100" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Chemistry Score (out of 100)</label>
+              <input type="number" [(ngModel)]="academicDraft.chemistryScore" max="100" min="0" />
+            </div>
+            <div class="form-group">
+              <label>Biology / Biotechnology (out of 100)</label>
+              <input type="number" [(ngModel)]="academicDraft.biologyScore" max="100" min="0" />
+            </div>
+            <div class="form-group">
+              <label>English Score (out of 100)</label>
+              <input type="number" [(ngModel)]="academicDraft.englishScore" max="100" min="0" />
+            </div>
+          </div>
+        } @else {
+          <div class="view-grid">
+            <div class="field-item"><span class="field-label">School Name</span><strong class="field-value">{{ profile().academic.schoolName || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">Board of Education</span><strong class="field-value">{{ profile().academic.boardName || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">12th Passing Year</span><strong class="field-value">{{ profile().academic.twelfthYear || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">PCB Aggregate</span><strong class="field-value highlight">{{ profile().academic.pcbPercentage !== undefined ? profile().academic.pcbPercentage + '%' : '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">Physics Marks</span><strong class="field-value">{{ profile().academic.physicsScore !== undefined ? profile().academic.physicsScore : '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">Chemistry Marks</span><strong class="field-value">{{ profile().academic.chemistryScore !== undefined ? profile().academic.chemistryScore : '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">Biology Marks</span><strong class="field-value">{{ profile().academic.biologyScore !== undefined ? profile().academic.biologyScore : '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">English Marks</span><strong class="field-value">{{ profile().academic.englishScore !== undefined ? profile().academic.englishScore : '—' }}</strong></div>
+          </div>
+        }
+      </section>
+
+      <!-- Section 3: Entrance Examinations -->
+      <section class="section-card" id="entrance-section">
+        <div class="section-header">
+          <div class="title-wrap">
+            <div class="icon-wrap">
+              <app-icon name="sparkles" [size]="20" />
+            </div>
+            <div>
+              <h2>NEET & Entrance Examinations</h2>
+              <p>National Eligibility cum Entrance Test scorecard details</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            @if (editingEntrance()) {
+              <button type="button" class="btn-cancel" [disabled]="isSavingEntrance()" (click)="cancelEditEntrance()">Cancel</button>
+              <button type="button" class="btn-save" [disabled]="isSavingEntrance()" (click)="saveEntrance()">
+                <app-icon name="check" [size]="16" />
+                <span>{{ isSavingEntrance() ? 'Saving...' : 'Save' }}</span>
+              </button>
+            } @else {
+              <button type="button" class="btn-edit" (click)="startEditEntrance()">
+                <app-icon name="pencil" [size]="16" />
+                <span>Edit</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (editingEntrance()) {
+          @for (exam of entranceDraft; track exam.id) {
+            <div class="form-grid exam-block">
+              <div class="form-group">
+                <label>Examination Type</label>
+                <input type="text" [value]="exam.examType" disabled />
+              </div>
+              <div class="form-group">
+                <label>Exam Year</label>
+                <input type="number" [(ngModel)]="exam.year" />
+              </div>
+              <div class="form-group">
+                <label>Roll / Registration Number</label>
+                <input type="text" [(ngModel)]="exam.rollNumber" placeholder="e.g. 2601004821" />
+              </div>
+              <div class="form-group">
+                <label>Score (Marks out of {{ exam.maxScore || 720 }})</label>
+                <input type="number" [(ngModel)]="exam.score" min="0" [max]="exam.maxScore || 720" />
+              </div>
+              <div class="form-group col-2">
+                <label class="check-label">
+                  <input type="checkbox" [(ngModel)]="exam.qualified" />
+                  <span>Officially {{ exam.examType === 'NEET' ? 'NEET' : exam.examType }} Qualified Candidate</span>
+                </label>
+              </div>
+            </div>
+          }
+        } @else {
+          <div class="exams-list">
+            @for (exam of profile().entranceExams; track exam.id) {
+              <div class="exam-card">
+                <div class="exam-top">
+                  <div class="exam-title-group">
+                    <span class="exam-dot" aria-hidden="true"></span>
+                    <strong class="exam-badge">{{ exam.examType }} {{ exam.year || '' }}</strong>
+                  </div>
+                  @if (exam.qualified) {
+                    <span class="qual-badge">
+                      <app-icon name="check" [size]="12" />
+                      <span>Qualified</span>
+                    </span>
+                  }
+                </div>
+
+                <div class="exam-divider"></div>
+
+                <div class="exam-metrics">
+                  <div class="metric-block score-block">
+                    <span class="metric-label">Score</span>
+                    <div class="score-row">
+                      <strong class="score-val">{{ exam.score !== undefined ? exam.score : '—' }}</strong>
+                      <span class="score-denom">/ {{ exam.maxScore || 720 }}</span>
+                    </div>
+                  </div>
+
+                  @if (exam.rollNumber) {
+                    <div class="metric-block roll-block">
+                      <span class="metric-label">Roll Number</span>
+                      <span class="roll-badge">{{ exam.rollNumber }}</span>
+                    </div>
+                  }
+                </div>
+              </div>
+            } @empty {
+              <div class="empty-inline">
+                <p>No entrance examination scores registered yet. Click edit to add your NEET scorecard.</p>
+              </div>
+            }
+          </div>
+        }
+      </section>
+
+      <!-- Section 4: MBBS Preferences -->
+      <section class="section-card" id="preferences-section">
+        <div class="section-header">
+          <div class="title-wrap">
+            <div class="icon-wrap">
+              <app-icon name="globe" [size]="20" />
+            </div>
+            <div>
+              <h2>MBBS Matching Preferences</h2>
+              <p>Target countries, budget parameters, and campus preferences</p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            @if (editingPreferences()) {
+              <button type="button" class="btn-cancel" [disabled]="isSavingPreferences()" (click)="cancelEditPreferences()">Cancel</button>
+              <button type="button" class="btn-save" [disabled]="isSavingPreferences()" (click)="savePreferences()">
+                <app-icon name="check" [size]="16" />
+                <span>{{ isSavingPreferences() ? 'Saving...' : 'Save' }}</span>
+              </button>
+            } @else {
+              <button type="button" class="btn-edit" (click)="startEditPreferences()">
+                <app-icon name="pencil" [size]="16" />
+                <span>Edit</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (editingPreferences()) {
+          <div class="pref-form">
+            <div class="form-group">
+              <label>Target Destination Countries (Click to toggle)</label>
+              <div class="country-chips">
+                @for (country of popularCountries; track country) {
+                  <button
+                    type="button"
+                    class="chip"
+                    [class.selected]="preferencesDraft.preferredCountries.includes(country)"
+                    (click)="toggleCountryPreference(country)"
+                  >
+                    <span>{{ country }}</span>
+                    @if (preferencesDraft.preferredCountries.includes(country)) {
+                      <app-icon name="check" [size]="12" />
+                    }
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Target Intake Cohort</label>
+                <select [(ngModel)]="preferencesDraft.preferredIntake[0]">
+                  @for (opt of intakeOptions; track opt) {
+                    <option [value]="opt">{{ opt }}</option>
+                  }
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Annual Budget (USD)</label>
+                <input type="number" [(ngModel)]="preferencesDraft.preferredBudgetUsd" placeholder="e.g. 5000" />
+              </div>
+              <div class="form-group">
+                <label>Medium of Instruction</label>
+                <select [(ngModel)]="preferencesDraft.preferredLanguage">
+                  <option value="English">100% English Medium</option>
+                  <option value="Bilingual">Bilingual</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="check-label">
+                  <input type="checkbox" [(ngModel)]="preferencesDraft.hostelRequired" />
+                  <span>On-campus University Hostel Required</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        } @else {
+          <div class="view-grid">
+            <div class="field-item"><span class="field-label">Target Intake</span><strong class="field-value">{{ (profile().preferences.preferredIntake && profile().preferences.preferredIntake.length > 0 && profile().preferences.preferredIntake[0]) || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">Annual Budget</span><strong class="field-value">{{ profile().preferences.preferredBudgetUsd !== undefined ? (profile().preferences.preferredBudgetUsd | currency: 'USD': 'symbol': '1.0-0') : 'Flexible' }}</strong></div>
+            <div class="field-item"><span class="field-label">Instruction Medium</span><strong class="field-value">{{ profile().preferences.preferredLanguage || '—' }}</strong></div>
+            <div class="field-item"><span class="field-label">Hostel Required</span><strong class="field-value">{{ profile().preferences.hostelRequired === true ? 'Yes' : profile().preferences.hostelRequired === false ? 'No' : '—' }}</strong></div>
+          </div>
+        }
+      </section>
+
+      <!-- Section 5: Essential Documents -->
+      <section class="section-card" id="documents-section">
+        <div class="section-header">
+          <div class="title-wrap">
+            <div class="icon-wrap">
+              <app-icon name="bookmark" [size]="20" />
+            </div>
+            <div>
+              <h2>Essential Documents</h2>
+              <p>Upload official verification documents required for direct university eligibility check</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="docs-grid">
+          <!-- Passport -->
+          <div class="doc-card" [class.uploaded]="getDocumentByType('PASSPORT')">
+            <div class="doc-info">
+              <div class="doc-icon"><app-icon name="bookmark" [size]="20" /></div>
+              <div>
+                <h4>International Passport</h4>
+                <p>Valid front & back photo ID page</p>
+                @if (getDocumentByType('PASSPORT'); as doc) {
+                  <span class="status-tag uploaded"><app-icon name="check" [size]="12" /> Uploaded ({{ doc.fileName }})</span>
+                } @else {
+                  <span class="status-tag pending">Not Uploaded</span>
+                }
+              </div>
+            </div>
+            <div class="doc-action">
+              @if (getDocumentByType('PASSPORT'); as doc) {
+                <button type="button" class="btn-remove" [disabled]="isDeletingDocument() === 'PASSPORT' || isUploadingDocument() === 'PASSPORT'" (click)="removeDocument(doc.id)">
+                  {{ isDeletingDocument() === 'PASSPORT' ? 'Removing...' : 'Remove' }}
+                </button>
+              } @else {
+                <label class="btn-upload" [class.disabled]="isUploadingDocument() === 'PASSPORT'">
+                  <span>{{ isUploadingDocument() === 'PASSPORT' ? 'Uploading...' : 'Upload' }}</span>
+                  <input type="file" (change)="onFileUpload($event, 'PASSPORT')" accept=".pdf,.png,.jpeg,.jpg,.webp" [disabled]="isUploadingDocument() === 'PASSPORT'" hidden />
+                </label>
+              }
+            </div>
+          </div>
+
+          <!-- Class 10th Certificate -->
+          <div class="doc-card" [class.uploaded]="getDocumentByType('TENTH_CERTIFICATE')">
+            <div class="doc-info">
+              <div class="doc-icon"><app-icon name="bookmark" [size]="20" /></div>
+              <div>
+                <h4>Class 10th Certificate</h4>
+                <p>Date of birth proof</p>
+                @if (getDocumentByType('TENTH_CERTIFICATE'); as doc) {
+                  <span class="status-tag uploaded"><app-icon name="check" [size]="12" /> Uploaded ({{ doc.fileName }})</span>
+                } @else {
+                  <span class="status-tag pending">Not Uploaded</span>
+                }
+              </div>
+            </div>
+            <div class="doc-action">
+              @if (getDocumentByType('TENTH_CERTIFICATE'); as doc) {
+                <button type="button" class="btn-remove" [disabled]="isDeletingDocument() === 'TENTH_CERTIFICATE' || isUploadingDocument() === 'TENTH_CERTIFICATE'" (click)="removeDocument(doc.id)">
+                  {{ isDeletingDocument() === 'TENTH_CERTIFICATE' ? 'Removing...' : 'Remove' }}
+                </button>
+              } @else {
+                <label class="btn-upload" [class.disabled]="isUploadingDocument() === 'TENTH_CERTIFICATE'">
+                  <span>{{ isUploadingDocument() === 'TENTH_CERTIFICATE' ? 'Uploading...' : 'Upload' }}</span>
+                  <input type="file" (change)="onFileUpload($event, 'TENTH_CERTIFICATE')" accept=".pdf,.png,.jpeg,.jpg,.webp" [disabled]="isUploadingDocument() === 'TENTH_CERTIFICATE'" hidden />
+                </label>
+              }
+            </div>
+          </div>
+
+          <!-- Class 12th PCB Marksheet -->
+          <div class="doc-card" [class.uploaded]="getDocumentByType('TWELFTH_CERTIFICATE')">
+            <div class="doc-info">
+              <div class="doc-icon"><app-icon name="bookmark" [size]="20" /></div>
+              <div>
+                <h4>Class 12th PCB Marksheet</h4>
+                <p>Physics, Chemistry, Biology scores</p>
+                @if (getDocumentByType('TWELFTH_CERTIFICATE'); as doc) {
+                  <span class="status-tag uploaded"><app-icon name="check" [size]="12" /> Uploaded ({{ doc.fileName }})</span>
+                } @else {
+                  <span class="status-tag pending">Not Uploaded</span>
+                }
+              </div>
+            </div>
+            <div class="doc-action">
+              @if (getDocumentByType('TWELFTH_CERTIFICATE'); as doc) {
+                <button type="button" class="btn-remove" [disabled]="isDeletingDocument() === 'TWELFTH_CERTIFICATE' || isUploadingDocument() === 'TWELFTH_CERTIFICATE'" (click)="removeDocument(doc.id)">
+                  {{ isDeletingDocument() === 'TWELFTH_CERTIFICATE' ? 'Removing...' : 'Remove' }}
+                </button>
+              } @else {
+                <label class="btn-upload" [class.disabled]="isUploadingDocument() === 'TWELFTH_CERTIFICATE'">
+                  <span>{{ isUploadingDocument() === 'TWELFTH_CERTIFICATE' ? 'Uploading...' : 'Upload' }}</span>
+                  <input type="file" (change)="onFileUpload($event, 'TWELFTH_CERTIFICATE')" accept=".pdf,.png,.jpeg,.jpg,.webp" [disabled]="isUploadingDocument() === 'TWELFTH_CERTIFICATE'" hidden />
+                </label>
+              }
+            </div>
+          </div>
+
+          <!-- NEET Official Scorecard -->
+          <div class="doc-card" [class.uploaded]="getDocumentByType('NEET_SCORECARD')">
+            <div class="doc-info">
+              <div class="doc-icon"><app-icon name="bookmark" [size]="20" /></div>
+              <div>
+                <h4>NEET Official Scorecard</h4>
+                <p>NTA verified scorecard PDF</p>
+                @if (getDocumentByType('NEET_SCORECARD'); as doc) {
+                  <span class="status-tag uploaded"><app-icon name="check" [size]="12" /> Uploaded ({{ doc.fileName }})</span>
+                } @else {
+                  <span class="status-tag pending">Not Uploaded</span>
+                }
+              </div>
+            </div>
+            <div class="doc-action">
+              @if (getDocumentByType('NEET_SCORECARD'); as doc) {
+                <button type="button" class="btn-remove" [disabled]="isDeletingDocument() === 'NEET_SCORECARD' || isUploadingDocument() === 'NEET_SCORECARD'" (click)="removeDocument(doc.id)">
+                  {{ isDeletingDocument() === 'NEET_SCORECARD' ? 'Removing...' : 'Remove' }}
+                </button>
+              } @else {
+                <label class="btn-upload" [class.disabled]="isUploadingDocument() === 'NEET_SCORECARD'">
+                  <span>{{ isUploadingDocument() === 'NEET_SCORECARD' ? 'Uploading...' : 'Upload' }}</span>
+                  <input type="file" (change)="onFileUpload($event, 'NEET_SCORECARD')" accept=".pdf,.png,.jpeg,.jpg,.webp" [disabled]="isUploadingDocument() === 'NEET_SCORECARD'" hidden />
+                </label>
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Account Security & Data Erasure (Danger Zone) -->
+      <section class="section-card danger-zone-card" id="danger-zone-section">
+        <div class="section-header">
+          <div class="title-wrap">
+            <div class="icon-wrap danger-icon-wrap">
+              <app-icon name="trash" [size]="20" />
+            </div>
+            <div>
+              <h2>Account Security & Data Erasure</h2>
+              <p>Indian DPDP Act 2023 compliance, privacy rights, and permanent account closure</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="danger-zone-body">
+          <div class="danger-callout">
+            <div class="danger-callout-icon">
+              <app-icon name="close" [size]="18" />
+            </div>
+            <div class="danger-callout-content">
+              <strong>Need to close your MBBS.NET account?</strong>
+              <p>
+                Deleting your account is permanent. All recorded test attempts, mock scorecards,
+                university invitations, personalized analytics, and uploaded verification documents
+                will be permanently purged from active databases.
+              </p>
+            </div>
+          </div>
+
+          <div class="process-overview-card">
+            <h4 class="process-title">What happens during account deletion:</h4>
+            <div class="process-steps-grid">
+              <div class="process-step-item">
+                <div class="step-badge">1</div>
+                <div class="step-text">
+                  <strong>Submit Request</strong>
+                  <p>Confirm your registered identifier and reason on the deletion page.</p>
+                </div>
+              </div>
+
+              <div class="process-step-item">
+                <div class="step-badge">2</div>
+                <div class="step-text">
+                  <strong>Instant Unlisting</strong>
+                  <p>Your profile and scores are immediately hidden from university partners.</p>
+                </div>
+              </div>
+
+              <div class="process-step-item">
+                <div class="step-badge">3</div>
+                <div class="step-text">
+                  <strong>7-Day Grace Window</strong>
+                  <p>Change your mind? Cancel anytime within 7 days by contacting support.</p>
+                </div>
+              </div>
+
+              <div class="process-step-item">
+                <div class="step-badge">4</div>
+                <div class="step-text">
+                  <strong>Cryptographic Purge</strong>
+                  <p>Permanent, irreversible wipe of all records under DPDP Act 2023.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="danger-action-footer">
+            <div class="danger-meta">
+              <span class="danger-tag">Irreversible Action</span>
+              <span class="danger-hint">You will be redirected to the dedicated verification portal</span>
+            </div>
+            <a routerLink="/delete-account" class="btn-danger-redirect">
+              <app-icon name="trash" [size]="16" />
+              <span>Go to Account Deletion Page</span>
+              <app-icon name="arrow-right" [size]="14" />
+            </a>
+          </div>
+        </div>
+      </section>
+  </main>
+
+  <!-- Toast Message -->
+  @if (showSuccessToast()) {
+    <div class="toast-popup" role="status">
+      <app-icon name="check" [size]="18" />
+      <span>{{ showSuccessToast() }}</span>
+    </div>
+  }
+</div>

@@ -1,0 +1,80 @@
+<section
+  class="landing-faq-section"
+  id="faq"
+  aria-labelledby="faq-heading"
+  [class.is-revealed]="isRevealed()"
+>
+  <div class="faq-container">
+    <!-- Centered Heading matching reference image -->
+    <h2 id="faq-heading" class="faq-heading">FAQ’s</h2>
+
+    <!-- Centered Category Pills -->
+    <div class="faq-pills" role="tablist" aria-label="FAQ Categories">
+      @for (cat of categories; track cat.id; let cIdx = $index) {
+        <button
+          type="button"
+          role="tab"
+          class="faq-pill-btn"
+          [class.is-active]="activeCategory() === cat.id"
+          [attr.aria-selected]="activeCategory() === cat.id"
+          [attr.aria-controls]="'faq-panel-group-' + cat.id"
+          [id]="'faq-tab-' + cat.id"
+          (click)="selectCategory(cat.id)"
+          (keydown)="onPillKeyDown($event, cIdx)"
+        >
+          {{ cat.label }}
+        </button>
+      }
+    </div>
+
+    <!-- Centered Accordion Card Box -->
+    <div
+      class="faq-card-box"
+      role="tabpanel"
+      [id]="'faq-panel-group-' + activeCategory()"
+      [attr.aria-labelledby]="'faq-tab-' + activeCategory()"
+    >
+      <div class="faq-accordion" role="list">
+        @for (item of filteredFaqs(); track item.id; let idx = $index; let last = $last) {
+          <div
+            class="faq-item"
+            [class.is-open]="isOpen(item.id)"
+            [class.is-last]="last"
+            role="listitem"
+          >
+            <button
+              type="button"
+              class="faq-trigger"
+              [id]="'faq-trigger-' + item.id"
+              [attr.aria-expanded]="isOpen(item.id)"
+              [attr.aria-controls]="'faq-panel-' + item.id"
+              (click)="toggleItem(item.id)"
+              (keydown)="onTriggerKeyDown($event, idx)"
+            >
+              <span class="faq-question">{{ item.question }}</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <span class="icon-line icon-h"></span>
+                <span
+                  class="icon-line icon-v"
+                  [class.is-hidden]="isOpen(item.id)"
+                ></span>
+              </span>
+            </button>
+
+            <div
+              class="faq-panel"
+              [id]="'faq-panel-' + item.id"
+              role="region"
+              [attr.aria-labelledby]="'faq-trigger-' + item.id"
+              [class.is-expanded]="isOpen(item.id)"
+            >
+              <div class="faq-answer-inner">
+                <p class="faq-answer-text">{{ item.answer }}</p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

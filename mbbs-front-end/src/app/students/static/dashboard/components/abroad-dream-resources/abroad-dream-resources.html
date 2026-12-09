@@ -1,0 +1,163 @@
+<section class="abroad-dream-section" aria-label="Everything you need for your Abroad dream">
+  <div class="abroad-dream-container">
+    <!-- Header Block Matching User Reference Image -->
+    <header class="abroad-dream-header">
+      <h2 class="abroad-dream-title">{{ heading }}</h2>
+      <p class="abroad-dream-subtitle">{{ subtitle }}</p>
+    </header>
+
+    <!-- 4 Downloadable Guide Cards Grid -->
+    <div class="abroad-dream-grid">
+      @for (guide of guides; track guide.id) {
+        <article class="resource-card" [attr.aria-label]="guide.title + ' Guide'">
+          <div class="resource-card-inner">
+            <h3 class="resource-card-title">{{ guide.title }}</h3>
+            <div class="resource-card-img-wrap">
+              <img
+                [src]="guide.image"
+                [alt]="guide.imageAlt"
+                class="resource-card-img"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <button
+            type="button"
+            class="resource-download-btn"
+            (click)="openDownloadModal(guide)"
+            [attr.aria-label]="'Download ' + guide.title + ' Guide (PDF)'"
+          >
+            <span>Download</span>
+            <svg
+              class="download-tray-icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </button>
+        </article>
+      }
+    </div>
+  </div>
+
+  <!-- Download Pop-up Modal (Matching User Reference Image with #e2fe54 Primary CTA) -->
+  @if (isModalOpen()) {
+    <div
+      class="download-modal-backdrop"
+      (click)="closeModal()"
+      role="presentation"
+    >
+      <div
+        class="download-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="download-modal-title"
+      >
+        <!-- Modal Close Button (×) -->
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        <h3 id="download-modal-title" class="download-modal-title">
+          Share your number here<br />
+          and get instant access to your guide!
+        </h3>
+
+        <form class="download-modal-form" (submit)="onDownloadSubmit($event)">
+          <!-- Mobile Number Pill Input -->
+          <div class="mobile-input-pill" [class.has-error]="errorMessage()">
+            <span class="country-prefix">+91</span>
+            <input
+              type="tel"
+              class="mobile-number-input"
+              placeholder="Mobile Number"
+              [value]="mobileNumber()"
+              (input)="onMobileInput($any($event.target).value)"
+              maxlength="10"
+              inputmode="numeric"
+              autocomplete="tel"
+              required
+              autofocus
+              aria-label="Mobile Number"
+            />
+          </div>
+
+          @if (errorMessage()) {
+            <p class="modal-error-msg" role="alert">{{ errorMessage() }}</p>
+          }
+
+          <!-- Download Now Pill Button (#e2fe54 Primary Lime Theme) -->
+          <button
+            type="submit"
+            class="btn-download-now"
+            [disabled]="isSubmitting()"
+            aria-label="Download now"
+          >
+            @if (isSubmitting()) {
+              <span class="spinner-ring" aria-hidden="true"></span>
+              <span>Verifying...</span>
+            } @else {
+              <span>Download now</span>
+            }
+          </button>
+        </form>
+
+        <div class="modal-footer-separator" aria-hidden="true"></div>
+
+        <p class="modal-legal-note">
+          By continuing, you agree to our
+          <a href="javascript:void(0)" class="legal-link">terms</a> and
+          <a href="javascript:void(0)" class="legal-link">privacy policy</a>
+        </p>
+      </div>
+    </div>
+  }
+
+  <!-- Floating Toast Notification on Successful Download -->
+  @if (isToastVisible()) {
+    <div class="abroad-toast-notification" role="status" aria-live="polite">
+      <div class="toast-check-bubble" aria-hidden="true">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#092B2A"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <div class="toast-text-wrap">
+        <span class="toast-title">Download Started!</span>
+        <span class="toast-desc">{{ toastMessage() }}</span>
+      </div>
+      <button
+        type="button"
+        class="toast-close"
+        (click)="closeToast()"
+        aria-label="Dismiss notification"
+      >
+        &times;
+      </button>
+    </div>
+  }
+</section>

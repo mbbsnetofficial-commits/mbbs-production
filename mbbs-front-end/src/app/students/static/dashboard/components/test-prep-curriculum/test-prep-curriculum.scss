@@ -1,0 +1,945 @@
+// ===========================================================================
+// TEST PREP CURRICULUM SECTION (NEET, UCAT, MCAT)
+// Branded with Signature #e2fe54 Primary Lime Theme
+// Single-word titles (NEET / UCAT / MCAT)
+// White "Book a FREE Demo" + Black "Start Test" CTA buttons
+// Interactive Celebration Pop-up Modal (Matching User Reference Image 2)
+// ===========================================================================
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.test-prep-curriculum-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(36px, 4vw, 56px) 0 clamp(44px, 4.5vw, 68px) 0;
+  box-sizing: border-box;
+}
+
+.test-prep-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3vw, 48px);
+  box-sizing: border-box;
+}
+
+// ---------------------------------------------------------------------------
+// Section Header
+// ---------------------------------------------------------------------------
+.test-prep-header {
+  text-align: center;
+  margin: 0 auto clamp(24px, 3vw, 36px);
+}
+
+.test-prep-title {
+  font-family: var(--font-sans, 'Satoshi', system-ui, -apple-system, sans-serif);
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 850;
+  color: #111827;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Floating Filter Tabs Pill Bar (NEET, UCAT, MCAT)
+// ---------------------------------------------------------------------------
+.test-prep-tabs-nav {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 clamp(28px, 3.5vw, 42px);
+}
+
+.test-prep-tabs-pill-bar {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 6px 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  gap: 8px;
+  box-sizing: border-box;
+
+  @media (max-width: 480px) {
+    width: 100%;
+    justify-content: space-between;
+    padding: 5px;
+    gap: 4px;
+  }
+}
+
+.tab-course-btn {
+  border: none;
+  background: transparent;
+  padding: 11px 36px;
+  border-radius: 9999px;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: clamp(15.5px, 1.25vw, 17.5px);
+  font-weight: 750;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  white-space: nowrap;
+
+  &:hover:not(.active) {
+    color: #092b2a;
+    background: #f8fafc;
+  }
+
+  // Active Tab Pill - Styled with Primary Brand Color #e2fe54
+  &.active {
+    background: #e2fe54;
+    color: #092b2a;
+    font-weight: 850;
+    box-shadow: 0 4px 14px rgba(226, 254, 84, 0.45);
+    border: 1px solid rgba(9, 43, 42, 0.08);
+  }
+
+  @media (max-width: 480px) {
+    padding: 9px 20px;
+    font-size: 14.5px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Main Showcase Card (Signature #e2fe54 Primary Lime Theme - Matched Alignment)
+// ---------------------------------------------------------------------------
+.test-prep-showcase-card {
+  position: relative;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  background: #e2fe54;
+  border-radius: clamp(28px, 3vw, 38px);
+  padding: clamp(38px, 4vw, 54px) clamp(34px, 4.4vw, 68px);
+  box-sizing: border-box;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 18px 52px rgba(226, 254, 84, 0.32), 0 4px 14px rgba(9, 43, 42, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 4.5vw, 60px);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Left Column: Course Details & Action Buttons
+// ---------------------------------------------------------------------------
+.card-content-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+// Single-Word Title (Only NEET / UCAT / MCAT)
+.course-single-wordmark {
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  font-size: clamp(40px, 4.5vw, 56px);
+  font-weight: 900;
+  color: #092b2a;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin: 0 0 clamp(14px, 1.8vw, 20px) 0;
+  user-select: none;
+}
+
+.course-para {
+  font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+  font-size: clamp(15.5px, 1.22vw, 17px);
+  line-height: 1.64;
+  color: #092b2a;
+  margin: 0 0 15px 0;
+  max-width: 580px;
+  font-weight: 550;
+
+  &.course-para-secondary {
+    margin-bottom: clamp(24px, 2.8vw, 32px);
+  }
+}
+
+// Action Buttons Group: White "Book a FREE Demo" + Black "Start Test"
+.card-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-demo-pill {
+  background: #ffffff;
+  color: #092b2a;
+  border: 2px solid #092b2a;
+  border-radius: 9999px;
+  padding: 14px 32px;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: clamp(15.5px, 1.2vw, 17px);
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 14px rgba(9, 43, 42, 0.12);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              color 0.2s ease,
+              box-shadow 0.2s ease;
+
+  &:hover {
+    background: #092b2a;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(9, 43, 42, 0.24);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-start-test-pill {
+  background: #092b2a;
+  color: #ffffff;
+  border: 2px solid #092b2a;
+  border-radius: 9999px;
+  padding: 14px 36px;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: clamp(15.5px, 1.2vw, 17px);
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(9, 43, 42, 0.24);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
+
+  &:hover {
+    background: #18181b;
+    border-color: #18181b;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(9, 43, 42, 0.32);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Right Column: Video Container / Placeholder Frame
+// ---------------------------------------------------------------------------
+.card-video-col {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+
+  @media (max-width: 900px) {
+    justify-content: center;
+  }
+}
+
+.video-card-container {
+  width: 100%;
+  max-width: 405px;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 18px 42px rgba(9, 43, 42, 0.2);
+  cursor: pointer;
+  background: #fdfaf4;
+  aspect-ratio: 345 / 379;
+  outline: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 48px rgba(9, 43, 42, 0.26);
+
+    .play-glass-disc {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(255, 255, 255, 0.95);
+    }
+  }
+
+  @media (max-width: 900px) {
+    max-width: 420px;
+  }
+}
+
+.actual-video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-placeholder-frame {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+// Glassmorphism Play Button Overlay (Matching Reference Image)
+.video-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.play-glass-disc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.2s ease;
+
+  .play-triangle-svg {
+    width: 28px;
+    height: 28px;
+    fill: #092b2a;
+    margin-left: 4px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Reference Pop-up Modal (Matching User Reference Image 2)
+// ---------------------------------------------------------------------------
+.expert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: clamp(12px, 3vw, 24px);
+  box-sizing: border-box;
+  animation: modalFadeIn 0.22s ease-out;
+}
+
+.expert-modal-dialog.masterclass-modal-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: clamp(20px, 2.5vw, 28px);
+  width: 100%;
+  max-width: 900px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.35);
+  animation: modalSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  color: #4b5563;
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.18s ease;
+
+  &:hover {
+    background: #f3f4f6;
+    color: #111827;
+    transform: scale(1.06);
+  }
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.35fr;
+  min-height: 520px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Left Banner Column (Lime #e2fe54 with Confetti & 3D Graduation Cap)
+// ---------------------------------------------------------------------------
+.modal-banner-col {
+  background: #e2fe54;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 3.4vw, 42px) clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+
+  @media (max-width: 768px) {
+    padding: 22px 20px 18px;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 14px;
+    border-radius: 2px;
+    opacity: 0.85;
+
+    &.c1 { top: 12%; left: 16%; background: #00A859; transform: rotate(18deg); }
+    &.c2 { top: 22%; right: 20%; background: #38bdf8; transform: rotate(-25deg); }
+    &.c3 { top: 40%; left: 24%; background: #f97316; transform: rotate(45deg); }
+    &.c4 { top: 52%; right: 14%; background: #00A859; transform: rotate(-12deg); }
+    &.c5 { top: 68%; left: 12%; background: #ffffff; transform: rotate(30deg); }
+    &.c6 { top: 30%; right: 34%; background: #fbbf24; transform: rotate(-35deg); }
+    &.c7 { top: 82%; left: 28%; background: #38bdf8; transform: rotate(15deg); }
+    &.c8 { top: 78%; right: 12%; background: #ff7849; transform: rotate(30deg); }
+  }
+}
+
+.modal-banner-title {
+  margin: 0;
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  font-size: clamp(24px, 2.9vw, 36px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #092B2A;
+  letter-spacing: -0.015em;
+  position: relative;
+  z-index: 2;
+  text-align: left;
+
+  @media (max-width: 768px) {
+    font-size: clamp(17px, 4.4vw, 21px);
+    line-height: 1.22;
+    max-width: 65%;
+
+    br {
+      display: inline;
+      content: ' ';
+    }
+  }
+}
+
+.grad-cap-art {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+
+  .grad-cap-3d-img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 14px 28px rgba(9, 43, 42, 0.22));
+    margin-bottom: -16px;
+  }
+
+  @media (max-width: 768px) {
+    margin-top: 0;
+    width: auto;
+    flex-shrink: 0;
+
+    .grad-cap-3d-img {
+      max-width: 105px;
+      max-height: 100px;
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Right Form Column (White Form & Hotline Reach)
+// ---------------------------------------------------------------------------
+.modal-form-col {
+  padding: clamp(28px, 3.4vw, 42px) clamp(24px, 3.2vw, 42px) clamp(22px, 2.8vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  text-align: left;
+  background: #ffffff;
+
+  @media (max-width: 768px) {
+    padding: 22px 20px 20px;
+    gap: 16px;
+  }
+}
+
+.modal-brand-header {
+  margin-bottom: clamp(10px, 1.4vw, 16px);
+
+  .modal-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    .modal-brand-logo-img {
+      width: clamp(28px, 3vw, 32px);
+      height: clamp(28px, 3vw, 32px);
+      border-radius: 8px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand-text {
+      font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+      font-size: clamp(19px, 2vw, 21px);
+      font-weight: 800;
+      color: #092B2A;
+      letter-spacing: -0.01em;
+
+      .brand-dot {
+        color: #00A859;
+      }
+    }
+  }
+}
+
+.modal-lead-heading {
+  margin: 0 0 clamp(14px, 1.8vw, 24px) 0;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: clamp(16px, 1.6vw, 21px);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #1f2937;
+  text-align: left;
+
+  strong {
+    font-weight: 800;
+    color: #092B2A;
+  }
+
+  @media (max-width: 768px) {
+    font-size: clamp(15px, 4vw, 17.5px);
+    margin-bottom: 14px;
+  }
+}
+
+.callback-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.4vw, 14px);
+  margin-bottom: clamp(14px, 2vw, 24px);
+}
+
+// Seamless Phone Input Pill (NO Inner Box!)
+.phone-input-group {
+  display: flex;
+  align-items: center;
+  background: #f3f4f6;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 0;
+  min-height: 50px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: all 0.2s ease;
+
+  &:focus-within {
+    background: #ffffff;
+    border-color: #092B2A;
+    box-shadow: 0 0 0 3px rgba(226, 254, 84, 0.7);
+  }
+
+  &.has-error {
+    border-color: #ef4444;
+    background: #fff5f5;
+  }
+
+  .country-prefix-pill {
+    padding: 0 clamp(14px, 1.6vw, 18px);
+    font-family: var(--font-sans, 'Satoshi', sans-serif);
+    font-size: clamp(14.5px, 1.4vw, 16px);
+    font-weight: 700;
+    color: #374151;
+    border-right: 1.5px solid #e5e7eb;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 52%;
+  }
+
+  .mobile-input-field,
+  input.mobile-input-field,
+  input[type='tel'] {
+    flex: 1;
+    width: 100%;
+    height: 100% !important;
+    min-height: 48px;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding: 0 clamp(12px, 1.5vw, 18px) !important;
+    font-family: var(--font-sans, 'Satoshi', sans-serif);
+    font-size: clamp(14.5px, 1.4vw, 16px);
+    font-weight: 500;
+    color: #111827;
+    margin: 0 !important;
+    min-width: 0;
+
+    &:focus,
+    &:active,
+    &:hover {
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    &::placeholder {
+      color: #9ca3af;
+      font-weight: 400;
+      opacity: 1;
+    }
+  }
+}
+
+.form-error-msg {
+  margin: -4px 0 0 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #dc2626;
+  text-align: left;
+}
+
+.callback-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 999px;
+  border: 0;
+  background: #18181b;
+  color: #ffffff;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: clamp(14.5px, 1.4vw, 16px);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover:not(:disabled) {
+    background: #092B2A;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Success Card
+.callback-success-card {
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  .success-icon-wrap {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #22c55e;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .success-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: #14532d;
+  }
+
+  .success-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: #166534;
+    line-height: 1.45;
+  }
+}
+
+// Secondary Contact Wrap (Scan to Chat + Phone Reach)
+.secondary-contact-wrap {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 24px);
+  padding-top: clamp(10px, 1.4vw, 16px);
+  border-top: 1px solid #f1f5f9;
+  margin-bottom: 12px;
+
+  .scan-chat-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    .chat-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    .qr-code-link {
+      display: block;
+      padding: 4px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        border-color: #25D366;
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+        transform: scale(1.04);
+      }
+
+      .qr-svg {
+        width: clamp(52px, 6vw, 68px);
+        height: clamp(52px, 6vw, 68px);
+        display: block;
+      }
+    }
+  }
+
+  .phone-reach-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    .reach-label {
+      font-size: clamp(12px, 1.3vw, 13px);
+      color: #64748b;
+      line-height: 1.3;
+    }
+
+    .reach-number {
+      font-family: var(--font-sans, 'Satoshi', sans-serif);
+      font-size: clamp(15.5px, 1.8vw, 19px);
+      font-weight: 850;
+      color: #092B2A;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: color 0.18s ease;
+
+      &:hover {
+        color: #00A859;
+      }
+    }
+  }
+}
+
+.modal-legal-note {
+  color: #6b7280;
+  font-size: 12.5px;
+  line-height: 1.45;
+  text-align: center;
+  margin: 0;
+
+  .legal-link {
+    color: #4b5563;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 500;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Floating Confirmation Toast
+// ---------------------------------------------------------------------------
+.demo-toast-notification {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 99999;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid #092b2a;
+  animation: toastSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 440px;
+
+  @media (max-width: 640px) {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: calc(100% - 32px);
+  }
+
+  .toast-check-bubble {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2fe54;
+    color: #092b2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .toast-text-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+
+    .toast-title {
+      font-family: var(--font-sans, 'Satoshi', sans-serif);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .toast-desc {
+      font-family: var(--font-sans, 'Satoshi', sans-serif);
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.35;
+      margin: 0;
+    }
+  }
+
+  .toast-close {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #94a3b8;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px 4px;
+    margin-left: 6px;
+
+    &:hover {
+      color: #0f172a;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Animations
+// ---------------------------------------------------------------------------
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

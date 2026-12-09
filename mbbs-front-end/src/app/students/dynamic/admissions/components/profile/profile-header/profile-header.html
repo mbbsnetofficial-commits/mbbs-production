@@ -1,0 +1,202 @@
+<div class="profile-header-container">
+  <!-- 1. Large Profile Summary Card -->
+  <article class="profile-summary-card">
+    <div class="summary-top-row">
+      <!-- Left: Identity Section -->
+      <div class="profile-identity-col">
+        <div class="avatar-container">
+          <label class="avatar-upload-label" title="Change Profile Photo">
+            <input
+              type="file"
+              (change)="onFileSelected($event)"
+              accept="image/png,image/jpeg,image/jpg,image/webp"
+              hidden
+            />
+            @if (hasCustomAvatar) {
+              <img
+                appImageFallback
+                [src]="profile().avatarUrl"
+                [alt]="profile().personal.fullName || 'Student Avatar'"
+                class="profile-avatar-img"
+              />
+            } @else {
+              <div class="profile-avatar-initial" aria-hidden="true">
+                {{ userInitial }}
+              </div>
+            }
+            <span class="avatar-upload-overlay" aria-hidden="true" title="Click to upload new photo">
+              <app-icon name="pencil" [size]="14" />
+            </span>
+          </label>
+          @if (profile().isDiscoverable) {
+            <span class="status-indicator-dot" title="Discoverable by verified universities"></span>
+          }
+        </div>
+
+        <div class="identity-info">
+          <div class="identity-badges">
+            <span class="role-badge">
+              <app-icon name="graduation-cap" [size]="13" />
+              <span>{{ profile().aspirantTitle || 'MBBS Candidate' }}</span>
+            </span>
+            @if (formatLocation(profile().personal.city, profile().personal.country); as loc) {
+              <span class="location-badge">
+                <app-icon name="globe" [size]="13" />
+                <span>{{ loc }}</span>
+              </span>
+            }
+          </div>
+
+          <h1 class="student-name">{{ profile().personal.fullName || 'Student Profile' }}</h1>
+
+          <div class="identity-meta-row">
+            @if (profile().personal.email) {
+              <span class="meta-item">
+                <app-icon name="chat" [size]="13" class="meta-icon" />
+                <span>{{ profile().personal.email }}</span>
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Completion & Edit Profile Action -->
+      <div class="profile-action-col">
+        <div class="completion-box" [class.is-complete]="(profile().completionPercentage || 0) >= 100">
+          <div class="gauge-ring">
+            <svg viewBox="0 0 36 36" class="circular-chart" aria-hidden="true">
+              <path
+                class="circle-bg"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+              <path
+                class="circle-progress"
+                [attr.stroke-dasharray]="(profile().completionPercentage || 0) + ', 100'"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              />
+            </svg>
+            <div class="gauge-center">
+              @if ((profile().completionPercentage || 0) >= 100) {
+                <app-icon name="check" [size]="15" class="check-icon" />
+              } @else {
+                <span class="pct-val">{{ profile().completionPercentage || 0 }}<small>%</small></span>
+              }
+            </div>
+          </div>
+          <div class="completion-info">
+            <strong class="completion-title">{{ profile().completionPercentage || 0 }}% Complete</strong>
+            <div class="completion-sub-row">
+              @if (profile().isDiscoverable) {
+                <span class="pulse-dot" aria-hidden="true"></span>
+              }
+              <span class="completion-sub">{{ profile().isDiscoverable ? 'Active Profile' : 'Profile Strength' }}</span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-edit-profile"
+          (click)="editModeToggled.emit()"
+          title="Edit your student profile"
+        >
+          <span>Edit Profile</span>
+          <app-icon name="arrow-right" [size]="14" />
+        </button>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="card-horizontal-divider"></div>
+
+    <!-- Important Profile Information Grid -->
+    <div class="profile-info-grid" aria-label="Quick Profile Overview">
+      <div class="info-cell">
+        <span class="cell-label">Gender</span>
+        <strong class="cell-value">{{ profile().personal.gender || '—' }}</strong>
+      </div>
+
+      <div class="info-cell">
+        <span class="cell-label">Date of Birth</span>
+        <strong class="cell-value">{{ (profile().personal.dob | date: 'dd MMM yyyy') || profile().personal.dob || '—' }}</strong>
+      </div>
+
+      <div class="info-cell">
+        <span class="cell-label">Nationality</span>
+        <strong class="cell-value">{{ profile().personal.nationality || '—' }}</strong>
+      </div>
+
+      <div class="info-cell">
+        <span class="cell-label">City</span>
+        <strong class="cell-value">{{ profile().personal.city || '—' }}</strong>
+      </div>
+
+      <div class="info-cell">
+        <span class="cell-label">State</span>
+        <strong class="cell-value">{{ profile().personal.state || '—' }}</strong>
+      </div>
+
+      <div class="info-cell">
+        <span class="cell-label">Country</span>
+        <strong class="cell-value">{{ profile().personal.country || '—' }}</strong>
+      </div>
+
+      <div class="info-cell">
+        <span class="cell-label">Phone</span>
+        <strong class="cell-value">{{ profile().personal.phone || '—' }}</strong>
+      </div>
+
+      <div class="info-cell">
+        <span class="cell-label">NEET Score</span>
+        <strong class="cell-value">
+          @if (profile().entranceExams && profile().entranceExams.length > 0 && profile().entranceExams[0]?.score !== undefined) {
+            {{ profile().entranceExams[0].score }} <span class="max-score">/ {{ profile().entranceExams[0].maxScore || 720 }}</span>
+          } @else {
+            —
+          }
+        </strong>
+      </div>
+
+      <div class="info-cell">
+        <span class="cell-label">Profile Status</span>
+        <span class="status-pill" [class.status-active]="profile().isDiscoverable">
+          <span class="pill-dot"></span>
+          <span>{{ profile().isDiscoverable ? 'Active' : 'Pending' }}</span>
+        </span>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2. University Discovery Status Card -->
+  <section class="discovery-status-card" [class.is-active]="profile().isDiscoverable" aria-label="University Discovery Status">
+    <div class="discovery-left">
+      <div class="discovery-icon-box">
+        <app-icon [name]="profile().isDiscoverable ? 'sparkles' : 'clock'" [size]="20" />
+      </div>
+      <div class="discovery-copy">
+        <div class="discovery-title-row">
+          <h2 class="discovery-heading">University Discovery</h2>
+          <span class="discovery-badge" [class.active]="profile().isDiscoverable">
+            {{ profile().isDiscoverable ? 'Discoverable' : 'Paused' }}
+          </span>
+        </div>
+        <p class="discovery-desc">
+          {{ profile().discoveryStatusText || (profile().isDiscoverable ? 'Active — Profile is discoverable by universities.' : 'Complete key sections to allow partner medical universities to evaluate your profile.') }}
+        </p>
+      </div>
+    </div>
+
+    <div class="discovery-right">
+      <button
+        type="button"
+        class="toggle-discovery-btn"
+        [class.btn-active]="profile().isDiscoverable"
+        (click)="toggleDiscoverability.emit()"
+        [title]="profile().isDiscoverable ? 'Click to pause university discovery' : 'Click to make profile discoverable'"
+      >
+        <app-icon [name]="profile().isDiscoverable ? 'check' : 'close'" [size]="14" />
+        <span>{{ profile().isDiscoverable ? 'Discoverable ✓' : 'Paused' }}</span>
+      </button>
+    </div>
+  </section>
+</div>

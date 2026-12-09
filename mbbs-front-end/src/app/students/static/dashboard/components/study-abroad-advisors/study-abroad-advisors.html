@@ -1,0 +1,56 @@
+<section class="study-abroad-advisors-section" aria-label="Study Abroad Admissions Advisors">
+  <div class="site-container">
+    <div class="section-header-wrap">
+      <h2 class="advisors-section-heading">{{ sectionHeading }}</h2>
+    </div>
+
+    <div class="advisors-cards-track" role="list">
+      @for (advisor of advisors; track advisor.id) {
+        <article class="advisor-card" role="listitem">
+          <!-- Portrait photo -->
+          <img
+            [src]="advisor.image"
+            [alt]="advisor.name + ' - ' + advisor.role"
+            class="advisor-photo"
+            loading="lazy"
+          />
+
+          <!-- Bottom gradient overlay containing name, verified check and WhatsApp CTA -->
+          <div class="advisor-info-overlay">
+            <div class="advisor-name-tag">
+              <span class="advisor-name">{{ advisor.name }}</span>
+              <svg
+                class="verified-tick-icon"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                fill="none"
+                aria-label="Verified Expert"
+              >
+                <circle cx="12" cy="12" r="10" fill="#16a34a" />
+                <path
+                  d="M7.5 12l3 3 6-6"
+                  stroke="#ffffff"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+
+            <!-- Chat with me WhatsApp Button -->
+            <a
+              [href]="advisor.whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="chat-with-me-btn"
+              [attr.aria-label]="'Chat with ' + advisor.name + ' on WhatsApp'"
+            >
+              <span>Chat with me</span>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

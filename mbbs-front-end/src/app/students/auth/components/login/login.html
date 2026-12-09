@@ -1,0 +1,86 @@
+<app-auth-shell
+  eyebrow="Student Portal"
+  headline="Welcome back to MBBS.NET"
+  description="Log in to access your personalized NEET preparation modules, high-yield clinical question banks, and live performance analytics."
+>
+  <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
+    <p class="form-instruction-text">
+      Sign in to your account. We'll send a verification code to your WhatsApp.
+    </p>
+
+    <div class="field">
+      <label for="login-whatsapp">WhatsApp Number</label>
+      <div
+        class="phone-input-group"
+        [class.invalid]="loginForm.controls.whatsappNumber.invalid && loginForm.controls.whatsappNumber.touched"
+      >
+        <select
+          id="login-country-code"
+          formControlName="countryCode"
+          class="country-code-select"
+          aria-label="Country Code"
+        >
+          <option value="+91">🇮🇳 +91</option>
+          <option value="+44">🇬🇧 +44</option>
+          <option value="+1">🇺🇸 +1</option>
+          <option value="+971">🇦🇪 +971</option>
+          <option value="+65">🇸🇬 +65</option>
+          <option value="+61">🇦🇺 +61</option>
+        </select>
+
+        <span class="phone-divider"></span>
+
+        <input
+          id="login-whatsapp"
+          type="tel"
+          inputmode="numeric"
+          formControlName="whatsappNumber"
+          autocomplete="tel-national"
+          placeholder="98765 43210"
+          maxlength="11"
+          (input)="onPhoneInput($event)"
+        >
+      </div>
+      @if (loginForm.controls.whatsappNumber.invalid && loginForm.controls.whatsappNumber.touched) {
+        <p class="field-error">Please enter a valid 10-digit mobile number.</p>
+      }
+    </div>
+
+    <div class="remember-row">
+      <label class="remember-label">
+        <input type="checkbox" formControlName="rememberMe">
+        <span>Keep me signed in on this device</span>
+      </label>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="form-alert error" role="alert">
+        <app-icon name="activity" [size]="16" />
+        <span>{{ errorMessage() }}</span>
+      </div>
+    }
+    @if (successMessage()) {
+      <div class="form-alert form-success" role="status">
+        <app-icon name="check" [size]="16" />
+        <span>{{ successMessage() }}</span>
+      </div>
+    }
+
+    <button class="submit-button" type="submit" [disabled]="isSubmitting()">
+      @if (isSubmitting()) {
+        <span class="button-loader" aria-hidden="true"></span>
+        Sending OTP…
+      } @else {
+        Continue to verify OTP
+      }
+    </button>
+
+    <p class="switch-link">
+      New to MBBS.NET? <a routerLink="/auth/register">Create an account</a>
+    </p>
+
+    <p class="legal-notice">
+      By signing in, you agree to MBBS.NET's <a routerLink="/terms-and-conditions">Terms of Service</a> and <a routerLink="/privacy-policy">Privacy Policy</a>.
+    </p>
+  </form>
+</app-auth-shell>

@@ -1,0 +1,88 @@
+<app-auth-shell
+  eyebrow="Join MBBS.NET"
+  headline="Build a better study routine from day one."
+  description="Create your student workspace for focused NEET practice, medical reading, and progress tracking."
+>
+  <form [formGroup]="registerForm" (ngSubmit)="register()" novalidate>
+    <p class="form-instruction-text">
+      Create your account here. We'll send a one-time code to your WhatsApp to verify your number.
+    </p>
+
+
+    <div class="field">
+      <label for="register-full-name">Full name</label>
+      <input
+        id="register-full-name"
+        type="text"
+        formControlName="fullName"
+        autocomplete="name"
+        placeholder="Enter your full name"
+        (input)="onFullNameInput($event)"
+        (blur)="onFullNameBlur()"
+        [class.invalid]="registerForm.controls.fullName.invalid && registerForm.controls.fullName.touched"
+      >
+      @if (registerForm.controls.fullName.invalid && registerForm.controls.fullName.touched) {
+        <p class="field-error">Please enter your full name.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="register-whatsapp">WhatsApp Number</label>
+      <div
+        class="phone-input-group"
+        [class.invalid]="registerForm.controls.whatsappNumber.invalid && registerForm.controls.whatsappNumber.touched"
+      >
+        <select
+          id="register-country-code"
+          formControlName="countryCode"
+          class="country-code-select"
+          aria-label="Country Code"
+        >
+          <option value="+91">🇮🇳 +91</option>
+          <option value="+44">🇬🇧 +44</option>
+          <option value="+1">🇺🇸 +1</option>
+          <option value="+971">🇦🇪 +971</option>
+          <option value="+65">🇸🇬 +65</option>
+          <option value="+61">🇦🇺 +61</option>
+        </select>
+
+        <span class="phone-divider"></span>
+
+        <input
+          id="register-whatsapp"
+          type="tel"
+          inputmode="numeric"
+          formControlName="whatsappNumber"
+          autocomplete="tel-national"
+          placeholder="98765 43210"
+          maxlength="11"
+          (input)="onPhoneInput($event)"
+        >
+      </div>
+      @if (registerForm.controls.whatsappNumber.invalid && registerForm.controls.whatsappNumber.touched) {
+        <p class="field-error">Please enter a valid 10-digit mobile number.</p>
+      }
+    </div>
+
+    <label class="terms">
+      <input type="checkbox" formControlName="termsAccepted">
+      <span>I agree to the <a routerLink="/terms-and-conditions">Terms of Service</a> and <a routerLink="/privacy-policy">Privacy Policy</a>.</span>
+    </label>
+    @if (registerForm.controls.termsAccepted.invalid && registerForm.controls.termsAccepted.touched) {
+      <p class="field-error terms-error">Accept the terms to create your account.</p>
+    }
+
+    @if (errorMessage()) {
+      <p class="form-alert error" role="alert"><app-icon name="activity" [size]="16"/>{{ errorMessage() }}</p>
+    }
+    @if (successMessage()) {
+      <p class="form-alert form-success" role="status"><app-icon name="check" [size]="16"/>{{ successMessage() }}</p>
+    }
+
+    <button class="submit-button" type="submit" [disabled]="isSubmitting()">
+      @if (isSubmitting()) { <span class="button-loader" aria-hidden="true"></span> Sending OTP… } @else { Continue to verify OTP }
+    </button>
+    
+    <p class="switch-link">Already have an account? <a routerLink="/auth/login">Log in</a></p>
+  </form>
+</app-auth-shell>

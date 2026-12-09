@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.overseas-guidance-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(38px, 4vw, 52px) 0 clamp(18px, 2vw, 26px) 0;
+  box-sizing: border-box;
+  border: none;
+}
+
+.overseas-guidance-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3vw, 48px);
+  box-sizing: border-box;
+}
+
+.overseas-guidance-card {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+// Headings (Enlarged prominent font sizes matching user request)
+.overseas-heading-primary {
+  margin: 0 0 12px 0;
+  font-family: var(--font-sans, 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif);
+  font-size: clamp(28px, 2.7vw, 36.5px);
+  font-weight: 850;
+  color: #0f172a;
+  text-align: center;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
+.overseas-heading-secondary {
+  margin: 0 0 26px 0;
+  font-family: var(--font-sans, 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif);
+  font-size: clamp(22px, 2.1vw, 27px);
+  font-weight: 800;
+  color: #1e293b;
+  text-align: center;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+// Content Description Paragraph (Noticeably enlarged font size matching user screenshot)
+.overseas-description {
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-sans, 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif);
+  font-size: clamp(19px, 1.5vw, 22px);
+  font-weight: 450;
+  line-height: 1.8;
+  color: #374151;
+  text-align: left;
+  letter-spacing: normal;
+
+  strong {
+    font-weight: 750;
+    color: #111827;
+  }
+}
+
+@media (max-width: 768px) {
+  .overseas-guidance-section {
+    padding: 28px 0 16px 0;
+  }
+
+  .overseas-heading-primary {
+    font-size: clamp(22px, 5.5vw, 26px);
+    margin-bottom: 8px;
+  }
+
+  .overseas-heading-secondary {
+    font-size: clamp(18px, 4.4vw, 21px);
+    margin-bottom: 20px;
+  }
+
+  .overseas-description {
+    font-size: clamp(16.5px, 4.4vw, 18px);
+    line-height: 1.72;
+    text-align: left;
+  }
+}
+

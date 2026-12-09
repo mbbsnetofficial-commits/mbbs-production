@@ -1,0 +1,520 @@
+// ===========================================================================
+// ABROAD DREAM DOWNLOADABLE RESOURCES SECTION
+// Matches Reference Design from User Image (Golden/Peach Cards with 3D Assets)
+// Modal Matches Lead Capture Pop-up with #e2fe54 Primary CTA Button
+// ===========================================================================
+
+.abroad-dream-section {
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(52px, 6.5vw, 88px) 24px;
+  box-sizing: border-box;
+}
+
+.abroad-dream-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.abroad-dream-header {
+  text-align: center;
+  max-width: 980px;
+  margin: 0 auto clamp(36px, 4.5vw, 54px);
+}
+
+.abroad-dream-title {
+  font-size: clamp(34px, 4.2vw, 48px);
+  font-weight: 850;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  margin: 0 0 18px;
+  font-family: inherit;
+}
+
+.abroad-dream-subtitle {
+  font-size: clamp(16.5px, 1.25vw, 18.5px);
+  line-height: 1.68;
+  color: #334155;
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+// 4-Card Responsive Grid
+.abroad-dream-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(18px, 2.2vw, 26px);
+  max-width: 960px;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 520px;
+    gap: 20px;
+  }
+
+  @media (max-width: 560px) {
+    grid-template-columns: 1fr;
+    max-width: 280px;
+    gap: 18px;
+  }
+}
+
+// Outer Golden/Peach Pill Border Card (Matching (255, 235, 189) from image)
+.resource-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffebbd;
+  border-radius: 26px;
+  padding: 8px 8px 12px 8px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.08);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.16);
+
+    .resource-card-img {
+      transform: scale(1.06);
+    }
+
+    .download-tray-icon {
+      transform: translateY(2px);
+    }
+
+    .resource-download-btn {
+      color: #c2410c;
+    }
+  }
+}
+
+// Inner Crisp White Card Box
+.resource-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px 14px 16px;
+  min-height: 182px;
+  box-sizing: border-box;
+}
+
+.resource-card-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #475569;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.resource-card-img-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 106px;
+  overflow: hidden;
+}
+
+.resource-card-img {
+  max-height: 94px;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.04));
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+// Bottom Download CTA Trigger Button
+.resource-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #d97757;
+  font-size: 15px;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  padding: 10px 0 2px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  font-family: inherit;
+
+  span {
+    line-height: 1;
+  }
+
+  .download-tray-icon {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+  }
+}
+
+// ===========================================================================
+// DOWNLOAD POP-UP MODAL (Matching User Reference Image media_1793533623519.png)
+// Primary Color: #e2fe54, Text: #092B2A
+// ===========================================================================
+
+.download-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+  box-sizing: border-box;
+  animation: modalFadeIn 0.22s ease-out;
+}
+
+.download-modal-dialog {
+  background: #ffffff;
+  border-radius: 28px;
+  width: 100%;
+  max-width: 490px;
+  padding: 38px 36px 28px;
+  box-sizing: border-box;
+  position: relative;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+  animation: modalSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (max-width: 480px) {
+    padding: 32px 22px 22px;
+    border-radius: 22px;
+  }
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 26px;
+  line-height: 1;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  &:hover {
+    background: #f1f5f9;
+    color: #0f172a;
+  }
+}
+
+.download-modal-title {
+  font-size: clamp(19px, 2.2vw, 22px);
+  font-weight: 800;
+  color: #1e293b;
+  text-align: center;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  margin: 6px 0 24px;
+}
+
+.download-modal-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+// Phone Input Pill
+.mobile-input-pill {
+  display: flex;
+  align-items: center;
+  background: #f3f4f6;
+  border-radius: 9999px;
+  height: 54px;
+  margin-bottom: 20px;
+  border: 1.5px solid transparent;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    background: #ffffff;
+    border-color: #0f172a;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+  }
+
+  &.has-error {
+    background: #fef2f2;
+    border-color: #ef4444;
+  }
+}
+
+.country-prefix {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1e293b;
+  padding: 0 16px 0 20px;
+  border-right: 1px solid #d1d5db;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 52%;
+}
+
+// Override global input styles (styles.scss) that add unwanted inner box / borders / radius / background
+.mobile-number-input,
+input.mobile-number-input,
+.mobile-input-pill input[type='tel'] {
+  flex: 1;
+  width: 100%;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 20px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #1e293b;
+  box-sizing: border-box;
+  font-family: inherit;
+
+  &:focus,
+  &:active,
+  &:hover {
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  &::placeholder {
+    color: #9ca3af;
+    font-weight: 400;
+    opacity: 1;
+  }
+}
+
+.modal-error-msg {
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  margin: -10px 0 16px;
+}
+
+// Download Now Pill Button with #e2fe54 Primary Lime Theme
+.btn-download-now {
+  background: #e2fe54;
+  color: #092b2a;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border: none;
+  outline: none;
+  border-radius: 9999px;
+  height: 50px;
+  padding: 0 36px;
+  margin: 0 auto;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(226, 254, 84, 0.35);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.18s ease,
+              box-shadow 0.18s ease;
+
+  &:hover:not(:disabled) {
+    background: #d4f043;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(226, 254, 84, 0.5);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.spinner-ring {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #092b2a;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spinnerRotate 0.6s linear infinite;
+}
+
+// Modal Footer Separator and Legal Note
+.modal-footer-separator {
+  width: 100%;
+  height: 1px;
+  background: #e5e7eb;
+  margin: 28px 0 16px;
+}
+
+.modal-legal-note {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  margin: 0;
+
+  .legal-link {
+    color: #4b5563;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 500;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #0f172a;
+    }
+  }
+}
+
+// Floating Toast Notification on Successful Download
+.abroad-toast-notification {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 99999;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid #e2fe54;
+  animation: toastSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 440px;
+
+  @media (max-width: 640px) {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: calc(100% - 32px);
+  }
+
+  .toast-check-bubble {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2fe54;
+    color: #092b2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .toast-text-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+
+    .toast-title {
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .toast-desc {
+      font-family: inherit;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.35;
+      margin: 0;
+    }
+  }
+
+  .toast-close {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #94a3b8;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px 4px;
+    margin-left: 6px;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #0f172a;
+    }
+  }
+}
+
+@keyframes toastSlideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Animations
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes spinnerRotate {
+  to { transform: rotate(360deg); }
+}

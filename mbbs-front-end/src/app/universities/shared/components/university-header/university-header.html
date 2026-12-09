@@ -1,0 +1,74 @@
+<header class="univ-portal-header" role="banner">
+  <div class="header-content">
+    <!-- Brand / Logo Area -->
+    <div class="header-left">
+      <a class="brand-link" routerLink="/university/dashboard" aria-label="MBBS.NET University Portal">
+        <img src="/images/app-logo.png" alt="MBBS Logo" class="brand-logo-img" />
+        <img src="/images/mbbs-logo.png?v=2" alt="MBBS.NET" class="brand-name-img" />
+      </a>
+      <span class="portal-divider" aria-hidden="true"></span>
+      <span class="portal-badge">UNIVERSITY PORTAL</span>
+    </div>
+
+    <!-- Main Navigation Links -->
+    <nav class="portal-nav" aria-label="University Main Navigation">
+      <a
+        routerLink="/university/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        <span>Dashboard</span>
+      </a>
+      <a
+        routerLink="/university/students"
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        <span>Candidates</span>
+      </a>
+      <a
+        routerLink="/university/invites"
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        <span>Invitations</span>
+      </a>
+      <!-- <a
+        routerLink="/university/templates"
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        <span>Templates</span>
+      </a> -->
+    </nav>
+
+    <!-- Right Controls: Notification Bell Logo & Profile Pill -->
+    <div class="header-right">
+      <a
+        routerLink="/university/notifications"
+        routerLinkActive="active"
+        class="nav-bell-link"
+        title="Notifications"
+        aria-label="Notifications"
+      >
+        <app-icon name="bell" [size]="21" [strokeWidth]="2" />
+        @if (unreadCount() > 0) {
+          <span class="bell-badge">{{ unreadCount() > 99 ? '99+' : unreadCount() }}</span>
+        }
+      </a>
+
+      <a
+        routerLink="/university/profile"
+        routerLinkActive="active"
+        class="user-profile-pill"
+        title="Organization Profile"
+      >
+        <span class="user-avatar-initial">
+          {{ (currentUser()?.name || 'U').charAt(0).toUpperCase() }}
+        </span>
+        <span class="user-name-text">{{ currentUser()?.name || 'Partner Medical University' }}</span>
+      </a>
+    </div>
+  </div>
+</header>

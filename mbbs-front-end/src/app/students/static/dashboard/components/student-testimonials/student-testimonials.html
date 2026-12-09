@@ -1,0 +1,53 @@
+<section class="student-testimonial-section limitwidth" aria-labelledby="testimonial-heading">
+  <div class="testimonial-container">
+    <h2 id="testimonial-heading" class="testimonial-heading">Student Testimonial</h2>
+
+    <div class="testimonial-main-layout">
+      <!-- Left Column: Large Student Photo -->
+      <div class="testimonial-left-col">
+        <div class="testimonial-img-card">
+          <img
+            [src]="activeTestimonial().image"
+            [alt]="activeTestimonial().alt"
+            class="active-student-img"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Right Column: Bio Card + Thumbnails Row -->
+      <div class="testimonial-right-col">
+        <!-- Active Student Quote Box (Grey Card) -->
+        <div class="testimonial-bio-card">
+          <h3 class="student-name">{{ activeTestimonial().name }}</h3>
+          <p class="student-academics">{{ activeTestimonial().subtitle }}</p>
+          <div class="quote-scroll-wrap">
+            <p class="student-quote">{{ activeTestimonial().quote }}</p>
+          </div>
+        </div>
+
+        <!-- Thumbnails Selector Row -->
+        <div class="testimonial-thumbs-container">
+          <div class="testimonial-thumbs-track">
+            @for (student of testimonials; track student.id; let i = $index) {
+              <button
+                type="button"
+                class="thumb-card"
+                [class.is-active]="activeIndex() === i"
+                (click)="selectTestimonial(i)"
+                [attr.aria-label]="'Select testimonial of ' + student.name"
+              >
+                <img
+                  [src]="student.image"
+                  [alt]="student.name"
+                  class="thumb-img"
+                  loading="lazy"
+                />
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

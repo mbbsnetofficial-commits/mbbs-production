@@ -1,0 +1,133 @@
+<a
+  [routerLink]="['/dynamic/invites', invite().id]"
+  class="opportunity-card"
+  [class]="statusConfig().badgeClass"
+  title="View details for {{ invite().university.name }}"
+>
+  <!-- ══ Left: University Logo ══ -->
+  <div class="card-left">
+    <div class="univ-thumb">
+      @if (!logoFailed() && invite().university.logoUrl) {
+        <img
+          appImageFallback
+          [src]="invite().university.logoUrl"
+          [alt]="invite().university.name + ' Logo'"
+          loading="lazy"
+          (error)="onLogoError()"
+        />
+      } @else {
+        <div class="univ-thumb-fallback" aria-hidden="true">
+          <span class="fallback-monogram">{{ getInitials(invite().university.name) }}</span>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- ══ Center: University Details & Admission Journey ══ -->
+  <div class="card-center">
+    <!-- University Name -->
+    <h3 class="univ-name">{{ invite().university.name }}</h3>
+
+    <!-- Metadata: Location | Degree -->
+    <div class="univ-meta-line">
+      <span class="meta-item">
+        <svg class="meta-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span>{{ invite().university.country || invite().university.city || 'International' }}</span>
+      </span>
+
+      <span class="meta-pipe" aria-hidden="true">|</span>
+
+      <span class="meta-item">
+        <app-icon name="graduation-cap" [size]="14" class="meta-icon" />
+        <span>{{ invite().program.degree || invite().program.programName || invite().title || 'Doctor of Medicine (MD / MBBS)' }}</span>
+      </span>
+    </div>
+
+    <!-- Admission Journey Progress Stepper -->
+    <div class="admission-journey" aria-label="Admission Journey">
+      <!-- Step 1: Invited -->
+      <div class="journey-step completed">
+        <div class="step-indicator">
+          <app-icon name="check" [size]="10" />
+        </div>
+        <span class="step-label">Invited</span>
+      </div>
+
+      <div class="journey-connector" [class.active]="progressStep() >= 1"></div>
+
+      <!-- Step 2: Under Review -->
+      <div class="journey-step" [class.completed]="progressStep() > 1" [class.active]="progressStep() === 1">
+        <div class="step-indicator">
+          @if (progressStep() > 1) {
+            <app-icon name="check" [size]="10" />
+          } @else if (progressStep() === 1) {
+            <span class="active-dot"></span>
+          }
+        </div>
+        <span class="step-label">Under Review</span>
+      </div>
+
+      <div class="journey-connector" [class.active]="progressStep() >= 2"></div>
+
+      <!-- Step 3: Decision -->
+      <div
+        class="journey-step"
+        [class.completed]="progressStep() > 2"
+        [class.active]="progressStep() === 2"
+        [class.declined]="progressStep() === -1"
+      >
+        <div class="step-indicator">
+          @if (progressStep() > 2) {
+            <app-icon name="check" [size]="10" />
+          } @else if (progressStep() === -1) {
+            <app-icon name="close" [size]="10" />
+          }
+        </div>
+        <span class="step-label">Decision</span>
+      </div>
+
+      <div class="journey-connector" [class.active]="progressStep() >= 3"></div>
+
+      <!-- Step 4: Enrolment -->
+      <div class="journey-step" [class.completed]="progressStep() > 3" [class.active]="progressStep() === 3">
+        <div class="step-indicator">
+          @if (progressStep() === 3) {
+            <span class="active-dot"></span>
+          }
+        </div>
+        <span class="step-label">Enrolment</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ Right: Status + Date + Action Button ══ -->
+  <div class="card-right">
+    <!-- Status badge -->
+    <div class="status-indicator" [class]="statusConfig().badgeClass">
+      <span class="badge-dot"></span>
+      <span class="badge-text">{{ statusConfig().label }}</span>
+    </div>
+
+    <!-- Date -->
+    <div class="date-row">
+      <svg class="date-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <time class="card-date">
+        {{ (invite().issuedAt || invite().createdAt) | date: 'MMM d, y' }}
+      </time>
+    </div>
+
+    <!-- Action button -->
+    <div class="action-btn">
+      <span>{{ actionButtonText() }}</span>
+      <app-icon name="arrow-right" [size]="13" />
+    </div>
+  </div>
+</a>

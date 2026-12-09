@@ -1,0 +1,156 @@
+<section class="expert-banner-section" aria-label="Country and Course Expert Guidance">
+  <div class="expert-banner-container">
+    <div class="expert-banner-card">
+      
+      <!-- 1. Floating Badge: Left Border (UCD Dublin Style Medical Shield) -->
+      <div class="floating-badge badge-left" title="University College Dublin (UCD)" aria-hidden="true">
+        <svg class="badge-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="21" fill="#FFFFFF" />
+          <g transform="translate(7, 5)">
+            <!-- Top White Chief with 3 Castles/Towers -->
+            <path d="M0 2C0 0.895 0.895 0 2 0H28C29.105 0 30 0.895 30 2V10H0V2Z" fill="#0B2F64" />
+            <rect x="3" y="3" width="5" height="5" rx="0.5" fill="#FFFFFF" />
+            <rect x="12.5" y="3" width="5" height="5" rx="0.5" fill="#FFFFFF" />
+            <rect x="22" y="3" width="5" height="5" rx="0.5" fill="#FFFFFF" />
+            <!-- Middle Blue Section with "UCD" -->
+            <path d="M0 10H30V18H0V10Z" fill="#005696" />
+            <text x="15" y="16.5" font-family="'Satoshi', sans-serif" font-size="7" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.1em">U C D</text>
+            <!-- Bottom Green Shield with Gold Irish Harp -->
+            <path d="M0 18H30V22C30 28.5 15 34 15 34C15 34 0 28.5 0 22V18Z" fill="#008852" />
+            <path d="M11 20C13 22 17 22 19 20M12 21V28C14.5 29 17 28 18 26.5" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" fill="none" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- 2. Floating Badge: Top Border (Prestigious Medical University Circular Seal) -->
+      <div class="floating-badge badge-top" title="University Medical Faculty Seal" aria-hidden="true">
+        <svg class="badge-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="21" fill="#FFFFFF" />
+          <!-- Outer Maroon Ring -->
+          <circle cx="22" cy="22" r="18" fill="#7A1315" />
+          <circle cx="22" cy="22" r="16.2" stroke="#FFFFFF" stroke-width="0.8" fill="none" stroke-dasharray="1.5 1.5" />
+          <!-- Inner Cream Medallion -->
+          <circle cx="22" cy="22" r="13" fill="#FFFBF2" />
+          <!-- Heraldic Crest & Shield in Center -->
+          <path d="M16 16C16 15 17 14 22 14C27 14 28 15 28 16V22C28 26 22 28.5 22 28.5C22 28.5 16 26 16 22V16Z" fill="#7A1315" />
+          <path d="M22 16V26M18 20H26" stroke="#FFFBF2" stroke-width="1.2" stroke-linecap="round" />
+          <!-- Laurel Branches on ring -->
+          <path d="M10 22C10 25.5 12 28 14.5 30M34 22C34 25.5 32 28 29.5 30" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" />
+        </svg>
+      </div>
+
+      <!-- 3. Floating Badge: Bottom Border (Cambridge / Newcastle Style Medical Shield) -->
+      <div class="floating-badge badge-bottom" title="Premier Medical School Crest" aria-hidden="true">
+        <svg class="badge-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="21" fill="#FFFFFF" />
+          <g transform="translate(8, 6)">
+            <!-- Top Red Chief with Gold Lion Passant -->
+            <path d="M0 2C0 0.895 0.895 0 2 0H26C27.105 0 28 0.895 28 2V8H0V2Z" fill="#C8102E" />
+            <path d="M7 5C8.5 3.5 11 3.5 12.5 5L14 4.5L16 6.5C18 4.5 20.5 4.5 22 5.5" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" fill="none" />
+            <circle cx="9" cy="4" r="0.8" fill="#FFFFFF" />
+            <!-- White Field with Blue St Cuthbert Cross -->
+            <path d="M0 8H28V19C28 25 14 30 14 30C14 30 0 25 0 19V8Z" fill="#FFFFFF" stroke="#002D62" stroke-width="0.8" />
+            <!-- Blue Cross Pattern -->
+            <path d="M11 8H17V17H28V21H17V29C15.5 29.6 14 30 14 30C14 30 12.5 29.6 11 29V21H0V17H11V8Z" fill="#002D62" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Left Column: Editorial Headline -->
+      <div class="expert-banner-text-col">
+        <h2 class="expert-banner-headline">
+          {{ headline }}
+        </h2>
+      </div>
+
+      <!-- Right Column: Interactive Phone Callback Pill Form -->
+      <div class="expert-banner-form-col">
+        <form class="expert-pill-form" (ngSubmit)="onSubmit()" novalidate>
+          <div
+            class="expert-input-pill-bar"
+            [class.has-error]="!!errorMessage()"
+            [class.is-confirmed]="isSubmitted()"
+          >
+            <!-- Country Prefix -->
+            <span class="phone-prefix" aria-label="Country Calling Code">+91</span>
+            
+            <!-- Mobile Number Field -->
+            <input
+              type="tel"
+              class="phone-input"
+              name="mobileNumber"
+              placeholder="Mobile Number"
+              aria-label="Mobile Number"
+              maxlength="10"
+              inputmode="numeric"
+              [value]="mobileNumber()"
+              (input)="onMobileInput($any($event.target).value)"
+              (keydown.enter)="onSubmit()"
+            />
+
+            <!-- Submit Button with Dynamic Clear States -->
+            <button
+              type="submit"
+              class="expert-submit-btn"
+              [class.is-loading]="isSubmitting()"
+              [class.is-success]="isSubmitted()"
+              [disabled]="isSubmitting()"
+              aria-label="Talk to an MBBS country expert"
+            >
+              @if (isSubmitting()) {
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span>Submitting...</span>
+              } @else if (isSubmitted()) {
+                <svg class="btn-check-svg" viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                  <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                </svg>
+                <span>Request Received!</span>
+              } @else {
+                <span>Talk to expert</span>
+              }
+            </button>
+          </div>
+
+          <!-- Error Message -->
+          @if (errorMessage()) {
+            <p class="expert-error-msg" role="alert">
+              {{ errorMessage() }}
+            </p>
+          }
+
+          <!-- In-Place Success Status (Clean Single-Line Badge without broken box layout) -->
+          @if (isSubmitted()) {
+            <div class="expert-success-inline" role="status">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" class="inline-check-icon">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+              </svg>
+              <span>Request received! An expert will call you on <strong>+91 {{ submittedNumber() }}</strong> shortly.</span>
+            </div>
+          }
+
+          <!-- Terms & Privacy Policy Disclaimer (Matching Reference Image) -->
+          <p class="expert-disclaimer">
+            I agree to MBBS.NET <a routerLink="/terms-and-conditions">terms</a> &amp; <a routerLink="/privacy-policy">privacy policy*</a>
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification for Instant Clear Feedback -->
+  @if (showToast()) {
+    <div class="expert-toast-notification" role="status" aria-live="polite">
+      <div class="toast-check-bubble">
+        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+          <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+        </svg>
+      </div>
+      <div class="toast-text-wrap">
+        <span class="toast-title">Request Received!</span>
+        <span class="toast-desc">Our country specialist will call you on <strong>+91 {{ submittedNumber() }}</strong> shortly.</span>
+      </div>
+      <button type="button" class="toast-close" (click)="closeToast()" aria-label="Dismiss notification">&times;</button>
+    </div>
+  }
+</section>

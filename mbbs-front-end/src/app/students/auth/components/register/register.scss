@@ -1,0 +1,36 @@
+@use '../shared/auth-form';
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0 18px;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+
+  input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    margin-top: 2px;
+    accent-color: #0f172a;
+  }
+
+  a {
+    color: #0f172a;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover {
+      color: #000000;
+    }
+  }
+}
+
+.terms-error {
+  margin-top: -12px;
+  margin-bottom: 14px;
+}

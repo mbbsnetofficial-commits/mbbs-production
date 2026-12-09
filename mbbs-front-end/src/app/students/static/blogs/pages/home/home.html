@@ -1,0 +1,118 @@
+<main class="insights-page">
+  <header class="insights-hero">
+    <div class="hero-backdrop"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-copy">
+      <span class="eyebrow">MBBS.NET knowledge centre</span>
+      <h1>Medical guidance,<br />made useful.</h1>
+      <p>
+        Practical articles for entrance preparation, university decisions, and the path into
+        medicine in one clear reading space.
+      </p>
+
+      <div class="hero-tags" aria-label="Hero highlights">
+        <span>Entrance prep</span>
+        <span>Study abroad</span>
+        <span>Career guidance</span>
+      </div>
+    </div>
+
+    <aside class="hero-panel">
+      <span><app-icon name="sparkles" [size]="17" /></span>
+      <div>
+        <strong>Read with intent</strong>
+        <p>Explore trusted guidance, save useful articles, and return to your reading flow anytime.</p>
+      </div>
+    </aside>
+  </header>
+
+  @if (store.loading()) {
+    <app-blog-loading />
+  } @else if (store.error(); as error) {
+    <app-blog-error-state [message]="error" (retry)="store.retry()" />
+  } @else if (store.homeResponse()) {
+    <div class="insights-layout">
+      <section class="feed-column">
+        <nav class="feed-tabs" aria-label="Article feeds">
+          <button
+            type="button"
+            [class.active]="store.activeTab() === 'forYou' && !store.selectedCategorySlug()"
+            (click)="store.setActiveTab('forYou')"
+          >
+            Latest
+          </button>
+          <button
+            type="button"
+            [class.active]="store.activeTab() === 'featured' && !store.selectedCategorySlug()"
+            (click)="store.setActiveTab('featured')"
+          >
+            Editor’s picks
+          </button>
+          @if (store.selectedCategorySlug(); as categorySlug) {
+            <span class="active-topic"
+              >{{ categorySlug
+              }}<button
+                type="button"
+                aria-label="Clear topic filter"
+                (click)="store.selectCategory(null)"
+              >
+                ×
+              </button></span
+            >
+          }
+        </nav>
+        <app-latest-blogs [blogs]="store.feedBlogs()" />
+      </section>
+
+      <aside class="discovery-column">
+        <app-featured-blogs [blogs]="store.featuredBlogs()" />
+        <section class="topics-panel">
+          <header>
+            <span>Explore by topic</span>
+            <h2>Find your focus</h2>
+          </header>
+          <div class="topics-grid">
+            @if (store.categories().length) {
+              @for (category of store.categories(); track category._id) {
+                <button
+                  type="button"
+                  [class.active]="store.selectedCategorySlug() === category.slug"
+                  (click)="store.selectCategory(category.slug)"
+                >
+                  {{ category.categoryName }}<span>+</span>
+                </button>
+              }
+            } @else {
+              @for (topic of defaultRecommendedTopics; track topic.slug) {
+                <button
+                  type="button"
+                  [class.active]="store.selectedCategorySlug() === topic.slug"
+                  (click)="store.selectCategory(topic.slug)"
+                >
+                  {{ topic.name }}<span>+</span>
+                </button>
+              }
+            }
+          </div>
+          <button type="button" class="clear-topics" (click)="store.selectCategory(null)">
+            Clear topic filter
+          </button>
+        </section>
+        @if (store.allAuthors().length) {
+          <section class="authors-panel">
+            <header>
+              <span>Contributors</span>
+              <h2>Expert voices</h2>
+            </header>
+            <div>
+              @for (author of store.allAuthors(); track author._id) {
+                <app-author-card [author]="author" />
+              }
+            </div>
+          </section>
+        }
+      </aside>
+    </div>
+  }
+</main>

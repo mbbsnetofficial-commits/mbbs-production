@@ -1,0 +1,289 @@
+<section class="response-section" aria-label="Your Response">
+  <div class="response-header">
+    <h3 class="response-title">Your Response</h3>
+    <p class="response-sub">Review all the information above and choose how you would like to proceed.</p>
+  </div>
+
+  @if (invite().status === 'ACCEPTED') {
+    <div class="response-status-banner status-accepted-banner">
+      <div class="status-banner-icon-box">
+        <app-icon name="check" [size]="20" />
+      </div>
+      <div class="status-banner-content">
+        <strong>You have accepted this invitation</strong>
+        <p>Your response has been confirmed with {{ invite().university.name }}. The admissions team will contact you with subsequent onboarding procedures.</p>
+      </div>
+    </div>
+
+    <!-- Bi-directional Offer State Transition: Change to Decline -->
+    <div class="state-transition-box transition-to-decline">
+      <div class="transition-icon-circle icon-circle-red">
+        <app-icon name="close" [size]="16" [strokeWidth]="2.5" />
+      </div>
+      <div class="transition-info">
+        <h4 class="transition-heading">Need to change your decision?</h4>
+        <p class="transition-copy">If your circumstances have changed or you've committed to another university, you can decline this previously accepted offer.</p>
+      </div>
+      <button
+        type="button"
+        class="btn-transition-action btn-change-decline"
+        [disabled]="accepting() || declining()"
+        (click)="openDeclineModal()"
+      >
+        @if (declining()) {
+          <span class="btn-spinner btn-spinner-dark" aria-hidden="true"></span>
+          <span>Declining...</span>
+        } @else {
+          <app-icon name="close" [size]="14" />
+          <span>Decline Previously Accepted Offer</span>
+        }
+      </button>
+    </div>
+  } @else if (invite().status === 'DECLINED') {
+    <div class="response-status-banner status-declined-banner">
+      <div class="status-banner-icon-box">
+        <app-icon name="close" [size]="20" />
+      </div>
+      <div class="status-banner-content">
+        <strong>You have declined this opportunity</strong>
+        <p>This decision is recorded. You can still review details and explore other matching opportunities in your inbox.</p>
+      </div>
+    </div>
+
+    <!-- Bi-directional Offer State Transition: Re-accept Offer -->
+    <div class="state-transition-box transition-to-accept">
+      <div class="transition-icon-circle icon-circle-green">
+        <app-icon name="check" [size]="16" [strokeWidth]="2.5" />
+      </div>
+      <div class="transition-info">
+        <h4 class="transition-heading">Reconsidering this opportunity?</h4>
+        <p class="transition-copy">You can re-accept this admission offer to reinstate your application and proceed with {{ invite().university.name }}.</p>
+      </div>
+      <button
+        type="button"
+        class="btn-transition-action btn-reaccept"
+        [disabled]="accepting() || declining()"
+        (click)="openAcceptModal()"
+      >
+        @if (accepting()) {
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span>Accepting...</span>
+        } @else {
+          <app-icon name="sparkles" [size]="15" />
+          <span>Re-accept Invitation</span>
+          <app-icon name="arrow-right" [size]="14" />
+        }
+      </button>
+    </div>
+  } @else if (invite().status === 'EXPIRED') {
+    <div class="response-status-banner status-expired-banner">
+      <div class="status-banner-icon-box">
+        <app-icon name="history" [size]="20" />
+      </div>
+      <div class="status-banner-content">
+        <strong>This invitation deadline has expired</strong>
+        <p>The deadline for this cohort has lapsed. Universities frequently issue new invitations for future cohorts.</p>
+      </div>
+    </div>
+  } @else {
+    <!-- Side-by-side Response Options -->
+    <div class="response-cards-grid">
+      <!-- Accept Card (Left) -->
+      <div class="decision-card accept-card">
+        <div class="card-top-row">
+          <div class="decision-icon-circle icon-circle-green">
+            <app-icon name="check" [size]="16" [strokeWidth]="2.5" />
+          </div>
+          <div class="decision-title-group">
+            <h4 class="decision-title title-green">Accept Invitation</h4>
+            <p class="decision-sub">Confirm your interest and proceed with the next steps in the admission process.</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-accept-cta"
+          [disabled]="accepting() || declining()"
+          (click)="openAcceptModal()"
+        >
+          @if (accepting()) {
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span>Accepting...</span>
+          } @else {
+            <span>Accept Invitation</span>
+            <app-icon name="arrow-right" [size]="16" />
+          }
+        </button>
+
+        <div class="decision-footer-note">
+          <span class="note-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </span>
+          <span>You can change or update your decision later if your plans change.</span>
+        </div>
+      </div>
+
+      <!-- Decline Card (Right) -->
+      <div class="decision-card decline-card">
+        <div class="card-top-row">
+          <div class="decision-icon-circle icon-circle-red">
+            <app-icon name="close" [size]="16" [strokeWidth]="2.5" />
+          </div>
+          <div class="decision-title-group">
+            <h4 class="decision-title title-red">Decline Opportunity</h4>
+            <p class="decision-sub">If you're not interested in this opportunity, you can decline the invitation.</p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="btn-decline-cta"
+          [disabled]="accepting() || declining()"
+          (click)="openDeclineModal()"
+        >
+          @if (declining()) {
+            <span class="btn-spinner btn-spinner-dark" aria-hidden="true"></span>
+            <span>Declining...</span>
+          } @else {
+            <span>Decline Opportunity</span>
+          }
+        </button>
+
+        <div class="decision-footer-note">
+          <span class="note-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </span>
+          <span>You can still reconsider and re-accept later if you change your mind.</span>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Back Link at bottom of page -->
+  <div class="back-link-wrap">
+    <a routerLink="/dynamic/invites" class="btn-back-pill">
+      <app-icon name="arrow-right" [size]="15" class="rotate-180" />
+      <span>Back to Invitations</span>
+    </a>
+  </div>
+</section>
+
+<!-- Accept Confirmation Modal -->
+@if (showAcceptModal()) {
+  <div class="modal-backdrop" (click)="closeAcceptModal()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal-header">
+        <div class="icon-circle icon-accept-circle">
+          <app-icon name="sparkles" [size]="24" />
+        </div>
+        <div>
+          <h3>{{ isDeclined() ? 'Re-accept University Invitation?' : 'Accept University Invitation?' }}</h3>
+          <p class="modal-sub">
+            @if (isDeclined()) {
+              You are re-accepting the invitation from <strong>{{ invite().university.name }}</strong>. Your status will be updated to Accepted.
+            } @else {
+              You are about to accept the invitation from <strong>{{ invite().university.name }}</strong>.
+            }
+          </p>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <div class="info-alert">
+          <app-icon name="check" [size]="18" />
+          <div>
+            <strong>What happens next?</strong>
+            <p>
+              @if (isDeclined()) {
+                Your acceptance will be re-confirmed and the university admissions team will be notified of your renewed interest.
+              } @else {
+                Your acceptance will be recorded and the university admissions team will be notified of your interest.
+              }
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn-cancel" [disabled]="accepting()" (click)="closeAcceptModal()">
+          Cancel
+        </button>
+        <button type="button" class="btn-confirm-accept" [disabled]="accepting()" (click)="confirmAccept()">
+          @if (accepting()) {
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span>Processing...</span>
+          } @else {
+            <span>{{ isDeclined() ? 'Confirm & Re-accept' : 'Confirm & Accept' }}</span>
+            <app-icon name="arrow-right" [size]="16" />
+          }
+        </button>
+      </footer>
+    </div>
+  </div>
+}
+
+<!-- Decline Confirmation Modal -->
+@if (showDeclineModal()) {
+  <div class="modal-backdrop" (click)="closeDeclineModal()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <header class="modal-header">
+        <div class="icon-circle icon-decline-circle">
+          <app-icon name="close" [size]="24" />
+        </div>
+        <div>
+          <h3>{{ isAccepted() ? 'Decline Previously Accepted Offer?' : 'Decline University Opportunity?' }}</h3>
+          <p class="modal-sub">
+            @if (isAccepted()) {
+              You are changing your decision for <strong>{{ invite().university.name }}</strong> from Accepted to Declined.
+            } @else {
+              Let <strong>{{ invite().university.name }}</strong> know why this program does not align with your MBBS goals.
+            }
+          </p>
+        </div>
+      </header>
+
+      <div class="modal-body">
+        <div class="reason-form">
+          <label for="decline-reason" class="input-label">Primary Reason (Optional)</label>
+          <select id="decline-reason" [(ngModel)]="selectedReason" class="form-select">
+            @for (r of declineReasons; track r.key) {
+              <option [value]="r.key">{{ r.label }}</option>
+            }
+          </select>
+
+          <label for="decline-note" class="input-label">Reason / Comments (Optional)</label>
+          <textarea
+            id="decline-note"
+            name="comment"
+            [(ngModel)]="declineNote"
+            rows="3"
+            placeholder="Share any specific requirements or notes..."
+            class="form-textarea"
+          ></textarea>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn-cancel" [disabled]="declining() || accepting()" (click)="closeDeclineModal()">
+          Cancel
+        </button>
+        <button type="button" class="btn-confirm-decline" [disabled]="declining() || accepting()" (click)="confirmDecline()">
+          @if (declining()) {
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span>Declining...</span>
+          } @else {
+            <span>{{ isAccepted() ? 'Change to Declined' : 'Decline Invitation' }}</span>
+          }
+        </button>
+      </footer>
+    </div>
+  </div>
+}

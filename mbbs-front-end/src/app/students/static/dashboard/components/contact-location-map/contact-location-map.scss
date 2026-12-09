@@ -1,0 +1,166 @@
+.contact-location-section {
+  padding: clamp(56px, 6.5vw, 92px) 0 clamp(48px, 5.5vw, 80px) 0;
+  background: #ffffff;
+  position: relative;
+}
+
+.site-container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.5vw, 28px);
+  box-sizing: border-box;
+}
+
+// ---------------------------------------------------------------------------
+// Header Block (Centered Title, Spaced Subtitle, Detailed Address & Contact Pills)
+// ---------------------------------------------------------------------------
+.contact-header-block {
+  text-align: center;
+  margin-bottom: clamp(26px, 3.5vw, 42px);
+}
+
+.contact-heading {
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #092b2a;
+  margin: 0 0 14px 0;
+}
+
+.location-subtitle {
+  font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+  font-size: clamp(12px, 1.15vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #2b3b3a;
+  margin: 0 0 14px 0;
+}
+
+.location-address {
+  font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+  font-size: clamp(13.5px, 1.15vw, 16px);
+  color: #4b5563;
+  line-height: 1.6;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+// ---------------------------------------------------------------------------
+// Direct Contact Channels Bar (Phone, WhatsApp, Email Pills)
+// ---------------------------------------------------------------------------
+.contact-channels-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: clamp(18px, 2.2vw, 26px);
+}
+
+.channel-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 8px 18px;
+  text-decoration: none;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.chip-icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.phone-chip {
+  .chip-icon-box {
+    background: #eff6ff;
+    color: #2563eb;
+  }
+  &:hover {
+    border-color: #93c5fd;
+  }
+}
+
+.whatsapp-chip {
+  .chip-icon-box {
+    background: #ecfdf5;
+    color: #10b981;
+  }
+  &:hover {
+    border-color: #a7f3d0;
+  }
+}
+
+.email-chip {
+  .chip-icon-box {
+    background: #f8fafc;
+    color: #64748b;
+  }
+  &:hover {
+    border-color: #cbd5e1;
+  }
+}
+
+.chip-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+  font-size: 13.5px;
+  line-height: 1;
+
+  .chip-tag {
+    color: #64748b;
+    font-weight: 500;
+  }
+
+  .chip-value {
+    color: #092b2a;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Map Container with Rounded Frame (Native Google Maps Embed)
+// ---------------------------------------------------------------------------
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 36vw, 480px);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(9, 43, 42, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(9, 43, 42, 0.08);
+  background-color: #e5e3df; // Google Maps canvas fallback color
+}
+
+.map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}

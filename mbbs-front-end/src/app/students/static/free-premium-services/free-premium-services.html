@@ -1,0 +1,301 @@
+<main class="free-premium-services-page" aria-label="Free Premium Services">
+  <!-- Hero Section (Image 1: Two-column mint green banner with 3D team illustration) -->
+  <header class="services-hero-section">
+    <div class="site-container">
+      <div class="hero-content-grid">
+        <!-- Left: 3D Team Illustration (Matching Image 1) -->
+        <div class="hero-image-col">
+          <img
+            src="/images/trial-banner.png"
+            alt="Our wide range of services team illustration"
+            class="hero-team-image"
+            priority
+          />
+        </div>
+
+        <!-- Right: Heading, Text & Request Callback CTA (Matching Image 1) -->
+        <div class="hero-text-col">
+          <h1 class="hero-main-heading">
+            Our wide<br />range of services
+          </h1>
+          <p class="hero-subtext">
+            From shortlisting to accommodation, we at MBBS.net have got your study abroad journey covered. To learn about our premium services offered for free, scroll down below!
+          </p>
+
+          <div class="hero-actions-row">
+            <button
+              type="button"
+              class="request-callback-cta-btn"
+              (click)="openExpertModal()"
+              aria-label="Request Callback from an admissions specialist"
+            >
+              Request Callback
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 12 Services Detailed Catalog (Matching Images 1, 2, 3) -->
+  <section id="services-catalog" class="services-catalog-section" aria-label="All 12 Medical Admission Services">
+    <div class="site-container">
+      <div class="services-list-stack">
+        @for (service of services; track service.id) {
+          <article
+            [id]="'service-stage-' + service.id"
+            class="service-section-card"
+          >
+            <!-- 1. Video Banner Container (Matching Image 2) -->
+            <div
+              class="service-video-banner"
+              (click)="toggleVideoPlay(service.id, videoElement)"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="toggleVideoPlay(service.id, videoElement)"
+              (keydown.space)="toggleVideoPlay(service.id, videoElement)"
+              [attr.aria-label]="'Play ' + service.title + ' video'"
+            >
+              <video
+                #videoElement
+                [src]="service.videoUrl"
+                [poster]="service.posterUrl"
+                loop
+                playsinline
+                preload="none"
+                class="service-video-element"
+                [attr.controls]="playingVideoId() === service.id ? true : null"
+                (pause)="onVideoPause(service.id)"
+                (ended)="onVideoEnded(service.id)"
+              >
+                Your browser does not support the video tag.
+              </video>
+
+              @if (playingVideoId() !== service.id) {
+                <div class="video-overlay-layer">
+                  <h3 class="video-title-heading">{{ service.title }}</h3>
+                  <img
+                    src="/images/gs-play-button.webp"
+                    alt="Play Video"
+                    class="video-play-btn-img"
+                    loading="lazy"
+                  />
+                </div>
+              }
+            </div>
+
+            <!-- 2. Text Content Container (Matching Images 1 & 2) -->
+            <div class="service-content-container">
+              <p class="service-description-para">
+                {{ isServiceExpanded(service.id) ? service.description : (service.description | slice:0:380) + '...' }}
+                <button
+                  type="button"
+                  class="article-read-more-btn"
+                  (click)="toggleReadMore(service.id)"
+                  [attr.aria-expanded]="isServiceExpanded(service.id)"
+                >
+                  <b>{{ isServiceExpanded(service.id) ? 'Read Less' : 'Read More' }}</b>
+                </button>
+              </p>
+            </div>
+
+            <!-- 3. FAQ Section (Matching Image 3 - Revealed when Read More is active) -->
+            @if (isServiceExpanded(service.id)) {
+              <div class="trial-faq-container" [attr.aria-label]="service.title + ' FAQs'">
+                <h2 class="gs-faq-h2">FAQ</h2>
+
+                <div class="gs-faq-content-container">
+                  @for (faq of service.faqs; track faq.question; let faqIdx = $index) {
+                    <div class="gs-qanda">
+                      <button
+                        type="button"
+                        class="faq-question-row"
+                        (click)="toggleFaq(service.id, faqIdx)"
+                        [attr.aria-expanded]="isFaqOpen(service.id, faqIdx)"
+                      >
+                        <h3 class="faq-question-title">{{ faq.question }}</h3>
+                        <span class="faq-toggle-sign" aria-hidden="true">
+                          {{ isFaqOpen(service.id, faqIdx) ? '−' : '+' }}
+                        </span>
+                      </button>
+
+                      @if (isFaqOpen(service.id, faqIdx)) {
+                        <div class="faq-answer-pane">
+                          <p class="faq-answer-text">{{ faq.answer }}</p>
+                        </div>
+                      }
+                    </div>
+                    @if (faqIdx < service.faqs.length - 1) {
+                      <hr class="faq-divider" />
+                    }
+                  }
+                </div>
+              </div>
+            }
+
+            <!-- 4. Request Callback Pill Button (Matching Images 1 & 3) -->
+            <div class="card-cta-row">
+              <button
+                type="button"
+                class="card-request-callback-btn"
+                (click)="openExpertModal(service)"
+                [attr.aria-label]="'Request callback for ' + service.title"
+              >
+                Request Callback
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- POP-UP MODAL (Matching User Reference Image 2) -->
+  @if (isExpertModalOpen()) {
+    <div
+      class="expert-modal-backdrop"
+      (click)="closeExpertModal()"
+      role="presentation"
+    >
+      <div
+        class="expert-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="expert-modal-heading"
+      >
+        <!-- Modal Close Button (×) -->
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeExpertModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        <div class="modal-grid">
+          <!-- LEFT BANNER: Festive Green with Celebration, Confetti & 3D Graduation Cap -->
+          <div class="modal-banner-col">
+            <!-- Falling Celebration Confetti -->
+            <div class="confetti-container" aria-hidden="true">
+              <span class="confetti c1"></span>
+              <span class="confetti c2"></span>
+              <span class="confetti c3"></span>
+              <span class="confetti c4"></span>
+              <span class="confetti c5"></span>
+              <span class="confetti c6"></span>
+              <span class="confetti c7"></span>
+              <span class="confetti c8"></span>
+            </div>
+
+            <h2 class="modal-banner-title">
+              Save<br />
+              big on your<br />
+              application<br />
+              fees!
+            </h2>
+
+            <!-- 3D Graduation Cap Art (Matching Reference Image) -->
+            <div class="grad-cap-art" aria-hidden="true">
+              <img
+                src="/images/grad-cap-3d-clean.png"
+                alt="Graduation celebration"
+                class="grad-cap-3d-img"
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT FORM: White Form Column (Matching User Reference Image 2) -->
+          <div class="modal-form-col">
+            <!-- Brand Logo -->
+            <div class="modal-brand-header">
+              <div class="modal-brand-logo">
+                <img
+                  src="/images/app-logo.png"
+                  alt="MBBS Logo"
+                  class="modal-brand-logo-img"
+                />
+                <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+              </div>
+            </div>
+
+            <!-- Main Heading -->
+            <h3 id="expert-modal-heading" class="modal-lead-heading">
+              We are just a call away from making your <strong>dreams into reality!!</strong>
+            </h3>
+
+            @if (!callbackSubmitted()) {
+              <form class="callback-form" (submit)="submitCallbackRequest($event)">
+                <div class="phone-input-group" [class.has-error]="callbackError()">
+                  <span class="country-prefix-pill">+91</span>
+                  <input
+                    type="tel"
+                    class="mobile-input-field"
+                    placeholder="Mobile Number"
+                    maxlength="10"
+                    name="mobile"
+                    [value]="mobileNumber()"
+                    (input)="mobileNumber.set($any($event.target).value)"
+                    autocomplete="tel"
+                    aria-label="Mobile Number"
+                  />
+                </div>
+
+                @if (callbackError()) {
+                  <p class="form-error-msg" role="alert">{{ callbackError() }}</p>
+                }
+
+                <button type="submit" class="callback-submit-btn">
+                  Request Callback
+                </button>
+              </form>
+            } @else {
+              <div class="callback-success-card">
+                <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+                <h4 class="success-title">Callback Requested!</h4>
+                <p class="success-desc">
+                  An MBBS.net <strong>{{ selectedService() ? selectedService()!.title : 'Admissions' }}</strong> specialist will call you shortly within 15 minutes.
+                </p>
+              </div>
+            }
+
+            <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+            <div class="secondary-contact-wrap">
+              <!-- Scan to Chat QR -->
+              <div class="scan-chat-block">
+                <span class="chat-label">SCAN TO CHAT</span>
+                <a
+                  href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20studying%20medicine%20abroad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="qr-code-link"
+                  aria-label="Scan or click QR code to chat with an admissions specialist on WhatsApp (+91 78100 28959)"
+                  title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+                >
+                  <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                    <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                    <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Phone Reach Block -->
+              <div class="phone-reach-block">
+                <span class="reach-label">You can always reach us on</span>
+                <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+              </div>
+            </div>
+
+            <!-- Legal Disclaimer -->
+            <p class="modal-legal-copy">
+              By continuing, you agree to our
+              <a routerLink="/terms-and-conditions" (click)="closeExpertModal()">terms</a> and
+              <a routerLink="/privacy-policy" (click)="closeExpertModal()">privacy policy</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</main>

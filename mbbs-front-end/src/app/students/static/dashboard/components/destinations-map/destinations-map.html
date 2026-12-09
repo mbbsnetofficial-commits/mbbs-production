@@ -1,0 +1,222 @@
+<section
+  class="destinations-section"
+  id="destinations"
+  #mapSection
+  aria-label="Explore global medical destinations"
+  (keydown.escape)="clearUniversitySelection()"
+>
+  <div
+    class="globe-stage"
+    [class.is-ready]="renderState() === 'ready'"
+    [class.is-country]="isCountryView()"
+  >
+    <div
+      class="globe-host"
+      #globeHost
+      role="group"
+      tabindex="0"
+      aria-label="Interactive Earth. Drag to rotate. Use the zoom buttons. Keyboard: left and right arrows rotate, plus and minus zoom."
+      (keydown.arrowLeft)="$event.preventDefault(); rotate(-1)"
+      (keydown.arrowRight)="$event.preventDefault(); rotate(1)"
+      (keydown.+)="zoom(1)"
+      (keydown.-)="zoom(-1)"
+    ></div>
+    @if (renderState() === 'ready') {
+      <div class="geographic-labels" aria-label="Destinations on Earth">
+        @for (anchor of visibleAnchors(); track anchor.kind + anchor.id) {
+          <button
+            type="button"
+            class="geo-marker"
+            [attr.aria-pressed]="
+              anchor.kind === 'university' ? selectedUniversityId() === anchor.id : null
+            "
+            [style.left.px]="anchor.x"
+            [style.top.px]="anchor.y"
+            [attr.aria-label]="anchor.kind === 'country' ? 'Explore ' + anchor.label : anchor.label"
+            (click)="onAnchorClick(anchor)"
+            (mouseenter)="anchor.kind === 'university' && hoveredUniversityId.set(anchor.id)"
+            (mouseleave)="hoveredUniversityId.set('')"
+            (focus)="anchor.kind === 'university' && hoveredUniversityId.set(anchor.id)"
+            (blur)="hoveredUniversityId.set('')"
+          >
+            <!-- Visible points are rendered in the WebGL scene; this is an accessible hit target. -->
+            @if (anchor.kind === 'country' && anchor.showLabel) {
+              <span class="marker-label">{{ anchor.label }}</span>
+            }
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="country-control">
+    <label for="destination-picker">SELECT A COUNTRY</label>
+    <div class="picker-wrap">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18M5 6.5h14M5 17.5h14" />
+      </svg>
+      <select
+        id="destination-picker"
+        [value]="activeCountryCode()"
+        (change)="
+          $any($event.target).value
+            ? selectDestination($any($event.target).value)
+            : resetToWorldView()
+        "
+        [disabled]="!activeCountryMarkers().length"
+      >
+        <option value="" [selected]="!activeCountryCode()">
+          {{ countriesLoading() ? 'Loading destinations…' : 'Explore a country' }}
+        </option>
+        @for (dest of activeCountryMarkers(); track dest.id) {
+          <option [value]="dest.countryCode" [selected]="activeCountryCode() === dest.countryCode">
+            {{ dest.countryName }}
+          </option>
+        }
+      </select>
+    </div>
+    @if (!countriesLoading() && !activeCountryMarkers().length) {
+      <p class="location-note">Destinations are temporarily unavailable.</p>
+    }
+  </div>
+
+  @if (renderState() === 'loading') {
+    <div class="world-loading" role="status">
+      <span class="loading-orbit" aria-hidden="true"></span><span class="eyebrow">DESTINATIONS</span
+      ><span>Loading the world…</span>
+    </div>
+  } @else if (renderState() === 'unavailable') {
+    <div class="world-loading unavailable-message" role="status">
+      <span class="eyebrow">EXPLORE DESTINATIONS</span>
+      <p>
+        The 3D view is unavailable on this device.<br />Choose a country to explore its
+        universities.
+      </p>
+      <button type="button" class="text-button" (click)="retryGlobe()">Try 3D again</button>
+    </div>
+  }
+
+  @if (selectedCountry(); as country) {
+    <div class="country-caption">
+      <button type="button" class="btn-back-to-world" (click)="resetToWorldView()">← WORLD</button>
+      <h2 class="explorer-country-title">{{ country.countryName }}</h2>
+      <p class="country-count" aria-live="polite">
+        {{ universitiesLoading() || loading() ? '—' : country.universityCount }}
+        {{ country.universityCount === 1 ? 'UNIVERSITY' : 'UNIVERSITIES' }}
+      </p>
+      @if (country.universities.length) {
+        <label class="sr-only" for="university-picker">University directory</label>
+        <select
+          id="university-picker"
+          class="university-picker"
+          [value]="selectedUniversityId()"
+          (change)="selectUniversity($any($event.target).value)"
+        >
+          <option value="" [selected]="!selectedUniversityId()">Browse universities</option>
+          @for (uni of country.universities; track uni._id) {
+            <option [value]="uni._id" [selected]="selectedUniversityId() === uni._id">
+              {{ uni.name }}
+            </option>
+          }
+        </select>
+      }
+      @if (unmappedCount() > 0) {
+        <p class="location-note">
+          {{
+            activeCountryUniversities().length
+              ? 'Some campus locations are not available yet.'
+              : 'Campus coordinates not yet available.'
+          }}
+        </p>
+      }
+      <a
+        class="explore-link sr-only"
+        routerLink="/auth/register"
+        [queryParams]="{ destination: country.countryName }"
+        >Explore {{ country.countryName }}</a
+      >
+    </div>
+  }
+
+  @if (activeUniversity(); as university) {
+    <aside class="university-detail-card" aria-label="University information">
+      <button
+        type="button"
+        class="card-close"
+        (click)="clearUniversitySelection()"
+        aria-label="Close university information"
+      >
+        ×
+      </button>
+      @if (activeUniversityMedia(); as mediaUrl) {
+        <div class="university-media">
+          <img
+            [src]="mediaUrl"
+            [alt]="university.name + ' campus image'"
+            (error)="onUniversityMediaError(mediaUrl)"
+          />
+        </div>
+      } @else {
+        <div class="university-media university-media-fallback" aria-hidden="true">
+          {{ (university.short_name || university.name).slice(0, 2) }}
+        </div>
+      }
+      <h3>{{ university.name }}</h3>
+      <p>{{ activeUniversitySubtitle() }}</p>
+      @if (activeUniversityMarker()?.locationLabel; as locationLabel) {
+        <p class="campus-location">{{ locationLabel }}</p>
+      } @else if (selectedUniversityId() && !activeUniversityMarker()) {
+        <p class="campus-location">Exact campus coordinates are not available yet.</p>
+      }
+      @if (university.type) {
+        <span class="university-type">{{ university.type }}</span>
+      }
+      @if (activeUniversityMarker()?.sourceLabel; as sourceLabel) {
+        <p class="coordinate-source">
+          {{ sourceLabel }}
+          @if (activeUniversityMarker()?.sourceUrl; as sourceUrl) {
+            <a [href]="sourceUrl" target="_blank" rel="noopener noreferrer">Source</a>
+          }
+        </p>
+      }
+      <div class="university-links">
+        @if (officialWebsite(university.official_website); as website) {
+          <a [href]="website" target="_blank" rel="noopener noreferrer">Official website ↗</a>
+        }
+        <a
+          routerLink="/auth/register"
+          [queryParams]="{ destination: selectedCountry()?.countryName }"
+          >Explore destination ↗</a
+        >
+      </div>
+    </aside>
+  }
+
+  <div class="map-status" role="status">
+    @if (terrainState() === 'loading' && isCountryView()) {
+      <span>Preparing satellite terrain…</span>
+    } @else if (terrainState() === 'unavailable' && renderState() === 'ready') {
+      <span>Showing global satellite imagery</span>
+    } @else if (isZooming()) {
+      <span>Travelling to {{ selectedCountry()?.countryName || 'the world' }}…</span>
+    } @else if (renderState() === 'ready') {
+      <span class="desktop-hint">Drag to rotate · Use + / − to zoom</span
+      ><span class="mobile-hint">Two fingers to rotate · + / − to zoom</span>
+    }
+  </div>
+  @if (renderState() === 'ready') {
+    <div class="globe-controls" aria-label="Globe controls">
+      <button type="button" (click)="zoom(1)" aria-label="Zoom in">+</button>
+      <button type="button" (click)="zoom(-1)" aria-label="Zoom out">−</button>
+      <button type="button" (click)="resetToWorldView()" aria-label="Reset to world view">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="6" />
+          <circle cx="12" cy="12" r="2" />
+          <path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
+        </svg>
+      </button>
+    </div>
+  }
+</section>

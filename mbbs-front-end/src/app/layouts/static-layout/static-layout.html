@@ -1,0 +1,219 @@
+<div class="static-site-wrapper">
+  <!-- Unified MBBS Site Header -->
+  <header class="site-header" [class.is-scrolled]="isScrolled()">
+    <div class="header-inner">
+      <a class="brand" routerLink="/" aria-label="MBBS home" (click)="closeMobileNav(); scrollToTop()">
+        <span class="brand-mark">
+          <img src="/images/app-logo.png" alt="MBBS Logo" class="brand-logo-img" />
+        </span>
+        <img src="/images/mbbs-logo.png?v=2" alt="Mbbs" class="brand-name-img" />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <div class="nav-dropdown-wrap" (mouseenter)="cancelCloseDropdown()" (mouseleave)="scheduleCloseDropdown()">
+          <button type="button" (click)="toggleDestinations()" (mouseenter)="openDestinations()"
+            (focus)="openDestinations()" [class.active]="activeMegaMenu() === 'destinations'"
+            [attr.aria-expanded]="activeMegaMenu() === 'destinations'">
+            Destinations <app-icon name="chevron" [size]="13" />
+          </button>
+          @if (activeMegaMenu() === 'destinations') {
+          <div class="destinations-dropdown-card" role="menu" (mouseenter)="cancelCloseDropdown()"
+            (mouseleave)="scheduleCloseDropdown()">
+            @for (country of destinationCountries; track country) {
+              <a [routerLink]="'/study-in-' + getCountrySlug(country)" role="menuitem" (click)="closeMegaMenu(); scrollToTop()">{{ country }}</a>
+            }
+          </div>
+          }
+        </div>
+
+        <div class="nav-dropdown-wrap" (mouseenter)="cancelCloseDropdown()" (mouseleave)="scheduleCloseDropdown()">
+          <button type="button" (click)="toggleTestPrep()" (mouseenter)="openTestPrep()" (focus)="openTestPrep()"
+            [class.active]="activeMegaMenu() === 'neet'" [attr.aria-expanded]="activeMegaMenu() === 'neet'">
+            Test Prep <app-icon name="chevron" [size]="13" />
+          </button>
+          @if (activeMegaMenu() === 'neet') {
+          <div class="test-prep-dropdown-card" role="menu" (mouseenter)="cancelCloseDropdown()"
+            (mouseleave)="scheduleCloseDropdown()">
+            <a routerLink="/test-prep/neet" routerLinkActive="active-sublink" role="menuitem" (click)="closeMegaMenu(); scrollToTop()">NEET UG</a>
+            <a routerLink="/test-prep/ucat" routerLinkActive="active-sublink" role="menuitem" (click)="closeMegaMenu(); scrollToTop()">UCAT (UK & ANZ)</a>
+          </div>
+          }
+        </div>
+
+        <a routerLink="/education-loan" (click)="scrollToTop()">Education Loan</a>
+        <a routerLink="/free-premium-services" routerLinkActive="active-link" (click)="scrollToTop()">Our Services</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="univ-portal-link" routerLink="/university/auth/login" (click)="closeMobileNav(); scrollToTop()">
+          <app-icon name="graduation-cap" [size]="14" />
+          <span>University Portal</span>
+        </a>
+        <a class="login-link" routerLink="/auth/login" (click)="closeMobileNav(); scrollToTop()">Log in</a>
+        <a class="primary" routerLink="/auth/register" (click)="closeMobileNav(); scrollToTop()">
+          <span>Create account</span>
+          <app-icon name="arrow-right" [size]="14" />
+        </a>
+      </div>
+
+      <button class="mobile-menu-toggle" type="button"
+        [attr.aria-label]="mobileNavOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+        [attr.aria-expanded]="mobileNavOpen()" (click)="toggleMobileNav()">
+        <app-icon [name]="mobileNavOpen() ? 'close' : 'menu'" [size]="20" />
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    @if (mobileNavOpen()) {
+    <div class="mobile-nav-drawer" aria-label="Mobile Navigation">
+      <nav class="mobile-nav-links">
+        <a routerLink="/" fragment="destinations" (click)="closeMobileNav(); scrollToTop()">Destinations</a>
+        <a routerLink="/test-prep/neet" (click)="closeMobileNav(); scrollToTop()">NEET UG Prep</a>
+        <a routerLink="/test-prep/ucat" (click)="closeMobileNav(); scrollToTop()">UCAT Prep</a>
+        <a routerLink="/education-loan" (click)="closeMobileNav(); scrollToTop()">Education Loan</a>
+        <a routerLink="/free-premium-services" (click)="closeMobileNav(); scrollToTop()">Our Services</a>
+        <a routerLink="/university/auth/login" (click)="closeMobileNav(); scrollToTop()">University Portal</a>
+        <a routerLink="/auth/login" (click)="closeMobileNav(); scrollToTop()">Log in</a>
+        <a routerLink="/auth/register" class="mobile-register-link" (click)="closeMobileNav(); scrollToTop()">Create account</a>
+      </nav>
+    </div>
+    }
+  </header>
+
+  <!-- Main Content Outlet (Full Width for Landing and Prep Pages) -->
+  <main class="layout-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Signature MBBS Footer -->
+  <footer class="site-footer" aria-label="Site Footer">
+    <!-- Giant Watermark in background -->
+    <div class="footer-watermark" aria-hidden="true">Mbbs<span class="watermark-sub">.net</span></div>
+
+    <div class="footer-content-wrap">
+      <!-- Top CTA Block -->
+      <div class="footer-cta-block">
+        <h2 class="footer-cta-heading">READY TO START YOUR MEDICAL JOURNEY?</h2>
+        <a routerLink="/" fragment="contact" class="footer-pill-cta">
+          START A CONVERSATION.
+        </a>
+      </div>
+
+      <!-- Horizontal Separator -->
+      <div class="footer-separator" aria-hidden="true"></div>
+
+      <!-- Main Navigation Grid -->
+      <div class="footer-main-grid">
+        <!-- Col 1: Brand, Tagline, Socials & Mobile Apps -->
+        <div class="footer-brand-col">
+          <h3 class="footer-brand-title">Mbbs<span class="brand-sub">.net</span></h3>
+          <p class="footer-brand-tagline">
+            Clear guidance for your journey into medicine.
+          </p>
+
+          <div class="footer-social-row">
+            <a href="javascript:void(0)" class="social-circle-link" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 448 512" class="social-svg-glyph" fill="#ffffff">
+                <path fill="#ffffff"
+                  d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
+              </svg>
+            </a>
+            <a href="javascript:void(0)" class="social-circle-link" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 320 512" class="social-svg-glyph" fill="#ffffff">
+                <path fill="#ffffff"
+                  d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" />
+              </svg>
+            </a>
+            <a href="javascript:void(0)" class="social-circle-link" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 448 512" class="social-svg-glyph" fill="#ffffff">
+                <path fill="#ffffff"
+                  d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
+              </svg>
+            </a>
+            <a href="javascript:void(0)" class="social-circle-link" aria-label="YouTube" title="YouTube">
+              <svg viewBox="0 0 576 512" class="social-svg-glyph" fill="#ffffff">
+                <path fill="#ffffff"
+                  d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.583V175.185l142.739 81.205-142.739 81.276z" />
+              </svg>
+            </a>
+            <a href="https://wa.me/917810028959" target="_blank" rel="noopener noreferrer" class="social-circle-link" aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 448 512" class="social-svg-glyph" fill="#ffffff">
+                <path fill="#ffffff"
+                  d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Mobile Apps -->
+          <div class="footer-apps-block">
+            <span class="footer-apps-label">Mobile apps</span>
+            <div class="footer-apps-row">
+              <a href="javascript:void(0)" class="footer-app-btn" aria-label="Apple App Store (Coming Soon)"
+                title="iOS App (Coming Soon)">
+                <svg viewBox="0 0 384 512" class="app-svg apple-svg" width="22" height="26" fill="#ffffff"
+                  aria-hidden="true">
+                  <path fill="#ffffff"
+                    d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+                </svg>
+              </a>
+              <a href="javascript:void(0)" class="footer-app-btn" aria-label="Google Play Store (Coming Soon)"
+                title="Android App (Coming Soon)">
+                <svg viewBox="0 0 24 24" class="app-svg playstore-svg" width="24" height="26" aria-hidden="true">
+                  <path fill="#4285F4"
+                    d="M3.609 1.814L13.792 12 3.61 22.186c-.367-.403-.61-.954-.61-1.636V3.45c0-.682.243-1.233.609-1.636z" />
+                  <path fill="#FBBC04"
+                    d="M17.556 8.236l-3.764 3.764 3.764 3.764 4.25-2.428c.789-.451.789-1.189 0-1.64l-4.25-2.46z" />
+                  <path fill="#EA4335"
+                    d="M3.609 22.186L13.792 12l3.764 3.764-11.956 6.832c-.521.298-1.15.223-1.609-.21z" />
+                  <path fill="#34A853"
+                    d="M5.6 1.404l11.956 6.832-3.764 3.764L3.609 1.814c.459-.433 1.088-.508 1.609-.21z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Col 2: PLATFORM -->
+        <div class="footer-nav-col">
+          <h4 class="footer-col-title">PLATFORM</h4>
+          <a routerLink="/" fragment="destinations">Universities</a>
+          <a routerLink="/" fragment="destinations">Destinations</a>
+          <a routerLink="/test-prep/neet">NEET Preparation</a>
+          <a routerLink="/test-prep/ucat">UCAT Preparation</a>
+          <a routerLink="/free-premium-services">Our Services</a>
+        </div>
+
+        <!-- Col 3: ACCOUNT -->
+        <div class="footer-nav-col">
+          <h4 class="footer-col-title">ACCOUNT</h4>
+          <a routerLink="/auth/login">Log in</a>
+          <a routerLink="/auth/register">Create account</a>
+          <a routerLink="/university/auth/login">University Portal</a>
+        </div>
+
+        <!-- Col 4: SUPPORT -->
+        <div class="footer-nav-col">
+          <h4 class="footer-col-title">SUPPORT</h4>
+          <a routerLink="/" fragment="contact">Contact</a>
+          <a href="tel:+917810028959" class="footer-phone-link" aria-label="Call +91 78100 28959">+91 78100 28959</a>
+          <a routerLink="/" fragment="contact">Help center</a>
+          <a href="mailto:support@mbbs.net">Email us</a>
+        </div>
+
+        <!-- Col 5: LEGAL & PRIVACY -->
+        <div class="footer-nav-col">
+          <h4 class="footer-col-title">LEGAL & PRIVACY</h4>
+          <a routerLink="/terms-and-conditions">Terms of Service</a>
+          <a routerLink="/privacy-policy">Privacy Policy</a>
+          <a routerLink="/delete-account">Delete Account</a>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom-bar">
+        <span class="footer-copyright">© 2026 Mbbs Global Network. Operated by Preston Consulting and EdTech Pvt Ltd.</span>
+        <span class="footer-meta">All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,301 @@
+<section class="how-we-work-section" aria-label="How We Work">
+  <div class="how-we-work-container">
+
+    <!-- Top Cinema Video Teaser Banner (Image 1: Full-width Cinema Video Banner) -->
+    <div
+      class="how-we-work-cinema-banner"
+      (click)="toggleVideo()"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggleVideo()"
+      (keydown.space)="toggleVideo()"
+      aria-label="Play How We Work Video"
+    >
+      <video
+        #workVideoElement
+        [src]="videoUrl"
+        [poster]="videoPoster"
+        playsinline
+        class="background-cinema-video"
+        [attr.controls]="isVideoPlaying() ? true : null"
+        (pause)="onVideoPause()"
+        (ended)="onVideoEnded()"
+      ></video>
+
+      @if (!isVideoPlaying()) {
+        <div class="cinema-video-overlay">
+          <img
+            [src]="videoPoster"
+            alt="How we work video poster"
+            class="cinema-poster-fallback"
+            loading="lazy"
+          />
+          <h2 class="cinema-video-heading">
+            How we<br />work?
+          </h2>
+          <img
+            src="/images/gs-play-button.webp"
+            alt="Play Video"
+            class="cinema-play-triangle"
+          />
+        </div>
+      }
+    </div>
+
+    <!-- 12-Step Process Horizontal Scroll Wrapper (Image 1: GoStudy Scroll Model) -->
+    <div class="carousel-outer-wrapper">
+      <!-- Left & Right Floating Scroll Navigation Arrows -->
+      <button
+        type="button"
+        class="carousel-arrow arrow-left"
+        [class.is-disabled]="activeSetIndex() === 0"
+        (click)="scrollLeft()"
+        aria-label="Scroll left to previous steps"
+        title="Previous steps"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="carousel-arrow arrow-right"
+        [class.is-disabled]="activeSetIndex() === 3"
+        (click)="scrollRight()"
+        aria-label="Scroll right to next steps"
+        title="Next steps"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+
+      <!-- Scrollable Track: Horizontal sets of cards -->
+      <div
+        #scrollTrack
+        class="steps-process-content-container"
+        id="works_scroll_card"
+        (scroll)="onTrackScroll()"
+      >
+        @for (set of stepSets; track set.setIndex) {
+          <div class="card-sets" [attr.data-set]="set.setIndex">
+            @for (step of set.steps; track step.id) {
+              <article
+                class="milestone-step-card"
+                [class.active-highlight]="step.id === 1"
+                [attr.aria-label]="step.title"
+              >
+                <!-- Card Header: Number Pill & Tag -->
+                <div class="step-card-header">
+                  <span class="step-number-badge">{{ step.stageNumber }}</span>
+                  <span class="step-tag-pill">{{ step.stageTag }}</span>
+                </div>
+
+                <!-- Card Content -->
+                <div class="step-card-body">
+                  <h3 class="step-title">{{ step.title }}</h3>
+                  <p class="step-description">{{ step.description }}</p>
+                </div>
+
+                <!-- Card Action: Talk to Expert (Smoothly scrolls to Consultation Form) -->
+                <div class="step-card-footer">
+                  <button
+                    type="button"
+                    class="talk-expert-cta-btn"
+                    (click)="onTalkToExpert(step)"
+                    [attr.aria-label]="'Talk to an expert about ' + step.title"
+                  >
+                    <!-- Speech Bubble SVG -->
+                    <svg viewBox="0 0 24 24" class="chat-bubble-svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                    <span>Talk to expert</span>
+                  </button>
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Bottom Indicator & View All Row -->
+    <div class="carousel-bottom-bar">
+      <!-- 4-Dot Indicators (Syncs with scroll position) -->
+      <div class="carousel-indicators-wrap" role="tablist" aria-label="Step Phase Selector">
+        @for (dot of [0, 1, 2, 3]; track dot) {
+          <button
+            type="button"
+            role="tab"
+            class="indicator-dot"
+            [class.active]="activeSetIndex() === dot"
+            (click)="scrollToSet(dot)"
+            [attr.aria-label]="'Go to step phase ' + (dot + 1)"
+            [attr.aria-selected]="activeSetIndex() === dot"
+          ></button>
+        }
+      </div>
+
+      <!-- View All 12 Steps (Navigates to /free-premium-services in our domain) -->
+      <a
+        routerLink="/free-premium-services"
+        class="view-all-link-btn"
+        aria-label="View all 12 steps on free premium services page"
+      >
+        <span>View all 12 steps</span>
+        <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- POP-UP MODAL (Matching User Reference Image 2) -->
+  @if (isExpertModalOpen()) {
+    <div
+      class="expert-modal-backdrop"
+      (click)="closeExpertModal()"
+      role="presentation"
+    >
+      <div
+        class="expert-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="expert-modal-heading"
+      >
+        <!-- Modal Close Button (×) -->
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeExpertModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        <div class="modal-grid">
+          <!-- LEFT BANNER: Festive Green with Celebration, Confetti & 3D Graduation Cap -->
+          <div class="modal-banner-col">
+            <!-- Falling Celebration Confetti -->
+            <div class="confetti-container" aria-hidden="true">
+              <span class="confetti c1"></span>
+              <span class="confetti c2"></span>
+              <span class="confetti c3"></span>
+              <span class="confetti c4"></span>
+              <span class="confetti c5"></span>
+              <span class="confetti c6"></span>
+              <span class="confetti c7"></span>
+              <span class="confetti c8"></span>
+            </div>
+
+            <h2 class="modal-banner-title">
+              Save<br />
+              big on your<br />
+              application<br />
+              fees!
+            </h2>
+
+            <!-- 3D Graduation Cap Art (Matching Reference Image) -->
+            <div class="grad-cap-art" aria-hidden="true">
+              <img
+                src="/images/grad-cap-3d-clean.png"
+                alt="Graduation celebration"
+                class="grad-cap-3d-img"
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT FORM: White Form Column (Matching User Reference Image) -->
+          <div class="modal-form-col">
+            <!-- Brand Logo -->
+            <div class="modal-brand-header">
+              <div class="modal-brand-logo">
+                <img
+                  src="/images/app-logo.png"
+                  alt="MBBS Logo"
+                  class="modal-brand-logo-img"
+                />
+                <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+              </div>
+            </div>
+
+            <!-- Main Heading -->
+            <h3 id="expert-modal-heading" class="modal-lead-heading">
+              We are just a call away from making your <strong>dreams into reality!!</strong>
+            </h3>
+
+            @if (!callbackSubmitted()) {
+              <form class="callback-form" (submit)="submitCallbackRequest($event)">
+                <div class="phone-input-group" [class.has-error]="callbackError()">
+                  <span class="country-prefix-pill">+91</span>
+                  <input
+                    type="tel"
+                    class="mobile-input-field"
+                    placeholder="Mobile Number"
+                    maxlength="10"
+                    name="mobile"
+                    [value]="mobileNumber()"
+                    (input)="mobileNumber.set($any($event.target).value)"
+                    autocomplete="tel"
+                    aria-label="Mobile Number"
+                  />
+                </div>
+
+                @if (callbackError()) {
+                  <p class="form-error-msg" role="alert">{{ callbackError() }}</p>
+                }
+
+                <button type="submit" class="callback-submit-btn">
+                  Request Callback
+                </button>
+              </form>
+            } @else {
+              <div class="callback-success-card">
+                <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+                <h4 class="success-title">Callback Requested!</h4>
+                <p class="success-desc">
+                  An MBBS.net <strong>{{ activeStep() ? activeStep()!.title : 'Admissions' }}</strong> specialist will call you shortly within 15 minutes.
+                </p>
+              </div>
+            }
+
+            <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+            <div class="secondary-contact-wrap">
+              <!-- Scan to Chat QR -->
+              <div class="scan-chat-block">
+                <span class="chat-label">SCAN TO CHAT</span>
+                <a
+                  href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20studying%20medicine%20abroad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="qr-code-link"
+                  aria-label="Scan or click QR code to chat with an admissions specialist on WhatsApp (+91 78100 28959)"
+                  title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+                >
+                  <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                    <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                    <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Phone Reach Block -->
+              <div class="phone-reach-block">
+                <span class="reach-label">You can always reach us on</span>
+                <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+              </div>
+            </div>
+
+            <!-- Legal Disclaimer -->
+            <p class="modal-legal-copy">
+              By continuing, you agree to our
+              <a routerLink="/terms-and-conditions" (click)="closeExpertModal()">terms</a> and
+              <a routerLink="/privacy-policy" (click)="closeExpertModal()">privacy policy</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>

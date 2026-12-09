@@ -1,0 +1,934 @@
+<section
+  class="destinations-showcase-section"
+  id="destinations"
+  aria-label="Choose your dream country"
+>
+  <div class="showcase-container">
+    <!-- HERO DESTINATION CARD (Matching User Reference Images 1 & 2) -->
+    <div class="showcase-card" [class]="selectedCountry().themeClass">
+      <!-- Left Column: Country Benefits & Expert CTA -->
+      <div class="card-content-col">
+        <!-- Stylized Marker / Brush Country Title -->
+        <h2 class="country-brush-title" [class.has-graphic]="!!selectedCountry().titleImg">
+          @if (selectedCountry().titleImg) {
+            <img
+              [src]="selectedCountry().titleImg"
+              [alt]="selectedCountry().title"
+              class="country-title-graphic"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+          } @else {
+            {{ selectedCountry().title }}
+          }
+        </h2>
+
+        <!-- Subtitle -->
+        <h3 class="benefits-subtitle">
+          {{ selectedCountry().subtitle }}
+        </h3>
+
+        <!-- Benefits Bullet Points -->
+        <ul class="benefits-list" role="list">
+          @for (benefit of selectedCountry().benefits; track $index) {
+            <li class="benefit-item">
+              <span class="bullet-dot" aria-hidden="true"></span>
+              <span class="benefit-text">{{ benefit }}</span>
+            </li>
+          }
+        </ul>
+
+
+        <!-- Talk to Expert CTA Button -->
+        <div class="cta-action-row">
+          <button
+            type="button"
+            class="talk-expert-btn"
+            [class]="'btn-' + selectedCountry().btnVariant"
+            (click)="openExpertModal()"
+          >
+            {{ selectedCountry().btnLabel }}
+          </button>
+          <a [routerLink]="'/study-in-' + getCountrySlug(selectedCountry().shortName || selectedCountry().name)" class="explore-country-guide-link">
+            Explore {{ selectedCountry().shortName || selectedCountry().name }} Medical Guide &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Iconic Architectural Landmark & National Watercolor Splash -->
+      <div class="card-landmark-col" aria-hidden="true">
+        @if (selectedCountry().landmarkImg) {
+          <!-- High-Fidelity Painted Landmark & National Flag Watercolor Brush Asset (UK & Ireland) -->
+          <div class="landmark-artwork photo-landmark">
+            <img
+              [src]="selectedCountry().landmarkImg"
+              [alt]="selectedCountry().title + ' architectural landmark and flag'"
+              class="landmark-img-asset"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              width="580"
+              height="575"
+            />
+          </div>
+        } @else if (selectedCountry().landmarkType === 'lithuania') {
+          <!-- Lithuania: Gediminas Castle Tower + Lithuanian Tricolor Watercolor Splash -->
+          <div class="landmark-artwork lithuania-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushLit" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+                <linearGradient id="flagSheenLit" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1" />
+                  <stop offset="30%" stop-color="#000000" stop-opacity="0.18" />
+                  <stop offset="60%" stop-color="#ffffff" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#000000" stop-opacity="0.1" />
+                </linearGradient>
+              </defs>
+              <!-- Lithuanian Tricolor Waving Flag Brush Splash -->
+              <g filter="url(#brushLit)" opacity="0.95">
+                <path d="M40 130 C120 115, 260 120, 420 135 L420 195 C260 180, 120 175, 40 190 Z" fill="#fdb913" />
+                <path d="M40 190 C120 175, 260 180, 420 195 L420 260 C260 245, 120 240, 40 255 Z" fill="#006a44" />
+                <path d="M40 255 C120 240, 260 245, 420 260 L420 325 C260 310, 120 305, 40 320 Z" fill="#c1272d" />
+                <path d="M40 130 C120 115, 260 120, 420 135 L420 325 C260 310, 120 305, 40 320 Z" fill="url(#flagSheenLit)" />
+              </g>
+              <!-- Gediminas Castle Tower (Vilnius) -->
+              <g class="tower-group" transform="translate(160, 50)">
+                <!-- Flagpole & Flying Lithuanian Flag -->
+                <line x1="70" y1="5" x2="70" y2="65" stroke="#f8fafc" stroke-width="3" />
+                <polygon points="70,10 102,18 70,26" fill="#fdb913" />
+                <polygon points="70,18 102,26 70,34" fill="#006a44" />
+                <polygon points="70,26 102,34 70,42" fill="#c1272d" />
+                <!-- Observation Parapet & Crenellations -->
+                <rect x="25" y="65" width="90" height="20" rx="2" fill="#991b1b" />
+                <rect x="28" y="55" width="12" height="12" fill="#7f1d1d" />
+                <rect x="48" y="55" width="12" height="12" fill="#7f1d1d" />
+                <rect x="68" y="55" width="12" height="12" fill="#7f1d1d" />
+                <rect x="88" y="55" width="12" height="12" fill="#7f1d1d" />
+                <rect x="100" y="55" width="12" height="12" fill="#7f1d1d" />
+                <!-- Octagonal Red Brick Upper Tower -->
+                <polygon points="30,85 110,85 116,190 24,190" fill="#b91c1c" />
+                <polygon points="45,85 95,85 98,190 42,190" fill="#dc2626" opacity="0.6" />
+                <!-- Gothic Lancet Windows -->
+                <path d="M52 140 C52 115, 64 115, 64 140 L64 165 L52 165 Z" fill="#0f172a" stroke="#f8fafc" stroke-width="2" />
+                <path d="M76 140 C76 115, 88 115, 88 140 L88 165 L76 165 Z" fill="#0f172a" stroke="#f8fafc" stroke-width="2" />
+                <!-- Stone Quoins & Belt Course -->
+                <rect x="20" y="190" width="100" height="18" fill="#e2e8f0" rx="2" />
+                <!-- Lower Medieval Fortress Base -->
+                <rect x="15" y="208" width="110" height="270" fill="#991b1b" />
+                <path d="M50 478 L50 330 C50 295, 90 295, 90 330 L90 478 Z" fill="#0f172a" />
+                <!-- Stone Details -->
+                <line x1="15" y1="260" x2="125" y2="260" stroke="#7f1d1d" stroke-width="3" />
+                <line x1="15" y1="310" x2="125" y2="310" stroke="#7f1d1d" stroke-width="3" />
+                <line x1="15" y1="360" x2="125" y2="360" stroke="#7f1d1d" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'greece') {
+          <!-- Greece: The Parthenon + Greek Blue-White Cross Watercolor Splash -->
+          <div class="landmark-artwork greece-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushGreece" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <!-- Greek Flag Splash -->
+              <g filter="url(#brushGreece)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 325 C260 310, 120 305, 35 320 Z" fill="#0d5eaf" />
+                <!-- White Stripes -->
+                <path d="M35 145 C120 130, 260 135, 425 150 L425 170 C260 155, 120 150, 35 165 Z" fill="#ffffff" />
+                <path d="M35 185 C120 170, 260 175, 425 190 L425 210 C260 195, 120 190, 35 205 Z" fill="#ffffff" />
+                <path d="M35 225 C120 210, 260 215, 425 230 L425 250 C260 235, 120 230, 35 245 Z" fill="#ffffff" />
+                <path d="M35 265 C120 250, 260 255, 425 270 L425 290 C260 275, 120 270, 35 285 Z" fill="#ffffff" />
+                <!-- Greek Canton & Cross -->
+                <rect x="40" y="125" width="130" height="100" fill="#0d5eaf" />
+                <rect x="95" y="125" width="22" height="100" fill="#ffffff" />
+                <rect x="40" y="164" width="130" height="22" fill="#ffffff" />
+              </g>
+              <!-- Parthenon Classical Acropolis Colonnade -->
+              <g transform="translate(100, 160)">
+                <!-- Pediment (Triangular Temple Roof) -->
+                <polygon points="130,0 5,60 255,60" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" />
+                <polygon points="130,12 25,55 235,55" fill="#e2e8f0" />
+                <!-- Entablature / Frieze -->
+                <rect x="10" y="60" width="240" height="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+                <rect x="15" y="86" width="230" height="12" fill="#cbd5e1" />
+                <!-- Doric Columns (Fluted White Marble) -->
+                @for (colX of [22, 54, 86, 118, 150, 182, 214]; track colX) {
+                  <rect [attr.x]="colX" y="98" width="18" height="210" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                  <rect [attr.x]="colX + 5" y="98" width="4" height="210" fill="#f1f5f9" />
+                  <rect [attr.x]="colX - 3" y="95" width="24" height="8" rx="2" fill="#e2e8f0" />
+                  <rect [attr.x]="colX - 3" y="304" width="24" height="8" rx="2" fill="#e2e8f0" />
+                }
+                <!-- Stepped Temple Crepidoma Base -->
+                <rect x="5" y="312" width="250" height="16" fill="#f8fafc" />
+                <rect x="0" y="328" width="260" height="18" fill="#e2e8f0" />
+                <rect x="-10" y="346" width="280" height="130" fill="#cbd5e1" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'malaysia') {
+          <!-- Malaysia: Petronas Twin Towers + Malaysian Flag Splash -->
+          <div class="landmark-artwork malaysia-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushMy" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+                <linearGradient id="towerSteel" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#cbd5e1" />
+                  <stop offset="50%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#94a3b8" />
+                </linearGradient>
+              </defs>
+              <!-- Malaysian Flag Brush Splash -->
+              <g filter="url(#brushMy)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 325 C260 310, 120 305, 35 320 Z" fill="#cc0000" />
+                <path d="M35 145 L425 150 L425 170 L35 165 Z" fill="#ffffff" />
+                <path d="M35 185 L425 190 L425 210 L35 205 Z" fill="#ffffff" />
+                <path d="M35 225 L425 230 L425 250 L35 245 Z" fill="#ffffff" />
+                <path d="M35 265 L425 270 L425 290 L35 285 Z" fill="#ffffff" />
+                <!-- Blue Canton with Golden Crescent & Star -->
+                <rect x="40" y="125" width="140" height="90" fill="#010066" />
+                <circle cx="85" cy="170" r="24" fill="#ffcc00" />
+                <circle cx="94" cy="170" r="20" fill="#010066" />
+                <polygon points="120,155 124,166 135,166 126,173 129,183 120,177 111,183 114,173 105,166 116,166" fill="#ffcc00" />
+              </g>
+              <!-- Petronas Twin Towers -->
+              <g transform="translate(140, 25)">
+                <!-- Left Tower Pinnacle & Spires -->
+                <line x1="38" y1="0" x2="38" y2="60" stroke="#f8fafc" stroke-width="3" />
+                <polygon points="38,20 28,65 48,65" fill="#e2e8f0" />
+                <rect x="22" y="65" width="32" height="400" fill="url(#towerSteel)" rx="2" />
+                <rect x="16" y="120" width="44" height="345" fill="url(#towerSteel)" rx="3" />
+                <rect x="10" y="200" width="56" height="265" fill="url(#towerSteel)" rx="4" />
+                <!-- Right Tower Pinnacle & Spires -->
+                <line x1="142" y1="0" x2="142" y2="60" stroke="#f8fafc" stroke-width="3" />
+                <polygon points="142,20 132,65 152,65" fill="#e2e8f0" />
+                <rect x="126" y="65" width="32" height="400" fill="url(#towerSteel)" rx="2" />
+                <rect x="120" y="120" width="44" height="345" fill="url(#towerSteel)" rx="3" />
+                <rect x="114" y="200" width="56" height="265" fill="url(#towerSteel)" rx="4" />
+                <!-- Double-Decker Skybridge -->
+                <rect x="54" y="240" width="72" height="22" rx="3" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+                <line x1="90" y1="262" x2="60" y2="300" stroke="#94a3b8" stroke-width="3" />
+                <line x1="90" y1="262" x2="120" y2="300" stroke="#94a3b8" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'austria') {
+          <!-- Austria: St. Stephen's Cathedral (Stephansdom) + Austrian Red-White-Red Splash -->
+          <div class="landmark-artwork austria-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushAt" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushAt)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 185 C260 170, 120 165, 35 180 Z" fill="#c8102e" />
+                <path d="M35 180 C120 165, 260 170, 425 185 L425 255 C260 240, 120 235, 35 250 Z" fill="#ffffff" />
+                <path d="M35 250 C120 235, 260 240, 425 255 L425 320 C260 305, 120 300, 35 315 Z" fill="#c8102e" />
+              </g>
+              <!-- Stephansdom Gothic Tower & Spire -->
+              <g transform="translate(170, 35)">
+                <!-- Gothic Cross & Spire -->
+                <line x1="60" y1="0" x2="60" y2="30" stroke="#f8fafc" stroke-width="3" />
+                <polygon points="60,15 48,110 72,110" fill="#f8fafc" />
+                <polygon points="60,110 32,210 88,210" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+                <!-- Gothic Lancet Arcades -->
+                <rect x="25" y="210" width="70" height="90" fill="#f8fafc" />
+                <path d="M40 290 L40 235 C40 220, 56 220, 56 235 L56 290 Z" fill="#1e293b" />
+                <path d="M64 290 L64 235 C64 220, 80 220, 80 235 L80 290 Z" fill="#1e293b" />
+                <!-- Chevron Tile Patterned Tower Body -->
+                <rect x="18" y="300" width="84" height="175" fill="#cbd5e1" />
+                <path d="M18 320 L60 340 L102 320 L102 340 L60 360 L18 340 Z" fill="#991b1b" opacity="0.6" />
+                <path d="M18 360 L60 380 L102 360 L102 380 L60 400 L18 380 Z" fill="#047857" opacity="0.6" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'czech') {
+          <!-- Czech Republic: Charles Bridge Tower + Czech Flag Splash -->
+          <div class="landmark-artwork czech-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushCz" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushCz)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 225 C260 210, 120 205, 35 220 Z" fill="#ffffff" />
+                <path d="M35 220 C120 205, 260 210, 425 225 L425 320 C260 305, 120 300, 35 315 Z" fill="#d7141a" />
+                <!-- Blue Triangle Chevron -->
+                <polygon points="35,125 210,220 35,315" fill="#11457e" />
+              </g>
+              <!-- Charles Bridge Gothic Old Town Tower -->
+              <g transform="translate(165, 40)">
+                <polygon points="65,0 35,90 95,90" fill="#1e293b" />
+                <polygon points="25,40 18,90 32,90" fill="#0f172a" />
+                <polygon points="105,40 98,90 112,90" fill="#0f172a" />
+                <rect x="25" y="90" width="80" height="380" fill="#334155" />
+                <rect x="30" y="100" width="70" height="40" fill="#475569" />
+                <!-- Golden Bohemian Crest -->
+                <circle cx="65" cy="160" r="16" fill="#f59e0b" />
+                <!-- Gothic Pointed Gateway Arch -->
+                <path d="M42 470 L42 340 C42 290, 88 290, 88 340 L88 470 Z" fill="#0f172a" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'hungary') {
+          <!-- Hungary: Hungarian Parliament Dome + Hungarian Tricolor Splash -->
+          <div class="landmark-artwork hungary-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushHu" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushHu)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 185 C260 170, 120 165, 35 180 Z" fill="#ce2939" />
+                <path d="M35 180 C120 165, 260 170, 425 185 L425 255 C260 240, 120 235, 35 250 Z" fill="#ffffff" />
+                <path d="M35 250 C120 235, 260 240, 425 255 L425 320 C260 305, 120 300, 35 315 Z" fill="#387b47" />
+              </g>
+              <!-- Parliament Neo-Gothic Dome & Arcades -->
+              <g transform="translate(140, 50)">
+                <line x1="90" y1="0" x2="90" y2="40" stroke="#f8fafc" stroke-width="3" />
+                <polygon points="90,15 72,85 108,85" fill="#f8fafc" />
+                <!-- Central Renaissance Dome -->
+                <path d="M48 160 C48 95, 132 95, 132 160 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+                <!-- Cupola Windows -->
+                <rect x="44" y="160" width="92" height="45" fill="#f8fafc" />
+                @for (x of [52, 70, 88, 106, 120]; track x) {
+                  <rect [attr.x]="x" y="168" width="8" height="28" rx="2" fill="#1e293b" />
+                }
+                <!-- Gothic Facade & Colonnade -->
+                <rect x="10" y="205" width="160" height="265" fill="#cbd5e1" />
+                @for (x of [20, 48, 76, 104, 132]; track x) {
+                  <path [attr.d]="'M' + x + ' 470 L' + x + ' 310 C' + x + ' 280, ' + (x + 18) + ' 280, ' + (x + 18) + ' 310 L' + (x + 18) + ' 470 Z'" fill="#0f172a" />
+                }
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'australia') {
+          <!-- Australia: Sydney Opera House + Aussie Royal Splash -->
+          <div class="landmark-artwork australia-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushAus" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushAus)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 325 C260 310, 120 305, 35 320 Z" fill="#00205b" />
+                <!-- Union Jack Canton -->
+                <rect x="40" y="125" width="130" height="75" fill="#00247d" />
+                <path d="M40 125 L170 200 M170 125 L40 200" stroke="#ffffff" stroke-width="14" />
+                <path d="M40 125 L170 200 M170 125 L40 200" stroke="#cf142b" stroke-width="7" />
+                <path d="M105 125 L105 200 M40 162 L170 162" stroke="#ffffff" stroke-width="20" />
+                <path d="M105 125 L105 200 M40 162 L170 162" stroke="#cf142b" stroke-width="12" />
+                <!-- Southern Cross Stars -->
+                <polygon points="310,160 313,169 322,169 315,175 317,184 310,178 303,184 305,175 298,169 307,169" fill="#ffffff" />
+                <polygon points="360,195 363,204 372,204 365,210 367,219 360,213 353,219 355,210 348,204 357,204" fill="#ffffff" />
+                <polygon points="280,240 283,249 292,249 285,255 287,264 280,258 273,264 275,255 268,249 277,249" fill="#ffffff" />
+                <polygon points="340,265 343,274 352,274 345,280 347,289 340,283 333,289 335,280 328,274 337,274" fill="#ffffff" />
+              </g>
+              <!-- Sydney Opera House Ceramic Shells -->
+              <g transform="translate(100, 200)">
+                <path d="M40 220 C50 120, 130 110, 180 220 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3" />
+                <path d="M100 220 C120 90, 200 80, 250 220 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" />
+                <path d="M160 220 C180 110, 250 100, 290 220 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="3" />
+                <!-- Ceramic Tile Shading -->
+                <path d="M115 120 C140 105, 185 105, 220 220" stroke="#94a3b8" stroke-width="2" fill="none" opacity="0.4" />
+                <rect x="20" y="220" width="280" height="90" fill="#334155" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'poland') {
+          <!-- Poland: Warsaw Royal Castle Tower + Polish Flag Splash -->
+          <div class="landmark-artwork poland-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushPl" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushPl)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 220 C260 205, 120 200, 35 215 Z" fill="#ffffff" />
+                <path d="M35 215 C120 200, 260 205, 425 220 L425 325 C260 310, 120 305, 35 320 Z" fill="#dc143c" />
+              </g>
+              <!-- Warsaw Royal Castle Clock Tower -->
+              <g transform="translate(165, 40)">
+                <line x1="65" y1="0" x2="65" y2="30" stroke="#f8fafc" stroke-width="3" />
+                <polygon points="65,15 50,75 80,75" fill="#38a169" />
+                <!-- Copper Baroque Dome -->
+                <path d="M40 120 C40 75, 90 75, 90 120 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="2" />
+                <!-- Lantern Stage -->
+                <rect x="35" y="120" width="60" height="40" fill="#f8fafc" />
+                <rect x="42" y="126" width="12" height="26" rx="2" fill="#1e293b" />
+                <rect x="76" y="126" width="12" height="26" rx="2" fill="#1e293b" />
+                <!-- Clock Stage -->
+                <rect x="25" y="160" width="80" height="75" fill="#b91c1c" />
+                <circle cx="65" cy="198" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+                <line x1="65" y1="198" x2="65" y2="185" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="65" y1="198" x2="77" y2="201" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                <!-- Brick Tower Body -->
+                <rect x="20" y="235" width="90" height="240" fill="#991b1b" />
+                <path d="M42 475 L42 340 C42 305, 88 305, 88 340 L88 475 Z" fill="#0f172a" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'romania') {
+          <!-- Romania: Bran Castle + Romanian Tricolor Splash -->
+          <div class="landmark-artwork romania-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushRo" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushRo)" opacity="0.95">
+                <path d="M35 125 C80 110, 160 115, 165 130 L165 320 C160 305, 80 300, 35 315 Z" fill="#002b7f" />
+                <path d="M165 130 C250 115, 295 115, 295 130 L295 320 C295 305, 250 300, 165 320 Z" fill="#fcd116" />
+                <path d="M295 130 C375 115, 425 115, 425 130 L425 320 C425 305, 375 300, 295 320 Z" fill="#ce1126" />
+              </g>
+              <!-- Bran Castle Fairytale Turrets & Citadel -->
+              <g transform="translate(150, 45)">
+                <!-- Conical Watchtower Turret -->
+                <polygon points="40,10 15,90 65,90" fill="#991b1b" />
+                <rect x="22" y="90" width="36" height="385" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+                <!-- Central Fortress Keep -->
+                <polygon points="110,35 80,110 140,110" fill="#7f1d1d" />
+                <rect x="85" y="110" width="50" height="365" fill="#e2e8f0" />
+                <!-- Wooden Citadel Balcony -->
+                <rect x="35" y="160" width="80" height="24" fill="#78350f" rx="2" />
+                <!-- Stone Portal Arch -->
+                <path d="M48 475 L48 350 C48 315, 96 315, 96 350 L96 475 Z" fill="#0f172a" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'slovakia') {
+          <!-- Slovakia: Bratislava Castle + Slovak Tricolor Splash -->
+          <div class="landmark-artwork slovakia-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushSk" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushSk)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 185 C260 170, 120 165, 35 180 Z" fill="#ffffff" />
+                <path d="M35 180 C120 165, 260 170, 425 185 L425 255 C260 240, 120 235, 35 250 Z" fill="#0b4ea2" />
+                <path d="M35 250 C120 235, 260 240, 425 255 L425 320 C260 305, 120 300, 35 315 Z" fill="#ee1c25" />
+                <!-- Slovak Cross Shield -->
+                <path d="M60 160 L120 160 C120 210, 90 230, 90 230 C90 230, 60 210, 60 160 Z" fill="#ee1c25" stroke="#ffffff" stroke-width="3" />
+                <rect x="86" y="170" width="8" height="45" fill="#ffffff" />
+                <rect x="74" y="180" width="32" height="6" fill="#ffffff" />
+                <rect x="78" y="194" width="24" height="6" fill="#ffffff" />
+              </g>
+              <!-- Bratislava Castle Four Corner Turrets -->
+              <g transform="translate(130, 80)">
+                <polygon points="25,20 10,70 40,70" fill="#dc2626" />
+                <polygon points="155,20 140,70 170,70" fill="#dc2626" />
+                <rect x="18" y="70" width="144" height="150" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+                @for (r of [85, 120, 155, 185]; track r) {
+                  @for (c of [32, 58, 84, 110, 136]; track c) {
+                    <rect [attr.x]="c" [attr.y]="r" width="12" height="18" fill="#1e293b" rx="2" />
+                  }
+                }
+                <!-- Castle Hill Ramparts Base -->
+                <polygon points="0,220 180,220 190,440 -10,440" fill="#64748b" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'croatia') {
+          <!-- Croatia: Zagreb Cathedral + Croatian Checkerboard Splash -->
+          <div class="landmark-artwork croatia-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushHr" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushHr)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 185 C260 170, 120 165, 35 180 Z" fill="#c8102e" />
+                <path d="M35 180 C120 165, 260 170, 425 185 L425 255 C260 240, 120 235, 35 250 Z" fill="#ffffff" />
+                <path d="M35 250 C120 235, 260 240, 425 255 L425 320 C260 305, 120 300, 35 315 Z" fill="#171796" />
+                <!-- Checkerboard Crest -->
+                <g transform="translate(65, 175)">
+                  <rect x="0" y="0" width="50" height="50" rx="3" fill="#ffffff" stroke="#c8102e" stroke-width="2" />
+                  <rect x="0" y="0" width="10" height="10" fill="#c8102e" />
+                  <rect x="20" y="0" width="10" height="10" fill="#c8102e" />
+                  <rect x="40" y="0" width="10" height="10" fill="#c8102e" />
+                  <rect x="10" y="10" width="10" height="10" fill="#c8102e" />
+                  <rect x="30" y="10" width="10" height="10" fill="#c8102e" />
+                  <rect x="0" y="20" width="10" height="10" fill="#c8102e" />
+                  <rect x="20" y="20" width="10" height="10" fill="#c8102e" />
+                  <rect x="40" y="20" width="10" height="10" fill="#c8102e" />
+                  <rect x="10" y="30" width="10" height="10" fill="#c8102e" />
+                  <rect x="30" y="30" width="10" height="10" fill="#c8102e" />
+                  <rect x="0" y="40" width="10" height="10" fill="#c8102e" />
+                  <rect x="20" y="40" width="10" height="10" fill="#c8102e" />
+                  <rect x="40" y="40" width="10" height="10" fill="#c8102e" />
+                </g>
+              </g>
+              <!-- Zagreb Cathedral Twin Spires -->
+              <g transform="translate(150, 40)">
+                <polygon points="35,0 15,95 55,95" fill="#f8fafc" />
+                <polygon points="125,0 105,95 145,95" fill="#f8fafc" />
+                <rect x="20" y="95" width="120" height="380" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" />
+                <!-- Rose Window -->
+                <circle cx="80" cy="180" r="24" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" />
+                <circle cx="80" cy="180" r="10" fill="#1e293b" />
+                <!-- Portal Arches -->
+                <path d="M50 475 L50 350 C50 310, 110 310, 110 350 L110 475 Z" fill="#0f172a" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'cyprus') {
+          <!-- Cyprus: Paphos Coastal Castle + Cyprus Island Map Splash -->
+          <div class="landmark-artwork cyprus-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushCy" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushCy)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 325 C260 310, 120 305, 35 320 Z" fill="#ffffff" />
+                <!-- Golden Copper Cyprus Island Silhouette -->
+                <path d="M120 180 Q200 160, 280 190 Q340 185, 370 170 Q350 210, 260 220 Q160 230, 120 180 Z" fill="#d57800" opacity="0.9" />
+                <!-- Olive Branches -->
+                <path d="M180 235 Q240 260, 300 235" stroke="#16a34a" stroke-width="6" fill="none" stroke-linecap="round" />
+              </g>
+              <!-- Paphos Ancient Castle Stone Watchtower -->
+              <g transform="translate(145, 120)">
+                <rect x="20" y="40" width="130" height="355" fill="#ca8a04" stroke="#854d0e" stroke-width="2" />
+                <!-- Crenellations -->
+                @for (bx of [20, 46, 72, 98, 124]; track bx) {
+                  <rect [attr.x]="bx" y="24" width="14" height="18" fill="#a16207" />
+                }
+                <!-- Arch Window & Gateway -->
+                <path d="M70 120 C70 95, 100 95, 100 120 L100 150 L70 150 Z" fill="#1e293b" />
+                <path d="M55 475 L55 330 C55 285, 115 285, 115 330 L115 475 Z" fill="#0f172a" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'estonia') {
+          <!-- Estonia: St. Olaf's Church + Estonian Tricolor Splash -->
+          <div class="landmark-artwork estonia-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushEe" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushEe)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 185 C260 170, 120 165, 35 180 Z" fill="#1f518a" />
+                <path d="M35 180 C120 165, 260 170, 425 185 L425 255 C260 240, 120 235, 35 250 Z" fill="#111827" />
+                <path d="M35 250 C120 235, 260 240, 425 255 L425 320 C260 305, 120 300, 35 315 Z" fill="#ffffff" />
+              </g>
+              <!-- St. Olaf's Towering Sharp Gothic Needle Spire -->
+              <g transform="translate(170, 30)">
+                <polygon points="60,0 48,150 72,150" fill="#0f172a" />
+                <polygon points="60,150 32,230 88,230" fill="#1e293b" />
+                <rect x="25" y="230" width="70" height="245" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" />
+                <!-- Belfry Lancet Arches -->
+                <path d="M42 300 L42 250 C42 235, 54 235, 54 250 L54 300 Z" fill="#0f172a" />
+                <path d="M66 300 L66 250 C66 235, 78 235, 78 250 L78 300 Z" fill="#0f172a" />
+                <path d="M38 475 L38 360 C38 320, 82 320, 82 360 L82 475 Z" fill="#0f172a" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'latvia') {
+          <!-- Latvia: St. Peter's Church Riga + Latvian Carmine-White Splash -->
+          <div class="landmark-artwork latvia-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushLv" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushLv)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 190 C260 175, 120 170, 35 185 Z" fill="#9e3039" />
+                <path d="M35 185 C120 170, 260 175, 425 190 L425 245 C260 230, 120 225, 35 240 Z" fill="#ffffff" />
+                <path d="M35 240 C120 225, 260 230, 425 245 L425 320 C260 305, 120 300, 35 315 Z" fill="#9e3039" />
+              </g>
+              <!-- St. Peter's Riga Multi-Tiered Baroque Steeple & Rooster -->
+              <g transform="translate(170, 30)">
+                <circle cx="60" cy="5" r="4" fill="#f59e0b" />
+                <polygon points="60,10 52,65 68,65" fill="#1b5e20" />
+                <rect x="46" y="65" width="28" height="35" rx="3" fill="#2e7d32" />
+                <polygon points="60,100 42,165 78,165" fill="#1b5e20" />
+                <rect x="36" y="165" width="48" height="45" rx="3" fill="#2e7d32" />
+                <!-- Brick Nave Tower Body -->
+                <rect x="22" y="210" width="76" height="265" fill="#881337" />
+                <path d="M38 475 L38 350 C38 315, 82 315, 82 350 L82 475 Z" fill="#0f172a" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'malta') {
+          <!-- Malta: Valletta Co-Cathedral & Bastions + Maltese Cross Splash -->
+          <div class="landmark-artwork malta-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushMt" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushMt)" opacity="0.95">
+                <path d="M35 125 C120 110, 230 115, 230 125 L230 320 C230 310, 120 305, 35 320 Z" fill="#ffffff" />
+                <path d="M230 125 C340 110, 425 115, 425 130 L425 325 C425 310, 340 305, 230 320 Z" fill="#cf1020" />
+                <!-- George Cross in Top-Left -->
+                <rect x="55" y="140" width="30" height="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+              </g>
+              <!-- Valletta Baroque Limestone Tower -->
+              <g transform="translate(160, 60)">
+                <line x1="70" y1="0" x2="70" y2="25" stroke="#f8fafc" stroke-width="3" />
+                <path d="M50 55 C50 25, 90 25, 90 55 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+                <rect x="42" y="55" width="56" height="45" fill="#f8fafc" />
+                <rect x="50" y="62" width="14" height="30" rx="3" fill="#1e293b" />
+                <rect x="76" y="62" width="14" height="30" rx="3" fill="#1e293b" />
+                <rect x="25" y="100" width="90" height="375" fill="#d4d4d8" />
+                <path d="M48 475 L48 340 C48 300, 92 300, 92 340 L92 475 Z" fill="#0f172a" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'newzealand') {
+          <!-- New Zealand: Auckland Sky Tower + Southern Cross Splash -->
+          <div class="landmark-artwork newzealand-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushNz" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushNz)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 325 C260 310, 120 305, 35 320 Z" fill="#00247d" />
+                <!-- 4 Red Stars with White Borders -->
+                <polygon points="320,160 323,169 332,169 325,175 327,184 320,178 313,184 315,175 308,169 317,169" fill="#cf142b" stroke="#ffffff" stroke-width="2" />
+                <polygon points="360,195 363,204 372,204 365,210 367,219 360,213 353,219 355,210 348,204 357,204" fill="#cf142b" stroke="#ffffff" stroke-width="2" />
+                <polygon points="290,230 293,239 302,239 295,245 297,254 290,248 283,254 285,245 278,239 287,239" fill="#cf142b" stroke="#ffffff" stroke-width="2" />
+                <polygon points="330,265 333,274 342,274 335,280 337,289 330,283 323,289 325,280 318,274 327,274" fill="#cf142b" stroke="#ffffff" stroke-width="2" />
+              </g>
+              <!-- Auckland Sky Tower -->
+              <g transform="translate(180, 10)">
+                <line x1="50" y1="0" x2="50" y2="120" stroke="#f8fafc" stroke-width="3" />
+                <!-- Observation Pods -->
+                <path d="M20 150 C20 120, 80 120, 80 150 Z" fill="#e2e8f0" />
+                <rect x="15" y="150" width="70" height="24" rx="4" fill="#0f172a" />
+                <path d="M22 174 L36 210 L64 210 L78 174 Z" fill="#94a3b8" />
+                <!-- Slender Concrete Tower Shaft -->
+                <rect x="40" y="210" width="20" height="265" fill="#f8fafc" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'bulgaria') {
+          <!-- Bulgaria: Alexander Nevsky Cathedral + Bulgarian Tricolor Splash -->
+          <div class="landmark-artwork bulgaria-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushBg" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushBg)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 185 C260 170, 120 165, 35 180 Z" fill="#ffffff" />
+                <path d="M35 180 C120 165, 260 170, 425 185 L425 255 C260 240, 120 235, 35 250 Z" fill="#00966e" />
+                <path d="M35 250 C120 235, 260 240, 425 255 L425 320 C260 305, 120 300, 35 315 Z" fill="#d62612" />
+              </g>
+              <!-- Alexander Nevsky Cathedral Golden Dome & Arches -->
+              <g transform="translate(140, 40)">
+                <line x1="90" y1="0" x2="90" y2="35" stroke="#f8fafc" stroke-width="3" />
+                <!-- Golden Dome -->
+                <path d="M55 120 C55 60, 125 60, 125 120 Z" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
+                <!-- Green Patina Drum Arcades -->
+                <rect x="50" y="120" width="80" height="40" fill="#047857" />
+                <path d="M20 190 C20 135, 65 135, 65 190 Z" fill="#10b981" />
+                <path d="M115 190 C115 135, 160 135, 160 190 Z" fill="#10b981" />
+                <rect x="15" y="190" width="150" height="285" fill="#f8fafc" />
+              </g>
+            </svg>
+          </div>
+        } @else if (selectedCountry().landmarkType === 'caribbean') {
+          <!-- Caribbean: St. George's Grenada Medical Bell Tower + Tropical Turquoise Splash -->
+          <div class="landmark-artwork caribbean-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushCb" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <g filter="url(#brushCb)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 325 C260 310, 120 305, 35 320 Z" fill="#008080" />
+                <path d="M35 190 C120 180, 260 180, 425 200 L425 250 C260 230, 120 230, 35 240 Z" fill="#e07a2c" opacity="0.75" />
+              </g>
+              <!-- St. George's Colonial Clock Tower & Tropical Palms -->
+              <g transform="translate(145, 60)">
+                <polygon points="85,15 70,70 100,70" fill="#f8fafc" />
+                <rect x="62" y="70" width="46" height="45" fill="#e2e8f0" rx="2" />
+                <circle cx="85" cy="140" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                <rect x="40" y="170" width="90" height="305" fill="#c2410c" />
+                <!-- Tropical Palm Fronds Framing Tower -->
+                <path d="M40 300 C0 240, -40 280, -60 320" stroke="#15803d" stroke-width="12" stroke-linecap="round" fill="none" />
+                <path d="M130 300 C170 240, 210 280, 230 320" stroke="#15803d" stroke-width="12" stroke-linecap="round" fill="none" />
+              </g>
+            </svg>
+          </div>
+        } @else {
+          <!-- Universal Architectural Landmark & National Watercolor Splash for All Other Countries -->
+          <div class="landmark-artwork classic-landmark">
+            <svg viewBox="0 0 460 520" class="landmark-svg" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <filter id="brushUni" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" />
+                </filter>
+              </defs>
+              <!-- National Flag Splash with Country Palette -->
+              <g filter="url(#brushUni)" opacity="0.95">
+                <path d="M35 125 C120 110, 260 115, 425 130 L425 220 C260 205, 120 200, 35 215 Z" fill="#ffffff" />
+                <path d="M35 215 C120 200, 260 205, 425 220 L425 325 C260 310, 120 305, 35 320 Z" fill="#dc2626" />
+              </g>
+              <!-- Grand European Medical University Bell Tower -->
+              <g class="tower-group" transform="translate(170, 50)">
+                <line x1="60" y1="0" x2="60" y2="30" stroke="#f8fafc" stroke-width="3" />
+                <polygon points="60,15 48,90 72,90" fill="#f8fafc" />
+                <rect x="36" y="90" width="48" height="50" rx="3" fill="#e2e8f0" />
+                <rect x="46" y="98" width="10" height="32" rx="3" fill="#1e293b" />
+                <rect x="64" y="98" width="10" height="32" rx="3" fill="#1e293b" />
+                <rect x="25" y="140" width="70" height="110" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+                <!-- University Clock -->
+                <circle cx="60" cy="185" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+                <line x1="60" y1="185" x2="60" y2="172" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="60" y1="185" x2="72" y2="188" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+                <!-- Base with Arches -->
+                <rect x="18" y="250" width="84" height="225" fill="#cbd5e1" />
+                <path d="M38 475 L38 340 C38 305, 82 305, 82 340 L82 475 Z" fill="#0f172a" />
+              </g>
+            </svg>
+          </div>
+        }
+      </div>
+
+      <!-- Bottom Selector: Choose Your Dream Country Pill Carousel (Images 1 & 2) -->
+      <div class="card-bottom-selector">
+        <h4 class="selector-heading">Choose your dream country</h4>
+
+        <div class="selector-rail-wrapper">
+          @if (canScrollLeft()) {
+            <button
+              type="button"
+              class="carousel-nav-btn prev"
+              aria-label="Scroll countries left"
+              (click)="scrollCarousel('left')"
+            >
+              &lsaquo;
+            </button>
+          }
+
+          <div
+            class="pill-track"
+            #pillTrack
+            (scroll)="updateScrollState()"
+            role="tablist"
+            aria-label="Available Medical Destination Countries"
+          >
+            @for (country of countries; track country.id) {
+              <button
+                type="button"
+                role="tab"
+                class="country-pill"
+                [class.is-active]="selectedCountry().id === country.id"
+                [attr.aria-selected]="selectedCountry().id === country.id"
+                [attr.data-country-id]="country.id"
+                (click)="selectCountry(country)"
+              >
+                <span class="pill-flag" aria-hidden="true">{{ country.flag }}</span>
+                <span class="pill-name">{{ country.shortName }}</span>
+              </button>
+            }
+          </div>
+
+          @if (canScrollRight()) {
+            <button
+              type="button"
+              class="carousel-nav-btn next"
+              aria-label="Scroll countries right"
+              (click)="scrollCarousel('right')"
+            >
+              &rsaquo;
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP-UP MODAL (Matching User Reference Image 3) -->
+  @if (isExpertModalOpen()) {
+    <div
+      class="expert-modal-backdrop"
+      (click)="closeExpertModal()"
+      role="presentation"
+    >
+      <div
+        class="expert-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="expert-modal-heading"
+      >
+        <!-- Modal Close Button (×) -->
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeExpertModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        <div class="modal-grid">
+          <!-- LEFT BANNER: Festive Green with Celebration, Confetti & 3D Graduation Cap -->
+          <div class="modal-banner-col">
+            <!-- Falling Celebration Confetti -->
+            <div class="confetti-container" aria-hidden="true">
+              <span class="confetti c1"></span>
+              <span class="confetti c2"></span>
+              <span class="confetti c3"></span>
+              <span class="confetti c4"></span>
+              <span class="confetti c5"></span>
+              <span class="confetti c6"></span>
+              <span class="confetti c7"></span>
+              <span class="confetti c8"></span>
+            </div>
+
+            <h2 class="modal-banner-title">
+              Save<br />
+              big on your<br />
+              application<br />
+              fees!
+            </h2>
+
+            <!-- 3D Graduation Cap Art (Matching Reference Image) -->
+            <div class="grad-cap-art" aria-hidden="true">
+              <img
+                src="/images/grad-cap-3d-clean.png"
+                alt="Graduation celebration"
+                class="grad-cap-3d-img"
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT FORM: White Form Column (Matching Image 3) -->
+          <div class="modal-form-col">
+            <!-- Brand Logo -->
+            <div class="modal-brand-header">
+              <div class="modal-brand-logo">
+                <img
+                  src="/images/app-logo.png"
+                  alt="MBBS Logo"
+                  class="modal-brand-logo-img"
+                />
+                <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+              </div>
+            </div>
+
+            <!-- Main Heading -->
+            <h3 id="expert-modal-heading" class="modal-lead-heading">
+              We are just a call away from making your <strong>dreams into reality!!</strong>
+            </h3>
+
+            @if (!callbackSubmitted()) {
+              <form class="callback-form" (submit)="submitCallbackRequest($event)">
+                <div class="phone-input-group" [class.has-error]="callbackError()">
+                  <span class="country-prefix-pill">+91</span>
+                  <input
+                    type="tel"
+                    class="mobile-input-field"
+                    placeholder="Mobile Number"
+                    maxlength="10"
+                    name="mobile"
+                    [(ngModel)]="mobileNumber"
+                    autocomplete="tel"
+                    aria-label="Mobile Number"
+                  />
+                </div>
+
+                @if (callbackError()) {
+                  <p class="form-error-msg" role="alert">{{ callbackError() }}</p>
+                }
+
+                <button type="submit" class="callback-submit-btn">
+                  Request Callback
+                </button>
+              </form>
+            } @else {
+              <div class="callback-success-card">
+                <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+                <h4 class="success-title">Callback Requested!</h4>
+                <p class="success-desc">
+                  An MBBS.net <strong>{{ selectedCountry().shortName }}</strong> specialist will call you shortly within 15 minutes.
+                </p>
+              </div>
+            }
+
+            <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+            <div class="secondary-contact-wrap">
+              <!-- Scan to Chat QR -->
+              <div class="scan-chat-block">
+                <span class="chat-label">SCAN TO CHAT</span>
+                <a
+                  href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20studying%20medicine%20abroad"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="qr-code-link"
+                  aria-label="Scan or click QR code to chat with an admissions specialist on WhatsApp (+91 78100 28959)"
+                  title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+                >
+                  <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                    <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                    <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Phone Reach Block -->
+              <div class="phone-reach-block">
+                <span class="reach-label">You can always reach us on</span>
+                <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+              </div>
+            </div>
+
+            <!-- Legal Disclaimer -->
+            <p class="modal-legal-copy">
+              By continuing, you agree to our
+              <a routerLink="/terms-and-conditions" (click)="closeExpertModal()">terms</a> and
+              <a routerLink="/privacy-policy" (click)="closeExpertModal()">privacy policy</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>

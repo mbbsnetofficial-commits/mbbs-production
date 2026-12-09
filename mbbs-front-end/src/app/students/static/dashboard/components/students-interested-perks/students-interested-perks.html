@@ -1,0 +1,238 @@
+<section class="students-perks-section" aria-labelledby="students-perks-heading">
+  <div class="perks-outer-container">
+    <!-- Header Row (Heading + Nav Arrows) -->
+    <div class="perks-header-row">
+      <h2 id="students-perks-heading" class="perks-main-heading">{{ sectionHeading }}</h2>
+
+      <!-- Navigation Arrows Matching GoStudy Carousel Controls -->
+      <div class="perks-nav-arrows" aria-label="Perks carousel navigation">
+        <button
+          type="button"
+          class="nav-arrow-btn prev-btn"
+          (click)="scrollPrev()"
+          [disabled]="!canScrollLeft()"
+          aria-label="Previous cards"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="nav-arrow-btn next-btn"
+          (click)="scrollNext()"
+          [disabled]="!canScrollRight()"
+          aria-label="Next cards"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Cards Scroll Track -->
+    <div
+      #scrollTrack
+      class="perks-scroll-track"
+      (scroll)="updateScrollState()"
+      role="region"
+      aria-label="Student Perks Cards"
+    >
+      @for (card of cards; track card.id) {
+        <div class="perk-card-wrapper">
+          <!-- Floating Student Avatars + Count Pill -->
+          <div class="floating-people-badge">
+            <div class="avatar-stack badge-avatar-stack">
+              @for (avatar of card.avatars; track avatar) {
+                <img
+                  [src]="avatar"
+                  alt="Student avatar"
+                  class="avatar-thumb badge-avatar-img"
+                  width="28"
+                  height="28"
+                  loading="lazy"
+                />
+              }
+            </div>
+            <span class="count-badge badge-count-text">{{ card.badgeCount }}</span>
+          </div>
+
+          <!-- Main Feature Card -->
+          <article class="perk-card" [ngClass]="card.bgClass">
+            <!-- Guides Badge (Top Right) -->
+            @if (card.hasGuidesBadge) {
+              <button
+                type="button"
+                class="card-guides-btn"
+                (click)="openGuidesModal(card.title)"
+                [attr.aria-label]="'Download ' + card.title + ' Guides'"
+              >
+                <span>Guides</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </button>
+            }
+
+            <!-- Card Banner Illustration with Responsive Picture and Floating Elements -->
+            <div class="card-banner-box">
+              <picture class="card-banner-picture">
+                <source media="(max-width: 700px)" [srcset]="card.bannerMobile" />
+                <img
+                  [src]="card.bannerDesktop"
+                  [alt]="card.title"
+                  class="card-banner-img"
+                  loading="lazy"
+                />
+              </picture>
+            </div>
+
+            <!-- Card Body Content -->
+            <div class="card-body">
+              <h3 class="card-title">{{ card.title }}</h3>
+              <p class="card-desc">{{ card.description }}</p>
+
+              <!-- Card Action Button -->
+              <div class="card-action-wrap">
+                @if (card.isExternal && card.ctaLink) {
+                  <a
+                    [href]="card.ctaLink"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="card-cta-btn"
+                    [attr.aria-label]="card.ctaText"
+                  >
+                    <span>{{ card.ctaText }}</span>
+                    @if (card.ctaHasArrow) {
+                      <span class="cta-arrow" aria-hidden="true">↗</span>
+                    }
+                  </a>
+                } @else if (card.ctaLink) {
+                  <a
+                    [routerLink]="card.ctaLink"
+                    class="card-cta-btn"
+                    [attr.aria-label]="card.ctaText"
+                  >
+                    <span>{{ card.ctaText }}</span>
+                    @if (card.ctaHasArrow) {
+                      <span class="cta-arrow" aria-hidden="true">↗</span>
+                    }
+                  </a>
+                } @else {
+                  <button
+                    type="button"
+                    class="card-cta-btn"
+                    (click)="openExpertModal(card.title)"
+                    [attr.aria-label]="card.ctaText"
+                  >
+                    <span>{{ card.ctaText }}</span>
+                    @if (card.ctaHasArrow) {
+                      <span class="cta-arrow" aria-hidden="true">↗</span>
+                    }
+                  </button>
+                }
+              </div>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- EXACT GOSTUDY POP-UP MODAL (Matching User Reference Image 2) -->
+  @if (isModalOpen()) {
+    <div
+      class="guide-modal-backdrop expert-modal-backdrop"
+      (click)="closeModal()"
+      role="presentation"
+    >
+      <div
+        class="guide-modal-dialog expert-modal-dialog"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="guide-modal-heading"
+      >
+        <!-- Modal Close Button (×) -->
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeModal()"
+          aria-label="Close dialog"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        @if (!isSuccess()) {
+          <div class="guide-modal-content">
+            <!-- Main Heading (Exact text from Reference Image 2) -->
+            <h3 id="guide-modal-heading" class="guide-modal-title">
+              Share your number here<br />
+              and get instant access to your guide!
+            </h3>
+
+            <!-- Form -->
+            <form class="guide-modal-form callback-form modal-form" (submit)="onModalSubmit($event)">
+              <div class="phone-input-group" [class.has-error]="errorMessage()">
+                <span class="country-prefix-pill country-code">+91</span>
+                <span class="input-divider" aria-hidden="true"></span>
+                <input
+                  type="tel"
+                  class="mobile-input-field phone-input"
+                  placeholder="Mobile Number"
+                  maxlength="10"
+                  name="mobile"
+                  [value]="mobileNumber()"
+                  (input)="onMobileInput($any($event.target).value)"
+                  autocomplete="tel"
+                  aria-label="Mobile Number"
+                  required
+                  autofocus
+                />
+              </div>
+
+              @if (errorMessage()) {
+                <p class="form-error-msg error-msg" role="alert">{{ errorMessage() }}</p>
+              }
+
+              <!-- Vibrant Lime CTA Button (Exact text from Reference Image 2) -->
+              <div class="modal-submit-wrap">
+                <button
+                  type="submit"
+                  class="guide-submit-btn callback-submit-btn modal-submit-btn"
+                  [disabled]="isSubmitting() || mobileNumber().length < 10"
+                >
+                  {{ isSubmitting() ? 'Sending…' : 'Download now' }}
+                </button>
+              </div>
+            </form>
+
+            <!-- Bottom Horizontal Divider -->
+            <div class="modal-footer-divider"></div>
+
+            <!-- Legal Disclaimer (Exact text from Reference Image 2) -->
+            <p class="modal-legal-copy">
+              By continuing, you agree to our
+              <a routerLink="/terms-and-conditions" (click)="closeModal()">terms</a> and
+              <a routerLink="/privacy-policy" (click)="closeModal()">privacy policy</a>
+            </p>
+          </div>
+        } @else {
+          <div class="callback-success-card modal-success-wrap" role="status">
+            <div class="success-icon-wrap success-icon-circle" aria-hidden="true">&#10003;</div>
+            <h4 class="success-title">Guide Sent Successfully!</h4>
+            <p class="success-desc">
+              Your instant guide access link has been dispatched to +91 {{ mobileNumber() }}. Our medical education mentors are also available for 1-on-1 counseling.
+            </p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,111 @@
+<section class="univ-partners-section" aria-label="Our University Partners">
+  <!-- Section Heading (Matching User Reference Image) -->
+  <div class="univ-partners-header">
+    <h2 class="univ-partners-heading">Our University Partners</h2>
+  </div>
+
+  <!-- Multi-Row Marquee Scroller Container -->
+  <div class="univ-scrolling-container">
+    <!-- Gradient Edge Fade Masks (Matching Gostudy Lateral Blur) -->
+    <div class="scroll-fade-mask scroll-fade-left" aria-hidden="true"></div>
+    <div class="scroll-fade-mask scroll-fade-right" aria-hidden="true"></div>
+
+    <div class="univ-scroller-rows">
+      <!-- Row 1: Leftward Infinite Glide -->
+      <div class="univ-row-wrapper" aria-label="Partner Universities Row 1">
+        <div class="univ-row-track track-left track-speed-1">
+          @for (univ of row1; track $index) {
+            <div class="univ-card" [title]="univ.name + (univ.countryName ? ' (' + univ.countryName + ')' : '')">
+              <div class="univ-card-inner">
+                <div class="univ-lockup">
+                  <img
+                    [src]="univ.logoUrl"
+                    [alt]="univ.name + ' logo'"
+                    class="univ-logo-img univ-emblem-img"
+                    loading="lazy"
+                  />
+                  <div class="univ-lockup-text" [class.serif-text]="univ.isSerif">
+                    <span class="univ-lockup-main" [style.color]="univ.brandColor">{{ univ.displayMain }}</span>
+                    <span class="univ-lockup-sub">{{ univ.displaySub }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 2: Rightward Infinite Glide -->
+      <div class="univ-row-wrapper" aria-label="Partner Universities Row 2">
+        <div class="univ-row-track track-right track-speed-2">
+          @for (univ of row2; track $index) {
+            <div class="univ-card" [title]="univ.name + (univ.countryName ? ' (' + univ.countryName + ')' : '')">
+              <div class="univ-card-inner">
+                <div class="univ-lockup">
+                  <img
+                    [src]="univ.logoUrl"
+                    [alt]="univ.name + ' logo'"
+                    class="univ-logo-img univ-emblem-img"
+                    loading="lazy"
+                  />
+                  <div class="univ-lockup-text" [class.serif-text]="univ.isSerif">
+                    <span class="univ-lockup-main" [style.color]="univ.brandColor">{{ univ.displayMain }}</span>
+                    <span class="univ-lockup-sub">{{ univ.displaySub }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 3: Leftward Infinite Glide -->
+      <div class="univ-row-wrapper" aria-label="Partner Universities Row 3">
+        <div class="univ-row-track track-left track-speed-3">
+          @for (univ of row3; track $index) {
+            <div class="univ-card" [title]="univ.name + (univ.countryName ? ' (' + univ.countryName + ')' : '')">
+              <div class="univ-card-inner">
+                <div class="univ-lockup">
+                  <img
+                    [src]="univ.logoUrl"
+                    [alt]="univ.name + ' logo'"
+                    class="univ-logo-img univ-emblem-img"
+                    loading="lazy"
+                  />
+                  <div class="univ-lockup-text" [class.serif-text]="univ.isSerif">
+                    <span class="univ-lockup-main" [style.color]="univ.brandColor">{{ univ.displayMain }}</span>
+                    <span class="univ-lockup-sub">{{ univ.displaySub }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Row 4: Rightward Infinite Glide -->
+      <div class="univ-row-wrapper" aria-label="Partner Universities Row 4">
+        <div class="univ-row-track track-right track-speed-4">
+          @for (univ of row4; track $index) {
+            <div class="univ-card" [title]="univ.name + (univ.countryName ? ' (' + univ.countryName + ')' : '')">
+              <div class="univ-card-inner">
+                <div class="univ-lockup">
+                  <img
+                    [src]="univ.logoUrl"
+                    [alt]="univ.name + ' logo'"
+                    class="univ-logo-img univ-emblem-img"
+                    loading="lazy"
+                  />
+                  <div class="univ-lockup-text" [class.serif-text]="univ.isSerif">
+                    <span class="univ-lockup-main" [style.color]="univ.brandColor">{{ univ.displayMain }}</span>
+                    <span class="univ-lockup-sub">{{ univ.displaySub }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

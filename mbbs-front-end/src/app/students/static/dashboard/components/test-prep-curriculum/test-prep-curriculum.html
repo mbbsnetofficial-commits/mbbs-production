@@ -1,0 +1,305 @@
+<section class="test-prep-curriculum-section" aria-label="Test Prep Curriculum">
+  <div class="test-prep-container">
+    
+    <!-- Section Title (Matching User Reference Image) -->
+    <header class="test-prep-header">
+      <h2 class="test-prep-title">{{ sectionHeading }}</h2>
+    </header>
+
+    <!-- Floating Filter Tabs Pill Bar (NEET, UCAT, MCAT) -->
+    <nav class="test-prep-tabs-nav" aria-label="Test Prep Courses">
+      <div class="test-prep-tabs-pill-bar" role="tablist">
+        @for (course of courses; track course.id) {
+          <button
+            type="button"
+            role="tab"
+            class="tab-course-btn"
+            [class.active]="activeCourseId() === course.id"
+            [attr.aria-selected]="activeCourseId() === course.id"
+            (click)="selectCourse(course.id)"
+          >
+            <span>{{ course.code }}</span>
+          </button>
+        }
+      </div>
+    </nav>
+
+    <!-- Main Showcase Card (Branded with Primary #e2fe54 Lime Theme) -->
+    <div class="test-prep-showcase-card">
+      <div class="card-grid">
+
+        <!-- Left Column: Course Curriculum Content -->
+        <div class="card-content-col">
+          <!-- Single Word Title (Only NEET / UCAT / MCAT) -->
+          <h3 class="course-single-wordmark">{{ activeCourse.code }}</h3>
+
+          <!-- Description Paragraphs -->
+          <p class="course-para course-para-primary">
+            {{ activeCourse.paragraph1 }}
+          </p>
+
+          <p class="course-para course-para-secondary">
+            {{ activeCourse.paragraph2 }}
+          </p>
+
+          <!-- Action Buttons Group: Book a FREE Demo & Black Start Test Button -->
+          <div class="card-cta-group">
+            <button
+              type="button"
+              class="btn-demo-pill"
+              (click)="openDemoModal()"
+              [attr.aria-label]="'Book a FREE Demo for ' + activeCourse.code"
+            >
+              <span>Book a FREE Demo</span>
+            </button>
+
+            <!-- Black Start Test Button navigating to /auth/login -->
+            <a
+              routerLink="/auth/login"
+              class="btn-start-test-pill"
+              [attr.aria-label]="'Start Test for ' + activeCourse.code"
+            >
+              <span>Start Test</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Video Showcase / Placeholder Frame -->
+        <div class="card-video-col">
+          <div
+            class="video-card-container"
+            (click)="onVideoPlaceholderClick()"
+            role="button"
+            tabindex="0"
+            [attr.aria-label]="'Watch ' + activeCourse.code + ' Demo Video'"
+          >
+            @if (activeCourse.videoUrl) {
+              <video
+                #videoElement
+                [src]="activeCourse.videoUrl"
+                [poster]="activeCourse.poster"
+                controls
+                playsinline
+                class="actual-video-player"
+              ></video>
+            } @else {
+              <!-- Empty Place for Video (Ready for Video File Upload) -->
+              <div class="video-placeholder-frame">
+                <img
+                  [src]="activeCourse.poster"
+                  [alt]="activeCourse.code + ' Demo Class Video Preview'"
+                  class="video-poster-img"
+                  loading="lazy"
+                />
+
+                <!-- Glassmorphism Play Button Overlay -->
+                <div class="video-play-overlay" aria-hidden="true">
+                  <div class="play-glass-disc">
+                    <svg
+                      class="play-triangle-svg"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <polygon points="7,4 20,12 7,20" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Reference Pop-up Modal (Matching User Reference Image 2 / Save big on application fees) -->
+  @if (isDemoModalOpen()) {
+    <div
+      class="expert-modal-backdrop"
+      (click)="closeDemoModal()"
+      role="presentation"
+    >
+      <div
+        class="expert-modal-dialog masterclass-modal-card"
+        (click)="$event.stopPropagation()"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="demo-modal-heading"
+      >
+        <!-- Modal Close Button (×) -->
+        <button
+          type="button"
+          class="modal-close-btn"
+          (click)="closeDemoModal()"
+          aria-label="Close dialog"
+        >
+          &times;
+        </button>
+
+        <div class="modal-grid">
+          <!-- LEFT BANNER: Festive Lime #e2fe54 with Confetti & 3D Graduation Cap -->
+          <div class="modal-banner-col">
+            <!-- Falling Celebration Confetti -->
+            <div class="confetti-container" aria-hidden="true">
+              <span class="confetti c1"></span>
+              <span class="confetti c2"></span>
+              <span class="confetti c3"></span>
+              <span class="confetti c4"></span>
+              <span class="confetti c5"></span>
+              <span class="confetti c6"></span>
+              <span class="confetti c7"></span>
+              <span class="confetti c8"></span>
+            </div>
+
+            <h2 class="modal-banner-title">
+              Save<br />
+              big on your<br />
+              application<br />
+              fees!
+            </h2>
+
+            <!-- 3D Graduation Cap Art -->
+            <div class="grad-cap-art" aria-hidden="true">
+              <img
+                src="/images/grad-cap-3d-clean.png"
+                alt="Graduation celebration"
+                class="grad-cap-3d-img"
+              />
+            </div>
+          </div>
+
+          <!-- RIGHT FORM: White Form Column -->
+          <div class="modal-form-col">
+            <!-- Brand Logo -->
+            <div class="modal-brand-header">
+              <div class="modal-brand-logo">
+                <img
+                  src="/images/app-logo.png"
+                  alt="MBBS Logo"
+                  class="modal-brand-logo-img"
+                />
+                <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+              </div>
+            </div>
+
+            <!-- Main Heading -->
+            <h3 id="demo-modal-heading" class="modal-lead-heading">
+              We are just a call away from making your <strong>dreams into reality!!</strong>
+            </h3>
+
+            @if (!isSubmitted()) {
+              <form class="callback-form" (submit)="onDemoSubmit($event)">
+                <!-- Seamless Phone Input Pill (NO inner box!) -->
+                <div class="phone-input-group" [class.has-error]="errorMessage()">
+                  <span class="country-prefix-pill">+91</span>
+                  <input
+                    type="tel"
+                    class="mobile-input-field"
+                    placeholder="Mobile Number"
+                    maxlength="10"
+                    name="mobile"
+                    [value]="mobileNumber()"
+                    (input)="onMobileInput($any($event.target).value)"
+                    autocomplete="tel"
+                    aria-label="Mobile Number"
+                    required
+                  />
+                </div>
+
+                @if (errorMessage()) {
+                  <p class="form-error-msg" role="alert">{{ errorMessage() }}</p>
+                }
+
+                <button type="submit" class="callback-submit-btn" [disabled]="isSubmitting()">
+                  @if (isSubmitting()) {
+                    <span>Submitting...</span>
+                  } @else {
+                    <span>Request Callback</span>
+                  }
+                </button>
+              </form>
+            } @else {
+              <!-- Success State -->
+              <div class="callback-success-card">
+                <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+                <h4 class="success-title">Callback Requested!</h4>
+                <p class="success-desc">
+                  An MBBS.net <strong>Medical Prep</strong> advisor will call you shortly within 15 minutes.
+                </p>
+              </div>
+            }
+
+            <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+            <div class="secondary-contact-wrap">
+              <!-- Scan to Chat QR -->
+              <div class="scan-chat-block">
+                <span class="chat-label">SCAN TO CHAT</span>
+                <a
+                  href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20the%20free%20MBBS%20demo%20and%20test%20prep"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="qr-code-link"
+                  aria-label="Scan or click QR code to chat with an admissions specialist on WhatsApp (+91 78100 28959)"
+                  title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+                >
+                  <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                    <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                    <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Phone Reach Block -->
+              <div class="phone-reach-block">
+                <span class="reach-label">You can always reach us on</span>
+                <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+              </div>
+            </div>
+
+            <!-- Legal Disclaimer -->
+            <p class="modal-legal-note">
+              By continuing, you agree to our
+              <a href="javascript:void(0)" class="legal-link">terms</a> and
+              <a href="javascript:void(0)" class="legal-link">privacy policy</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Floating Confirmation Toast -->
+  @if (isToastVisible()) {
+    <div class="demo-toast-notification" role="status" aria-live="polite">
+      <div class="toast-check-bubble" aria-hidden="true">
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#092B2A"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <div class="toast-text-wrap">
+        <span class="toast-title">Demo Session Requested!</span>
+        <span class="toast-desc">{{ toastMessage() }}</span>
+      </div>
+      <button
+        type="button"
+        class="toast-close"
+        (click)="closeToast()"
+        aria-label="Dismiss notification"
+      >
+        &times;
+      </button>
+    </div>
+  }
+</section>

@@ -1,0 +1,50 @@
+<section class="student-stories-section limitwidth" aria-labelledby="student-stories-heading">
+  <div class="stories-container">
+    <h2 id="student-stories-heading" class="stories-heading">Our Student Stories</h2>
+
+    <div class="stories-gallery-grid">
+      @for (story of studentStories; track story.id) {
+        <div
+          class="story-video-card"
+          [class.is-playing]="activePlayingId() === story.id"
+          (click)="playStoryVideo(story.id, videoPlayerRef)"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="playStoryVideo(story.id, videoPlayerRef)"
+          (keydown.space)="playStoryVideo(story.id, videoPlayerRef); $event.preventDefault()"
+          [attr.aria-label]="'Play video story of ' + story.name"
+        >
+          <!-- Video Player (Inline playback inside rounded card) -->
+          <video
+            #videoPlayerRef
+            class="story-video-player"
+            [src]="story.videoSrc"
+            playsinline
+            preload="none"
+            [controls]="activePlayingId() === story.id"
+            (ended)="onVideoEnded(story.id)"
+            (pause)="onVideoPause(story.id)"
+          ></video>
+
+          <!-- Poster Thumbnail Overlay (Visible when not actively playing) -->
+          @if (activePlayingId() !== story.id) {
+            <img
+              [src]="story.thumbnail"
+              [alt]="story.alt"
+              class="story-thumbnail-img"
+              loading="lazy"
+            />
+
+            <!-- Play Button Overlay (Matching exact GoStudy Play Icon) -->
+            <div class="story-play-btn" aria-hidden="true">
+              <svg viewBox="0 0 75 75" class="play-svg" width="70" height="70">
+                <circle cx="37.5" cy="37.5" r="34" fill="none" stroke="#ffffff" stroke-width="2.8" opacity="0.95" />
+                <polygon points="32,24 50,37.5 32,51" fill="#ffffff" />
+              </svg>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

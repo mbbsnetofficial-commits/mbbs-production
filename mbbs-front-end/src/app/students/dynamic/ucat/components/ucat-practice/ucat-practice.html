@@ -1,0 +1,956 @@
+<div class="ucat-container">
+  @if (view() !== 'test' && view() !== 'result') {
+    <!-- Top Feature Header Bar -->
+    <header class="top-nav-bar">
+      <div class="brand-title">
+        <span class="icon-mark" aria-hidden="true">UC</span>
+        <div>
+          <h1>UCAT practice</h1>
+          <small>Focused aptitude practice and performance review</small>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="view() === 'wizard'"
+          (click)="switchMainView('wizard')"
+        >
+          Practice Test
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          [class.active]="view() === 'history'"
+          (click)="switchMainView('history')"
+        >
+          Test History
+        </button>
+      </div>
+    </header>
+
+    <!-- UCAT Daily Streak Banner Widget -->
+    @if (streakData(); as streak) {
+      <div class="streak-widget-banner">
+        <div class="streak-main">
+          <div class="flame-badge" [class.active]="streak.currentStreak > 0">
+            <span class="flame-icon" aria-hidden="true">DAY</span>
+            <span class="streak-num">{{ streak.currentStreak }}</span>
+          </div>
+          <div class="streak-info">
+            <h3>
+              @if (streak.currentStreak > 0) {
+                Keep your streak alive
+              } @else {
+                Start a practice test today to kick off your streak!
+              }
+            </h3>
+            <p>
+              Current Streak:
+              <strong
+                >{{ streak.currentStreak }} {{ streak.currentStreak === 1 ? 'day' : 'days' }}</strong
+              >
+              • Longest Streak:
+              <strong
+                >{{ streak.longestStreak }} {{ streak.longestStreak === 1 ? 'day' : 'days' }}</strong
+              >
+              @if (streak.lastActivityDate) {
+                • Last Activity: <strong>{{ streak.lastActivityDate }}</strong>
+              }
+            </p>
+          </div>
+        </div>
+
+        @if (streak.history && streak.history.length > 0) {
+          <div class="streak-history-pills">
+            <span class="history-label">Recent Activity:</span>
+            @for (item of streak.history.slice(-3); track item._id || item.date) {
+              <span class="history-chip">
+                {{ item.activityType.replace('_', ' ') }} · {{ item.date }}
+              </span>
+            }
+          </div>
+        }
+      </div>
+    }
+  }
+
+  @if (errorMessage()) {
+    <div class="alert alert-error" role="alert">
+      <span>{{ errorMessage() }}</span>
+      <button class="btn-dismiss" type="button" (click)="errorMessage.set(null)">×</button>
+    </div>
+  }
+
+  <!-- ==================== VIEW 1: SETUP WIZARD ==================== -->
+  @if (view() === 'wizard') {
+    <div class="ucat-card wizard-card">
+      <header class="wizard-header">
+        <!-- Test Type Switcher -->
+        <div class="mode-toggle">
+          <button
+            type="button"
+            class="mode-btn"
+            [class.active]="testMode() === 'CUSTOM_TEST'"
+            (click)="setTestMode('CUSTOM_TEST')"
+          >
+            Custom Test (Select Topics)
+          </button>
+          <button
+            type="button"
+            class="mode-btn"
+            [class.active]="testMode() === 'QUICK_TEST'"
+            (click)="setTestMode('QUICK_TEST')"
+          >
+            Quick Test (All Topics)
+          </button>
+        </div>
+
+        <h1>Configure Your UCAT Practice Test</h1>
+        <p>
+          Select your target subjects, chapters, and topics to generate a custom practice session.
+        </p>
+
+        <!-- Stepper indicator -->
+        <nav class="stepper" aria-label="Setup steps">
+          <button
+            type="button"
+            class="step-item"
+            [class.active]="wizardStep() === 1"
+            [class.completed]="selectedSubjects().length > 0"
+            (click)="goToStep(1)"
+          >
+            <span class="step-num">1</span>
+            <span class="step-label">Subjects</span>
+          </button>
+
+          <div class="step-line"></div>
+
+          <button
+            type="button"
+            class="step-item"
+            [class.active]="wizardStep() === 2"
+            [class.completed]="selectedChapters().length > 0"
+            [disabled]="selectedSubjects().length === 0"
+            (click)="goToStep(2)"
+          >
+            <span class="step-num">2</span>
+            <span class="step-label">Chapters</span>
+          </button>
+
+          @if (testMode() === 'CUSTOM_TEST') {
+            <div class="step-line"></div>
+            <button
+              type="button"
+              class="step-item"
+              [class.active]="wizardStep() === 3"
+              [class.completed]="selectedTopicIds().length > 0"
+              [disabled]="selectedChapters().length === 0"
+              (click)="goToStep(3)"
+            >
+              <span class="step-num">3</span>
+              <span class="step-label">Topics</span>
+            </button>
+          }
+
+          <div class="step-line"></div>
+
+          <button
+            type="button"
+            class="step-item"
+            [class.active]="wizardStep() === 4"
+            [disabled]="selectedChapters().length === 0"
+            (click)="goToStep(4)"
+          >
+            <span class="step-num">{{ testMode() === 'QUICK_TEST' ? 3 : 4 }}</span>
+            <span class="step-label">Start</span>
+          </button>
+        </nav>
+      </header>
+
+      <main class="wizard-body">
+        <!-- STEP 1: SUBJECTS -->
+        @if (wizardStep() === 1) {
+          <section class="step-content">
+            <div class="step-toolbar">
+              <h2>Select Subjects ({{ selectedSubjects().length }} selected)</h2>
+              <div class="btn-group">
+                <button type="button" class="btn-text" (click)="selectAllSubjects()">
+                  Select All
+                </button>
+                <button type="button" class="btn-text" (click)="clearSubjects()">Clear</button>
+              </div>
+            </div>
+
+            @if (isLoadingSubjects()) {
+              <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading UCAT subjects...</p>
+              </div>
+            } @else {
+              <div class="selection-grid">
+                @for (sub of subjects(); track sub) {
+                  <div
+                    class="select-card"
+                    [class.selected]="selectedSubjects().includes(sub)"
+                    (click)="toggleSubject(sub)"
+                  >
+                    <div class="checkbox-indicator">
+                      @if (selectedSubjects().includes(sub)) {
+                        <span>✓</span>
+                      }
+                    </div>
+                    <span class="card-title">{{ sub.replace('_', ' ') }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="step-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  [disabled]="selectedSubjects().length === 0"
+                  (click)="goToStep(2)"
+                >
+                  Continue to Chapters →
+                </button>
+              </div>
+            }
+          </section>
+        }
+
+        <!-- STEP 2: CHAPTERS -->
+        @if (wizardStep() === 2) {
+          <section class="step-content">
+            <div class="step-toolbar">
+              <h2>Select Chapters ({{ selectedChapters().length }} selected)</h2>
+              <div class="btn-group">
+                <button type="button" class="btn-text" (click)="selectAllChapters()">
+                  Select All
+                </button>
+                <button type="button" class="btn-text" (click)="clearChapters()">Clear</button>
+              </div>
+            </div>
+
+            @if (isLoadingChapters()) {
+              <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading chapters...</p>
+              </div>
+            } @else {
+              <div class="selection-grid">
+                @for (item of chapters(); track item.chapter) {
+                  <div
+                    class="select-card"
+                    [class.selected]="selectedChapters().includes(item.chapter)"
+                    (click)="toggleChapter(item.chapter)"
+                  >
+                    <div class="checkbox-indicator">
+                      @if (selectedChapters().includes(item.chapter)) {
+                        <span>✓</span>
+                      }
+                    </div>
+                    <span class="card-title">{{ item.chapter }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-secondary" (click)="goToStep(1)">
+                  ← Back to Subjects
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  [disabled]="selectedChapters().length === 0"
+                  (click)="goToStep(testMode() === 'QUICK_TEST' ? 4 : 3)"
+                >
+                  {{
+                    testMode() === 'QUICK_TEST' ? 'Continue to Settings →' : 'Continue to Topics →'
+                  }}
+                </button>
+              </div>
+            }
+          </section>
+        }
+
+        <!-- STEP 3: TOPICS (Custom Test Only) -->
+        @if (wizardStep() === 3 && testMode() === 'CUSTOM_TEST') {
+          <section class="step-content">
+            <div class="step-toolbar">
+              <h2>Select Topics ({{ selectedTopicIds().length }} selected)</h2>
+              <div class="btn-group">
+                <button type="button" class="btn-text" (click)="selectAllTopics()">
+                  Select All
+                </button>
+                <button type="button" class="btn-text" (click)="clearTopics()">Clear</button>
+              </div>
+            </div>
+
+            @if (isLoadingTopics()) {
+              <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading topics...</p>
+              </div>
+            } @else {
+              <div class="selection-grid">
+                @for (topic of topics(); track topic.id || topic._id) {
+                  <div
+                    class="select-card"
+                    [class.selected]="isTopicSelected(topic)"
+                    (click)="toggleTopic(topic)"
+                  >
+                    <div class="checkbox-indicator">
+                      @if (isTopicSelected(topic)) {
+                        <span>✓</span>
+                      }
+                    </div>
+                    <div class="card-info">
+                      <span class="card-title">{{ topic.name }}</span>
+                      <small class="card-sub">{{ topic.chapter }}</small>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <div class="step-actions">
+                <button type="button" class="btn btn-secondary" (click)="goToStep(2)">
+                  ← Back to Chapters
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  [disabled]="selectedTopicIds().length === 0"
+                  (click)="goToStep(4)"
+                >
+                  Continue to Settings →
+                </button>
+              </div>
+            }
+          </section>
+        }
+
+        <!-- STEP 4: CONFIGURATION & START -->
+        @if (wizardStep() === 4) {
+          <section class="step-content">
+            <h2>Test Settings</h2>
+            <div class="config-grid">
+              <div class="config-group">
+                <label>Number of Questions</label>
+                <div class="pill-selector">
+                  @for (opt of limitOptions; track opt) {
+                    <button
+                      type="button"
+                      class="pill-btn"
+                      [class.active]="questionLimit() === opt"
+                      (click)="questionLimit.set(opt)"
+                    >
+                      {{ opt }} Questions
+                    </button>
+                  }
+                </div>
+              </div>
+
+              <div class="config-group">
+                <label>Test Duration (Minutes)</label>
+                <div class="pill-selector">
+                  @for (opt of durationOptions; track opt) {
+                    <button
+                      type="button"
+                      class="pill-btn"
+                      [class.active]="testDuration() === opt"
+                      (click)="testDuration.set(opt)"
+                    >
+                      {{ opt }} Mins
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-box">
+              <h3>Practice Summary</h3>
+              <ul>
+                <li>
+                  <strong>Test Mode:</strong>
+                  {{ testMode() === 'QUICK_TEST' ? 'Quick Test (All Topics)' : 'Custom Test' }}
+                </li>
+                <li><strong>Subjects:</strong> {{ selectedSubjects().join(', ') }}</li>
+                <li><strong>Chapters:</strong> {{ selectedChapters().join(', ') }}</li>
+                @if (testMode() === 'CUSTOM_TEST') {
+                  <li>
+                    <strong>Topics Selected:</strong> {{ selectedTopicIds().length }} topic(s)
+                  </li>
+                }
+                <li>
+                  <strong>Limit:</strong> {{ questionLimit() }} Questions |
+                  <strong>Duration:</strong> {{ testDuration() }} Minutes
+                </li>
+              </ul>
+            </div>
+
+            <div class="step-actions">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="goToStep(testMode() === 'QUICK_TEST' ? 2 : 3)"
+              >
+                ← Back
+              </button>
+              <button
+                type="button"
+                class="btn btn-success btn-large"
+                [disabled]="isStartingTest()"
+                (click)="onStartTest()"
+              >
+                @if (isStartingTest()) {
+                  <span>Starting Test...</span>
+                } @else {
+                  <span>🚀 Start UCAT Practice Test</span>
+                }
+              </button>
+            </div>
+          </section>
+        }
+      </main>
+    </div>
+  }
+
+  <!-- ==================== VIEW 2: ACTIVE TEST RUNNER ==================== -->
+  @if (view() === 'test') {
+    <div class="test-runner-container">
+      <!-- Test Header -->
+      <header class="test-runner-header">
+        <div class="runner-header-left">
+          <p class="runner-eyebrow">UCAT Practice</p>
+          <h1 class="runner-title">{{ resultTestTitle() }}</h1>
+        </div>
+
+        <div class="runner-header-center">
+          <div class="progress-info">
+            <span class="progress-text">
+              Question <strong>{{ currentQuestionIndex() + 1 }}</strong> of {{ questionStates().length }}
+            </span>
+            <span class="progress-pct">{{ progressPercentage() }}% answered</span>
+          </div>
+          <div class="progress-bar-track" role="progressbar" [attr.aria-valuenow]="progressPercentage()" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar-fill" [style.width.%]="progressPercentage()"></div>
+          </div>
+        </div>
+
+        <div class="runner-header-right">
+          <div class="timer-card" [class.urgent]="remainingSeconds() <= 120">
+            <span class="timer-label">Time Remaining</span>
+            <strong class="timer-value">⏱ {{ formattedRemainingTime() }}</strong>
+          </div>
+        </div>
+      </header>
+
+      @if (errorMessage()) {
+        <div class="alert alert-error test-runner-alert" role="alert">
+          <span>{{ errorMessage() }}</span>
+          <button class="btn-dismiss" type="button" (click)="errorMessage.set(null)">×</button>
+        </div>
+      }
+
+      <!-- Main Two-Column Exam Workspace -->
+      <div class="test-workspace">
+        <!-- Question Column -->
+        <main class="question-workspace">
+          @if (currentQuestion(); as q) {
+            <article class="runner-question-card">
+              <div class="card-top-bar">
+                <div class="badge-group">
+                  <span class="q-index-pill">Question {{ currentQuestionIndex() + 1 }}</span>
+                  @if (q.subject) {
+                    <span class="badge badge-subject">{{ q.subject.replace('_', ' ') }}</span>
+                  }
+                  @if (q.topic_name) {
+                    <span class="badge badge-topic">{{ q.topic_name }}</span>
+                  }
+                </div>
+                <button
+                  type="button"
+                  class="mobile-palette-toggle"
+                  (click)="showReviewModal.set(true)"
+                  aria-label="Open Question Navigator"
+                >
+                  📋 Palette ({{ answeredCount() }}/{{ questionStates().length }})
+                </button>
+              </div>
+
+              <h2 class="runner-question-text">{{ q.question }}</h2>
+
+              <div class="runner-options-list" role="radiogroup" aria-label="Question options">
+                @for (key of optionKeys; track key) {
+                  <button
+                    type="button"
+                    role="radio"
+                    class="runner-option-row"
+                    [class.selected]="currentQuestionState()?.selectedOption === key"
+                    [attr.aria-checked]="currentQuestionState()?.selectedOption === key"
+                    (click)="selectOption(key)"
+                  >
+                    <span class="option-indicator">{{ key }}</span>
+                    <span class="option-content-text">{{ getOptionText(q, key) }}</span>
+                  </button>
+                }
+              </div>
+
+              <!-- Question Bottom Actions -->
+              <div class="question-bottom-actions">
+                <button
+                  type="button"
+                  class="btn-nav btn-previous"
+                  [disabled]="currentQuestionIndex() === 0"
+                  (click)="prevQuestion()"
+                >
+                  ← Previous
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-nav btn-skip"
+                  (click)="skipQuestion()"
+                >
+                  Skip Question
+                </button>
+
+                @if (currentQuestionIndex() < questionStates().length - 1) {
+                  <button
+                    type="button"
+                    class="btn-nav btn-next"
+                    (click)="nextQuestion()"
+                  >
+                    Next Question →
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    class="btn-nav btn-submit-final"
+                    [disabled]="isSubmittingTest()"
+                    (click)="openReviewModal()"
+                  >
+                    {{ isSubmittingTest() ? 'Submitting...' : 'Submit Test' }}
+                  </button>
+                }
+              </div>
+            </article>
+          }
+        </main>
+
+        <!-- Right-Side Question Navigator -->
+        <aside class="navigator-sidebar">
+          <div class="navigator-card">
+            <div class="navigator-header">
+              <h3>QUESTION NAVIGATOR</h3>
+              <div class="navigator-stats">
+                <span class="stat-item answered"><strong>{{ answeredCount() }}</strong> Answered</span>
+                <span class="stat-item unanswered"><strong>{{ skippedCount() }}</strong> Unanswered</span>
+              </div>
+            </div>
+
+            <div class="navigator-grid-container">
+              <div class="navigator-grid">
+                @for (st of questionStates(); track $index) {
+                  <button
+                    type="button"
+                    class="nav-cell"
+                    [class.current]="currentQuestionIndex() === $index"
+                    [class.answered]="st.selectedOption !== null"
+                    [class.visited]="st.visited && st.selectedOption === null"
+                    [attr.aria-label]="'Question ' + ($index + 1) + (st.selectedOption ? ' Answered' : ' Unanswered')"
+                    (click)="jumpToQuestion($index)"
+                  >
+                    {{ $index + 1 }}
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div class="navigator-legend">
+              <div class="legend-item"><span class="legend-dot answered"></span> Answered</div>
+              <div class="legend-item"><span class="legend-dot visited"></span> Unanswered</div>
+              <div class="legend-item"><span class="legend-dot current"></span> Current</div>
+            </div>
+
+            <div class="navigator-footer">
+              <button
+                type="button"
+                class="btn-sidebar-submit"
+                [disabled]="isSubmittingTest()"
+                (click)="openReviewModal()"
+              >
+                {{ isSubmittingTest() ? 'Submitting...' : 'Submit Test' }}
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Review Before Submit Modal Overlay -->
+      @if (showReviewModal()) {
+        <div class="modal-overlay" (click)="closeReviewModal()">
+          <div class="modal-card" (click)="$event.stopPropagation()">
+            <header class="modal-header">
+              <h2>Review Before Submission</h2>
+              <button type="button" class="btn-close" (click)="closeReviewModal()">×</button>
+            </header>
+
+            <main class="modal-body">
+              <div class="review-stats">
+                <div class="stat-box answered">
+                  <span class="num">{{ answeredCount() }}</span>
+                  <span class="lbl">Answered</span>
+                </div>
+                <div class="stat-box unanswered">
+                  <span class="num">{{ skippedCount() }}</span>
+                  <span class="lbl">Unanswered</span>
+                </div>
+                <div class="stat-box total">
+                  <span class="num">{{ questionStates().length }}</span>
+                  <span class="lbl">Total</span>
+                </div>
+              </div>
+
+              <h3>Questions Status</h3>
+              <div class="modal-grid">
+                @for (st of questionStates(); track $index) {
+                  <button
+                    type="button"
+                    class="modal-q-btn"
+                    [class.answered]="st.selectedOption !== null"
+                    [class.current]="currentQuestionIndex() === $index"
+                    (click)="jumpToQuestion($index)"
+                  >
+                    <span class="q-label">Q{{ $index + 1 }}</span>
+                    <small class="q-val">{{
+                      st.selectedOption ? 'Option ' + st.selectedOption : 'Skipped'
+                    }}</small>
+                  </button>
+                }
+              </div>
+            </main>
+
+            <footer class="modal-footer">
+              <button type="button" class="btn-modal-back" (click)="closeReviewModal()">
+                Back to Test
+              </button>
+              <button
+                type="button"
+                class="btn-modal-submit"
+                [disabled]="isSubmittingTest()"
+                (click)="onSubmitTest()"
+              >
+                {{ isSubmittingTest() ? 'Submitting...' : 'Confirm & Submit' }}
+              </button>
+            </footer>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- ==================== VIEW 3: RESULT PAGE (Single Source of Truth) ==================== -->
+  @if (view() === 'result') {
+    <div class="result-page-container">
+      @if (isLoadingResult()) {
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Fetching official test results from API...</p>
+        </div>
+      } @else if (testResult(); as res) {
+        <!-- Header -->
+        <header class="result-header">
+          <div>
+            <p class="eyebrow">TEST COMPLETED</p>
+            <h1>{{ resultTestTitle() }} Result</h1>
+            <p class="result-subtitle">Your result is ready. Review your performance below.</p>
+          </div>
+          <div class="result-actions">
+            <button type="button" class="btn-back-learning" (click)="backToLearningReport()">
+              Back to Learning Report
+            </button>
+          </div>
+        </header>
+
+        <!-- Result Summary -->
+        <section class="result-summary">
+          <article class="score-card">
+            <span class="stat-label">Score</span>
+            <strong class="stat-val">{{ res.score }}</strong>
+          </article>
+          <article class="accuracy-card">
+            <span class="stat-label">Accuracy</span>
+            <strong class="stat-val">{{ res.accuracy }}%</strong>
+          </article>
+          <article class="correct-stat">
+            <span class="stat-label">Correct</span>
+            <strong class="stat-val">{{ res.correct }}</strong>
+          </article>
+          <article class="wrong-stat">
+            <span class="stat-label">Wrong</span>
+            <strong class="stat-val">{{ res.wrong }}</strong>
+          </article>
+          <article class="skipped-stat">
+            <span class="stat-label">Skipped</span>
+            <strong class="stat-val">{{ res.skipped }}</strong>
+          </article>
+        </section>
+
+        <!-- Test Metadata Bar -->
+        @if (res.subjects?.length || res.chapters?.length || res.duration || res.started_at || res.submitted_at) {
+          <div class="test-meta-bar">
+            @if (res.subjects && res.subjects.length) {
+              <div class="meta-item">
+                <span class="meta-label">Subjects:</span>
+                <strong class="meta-value">{{ res.subjects.join(', ') }}</strong>
+              </div>
+            }
+            @if (res.chapters && res.chapters.length) {
+              <div class="meta-item">
+                <span class="meta-label">Chapters:</span>
+                <strong class="meta-value">{{ res.chapters.join(', ') }}</strong>
+              </div>
+            }
+            @if (res.duration) {
+              <div class="meta-item">
+                <span class="meta-label">Duration:</span>
+                <strong class="meta-value">{{ res.duration }} mins</strong>
+              </div>
+            }
+            @if (res.started_at) {
+              <div class="meta-item">
+                <span class="meta-label">Started:</span>
+                <strong class="meta-value">{{ res.started_at | date: 'medium' }}</strong>
+              </div>
+            }
+            @if (res.submitted_at) {
+              <div class="meta-item">
+                <span class="meta-label">Submitted:</span>
+                <strong class="meta-value">{{ res.submitted_at | date: 'medium' }}</strong>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Answer Analysis Section -->
+        <section class="review-section">
+          <div class="review-heading">
+            <div>
+              <p class="eyebrow">ANSWER ANALYSIS</p>
+              <h2>Review attempted questions</h2>
+              <p class="section-subtext">Review your answers and understand where you lost or gained marks.</p>
+            </div>
+            <div class="result-filters" aria-label="Filter reviewed answers">
+              <button
+                type="button"
+                class="filter-pill"
+                [class.active]="resultFilter() === 'all'"
+                (click)="setResultFilter('all')"
+              >
+                All ({{ allReviewQuestions().length }})
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                [class.active]="resultFilter() === 'correct'"
+                (click)="setResultFilter('correct')"
+              >
+                Correct ({{ res.correct }})
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                [class.active]="resultFilter() === 'wrong'"
+                (click)="setResultFilter('wrong')"
+              >
+                Wrong ({{ res.wrong }})
+              </button>
+              <button
+                type="button"
+                class="filter-pill"
+                [class.active]="resultFilter() === 'skipped'"
+                (click)="setResultFilter('skipped')"
+              >
+                Skipped ({{ res.skipped }})
+              </button>
+            </div>
+          </div>
+
+          @if (filteredReview().length === 0) {
+            <div class="empty-review">No answers match this filter.</div>
+          } @else {
+            <div class="review-list">
+              @for (item of filteredReview(); track item.question_id || item.id || $index; let index = $index) {
+                <article class="review-card">
+                  <div class="review-card-header">
+                    <div class="header-left">
+                      <strong>Question {{ index + 1 }}</strong>
+                      @if (item.subject) {
+                        <span class="badge badge-subject">{{ item.subject.replace('_', ' ') }}</span>
+                      }
+                      @if (item.topic_name) {
+                        <span class="badge badge-topic">{{ item.topic_name }}</span>
+                      }
+                    </div>
+                    <div class="header-right">
+                      @if (item.isCorrect || item.is_correct) {
+                        <span class="review-status correct">Correct</span>
+                      } @else if (item.is_skipped || (!item.selected && !item.selected_option)) {
+                        <span class="review-status skipped">Skipped</span>
+                      } @else {
+                        <span class="review-status wrong">Wrong</span>
+                      }
+                      @if (item.time_spent !== undefined && item.time_spent !== null) {
+                        <small class="time-spent">{{ formatSeconds(item.time_spent) }}</small>
+                      }
+                    </div>
+                  </div>
+
+                  <p class="review-question">{{ item.question }}</p>
+
+                  <div class="review-options">
+                    @for (key of optionKeys; track key) {
+                      <div class="review-option-row" [ngClass]="reviewOptionClass(item, key)">
+                        <span class="option-letter">{{ key }}</span>
+                        <span class="option-text">{{ getReviewOptionText(item, key) }}</span>
+                        @if (key === item.correct_answer) {
+                          <small class="option-tag tag-correct">Correct answer</small>
+                        } @else if (key === (item.selected || item.selected_option)) {
+                          <small class="option-tag tag-your-answer">Your answer</small>
+                        }
+                      </div>
+                    }
+                  </div>
+
+                  @if (item.explanation) {
+                    <div class="review-explanation">
+                      <strong>Explanation</strong>
+                      <p>{{ item.explanation }}</p>
+                    </div>
+                  }
+                </article>
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+  }
+
+  <!-- ==================== VIEW 4: TEST HISTORY ==================== -->
+  @if (view() === 'history') {
+    <div class="ucat-card history-card">
+      <header class="history-header">
+        <h1>UCAT Practice History</h1>
+        <p>
+          View your past test sessions, analyze detailed results, or resume in-progress practice
+          tests.
+        </p>
+      </header>
+
+      <main class="history-body">
+        @if (isLoadingHistory()) {
+          <div class="loading-state">
+            <div class="spinner"></div>
+            <p>Loading test history...</p>
+          </div>
+        } @else if (historyItems().length === 0) {
+          <div class="empty-state">
+            <span class="empty-icon">📂</span>
+            <h3>No Test History Found</h3>
+            <p>You haven't completed any UCAT practice tests yet.</p>
+            <button type="button" class="btn btn-primary" (click)="switchMainView('wizard')">
+              Start a Practice Test
+            </button>
+          </div>
+        } @else {
+          <div class="history-list">
+            @for (item of historyItems(); track item.sessionId) {
+              <div class="history-item-card">
+                <div class="item-header">
+                  <div class="item-main-info">
+                    <span class="session-id">Session: {{ item.sessionId }}</span>
+                    <span class="type-badge">{{ item.test_type || 'Practice Test' }}</span>
+                    <span
+                      class="status-badge"
+                      [class.completed]="item.status === 'Completed'"
+                      [class.in-progress]="item.status === 'In Progress'"
+                    >
+                      {{ item.status }}
+                    </span>
+                  </div>
+
+                  <div class="item-actions">
+                    @if (item.status === 'Completed') {
+                      <button
+                        type="button"
+                        class="btn btn-secondary"
+                        (click)="viewResultFromHistory(item.sessionId)"
+                      >
+                        📊 View Result
+                      </button>
+                    } @else if (item.status === 'In Progress') {
+                      <button
+                        type="button"
+                        class="btn btn-success"
+                        (click)="resumeTestFromHistory(item.sessionId)"
+                      >
+                        ▶ Resume Test
+                      </button>
+                    }
+                  </div>
+                </div>
+
+                <div class="item-details">
+                  <div class="detail-col">
+                    <span>Subjects</span>
+                    <strong>{{ item.subjects?.join(', ') || 'N/A' }}</strong>
+                  </div>
+                  <div class="detail-col">
+                    <span>Score</span>
+                    <strong>{{ item.score ?? 'N/A' }}</strong>
+                  </div>
+                  <div class="detail-col">
+                    <span>Accuracy</span>
+                    <strong>{{ item.accuracy ? item.accuracy + '%' : 'N/A' }}</strong>
+                  </div>
+                  <div class="detail-col">
+                    <span>Duration</span>
+                    <strong>{{ item.duration ? item.duration + ' Mins' : 'N/A' }}</strong>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+
+          <!-- Pagination Bar -->
+          <footer class="pagination-bar">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              [disabled]="historyPage() === 1"
+              (click)="changeHistoryPage(historyPage() - 1)"
+            >
+              ← Previous
+            </button>
+            <span class="page-info">
+              Page <strong>{{ historyPage() }}</strong> of {{ historyTotalPages() }} (Total:
+              {{ historyTotal() }})
+            </span>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              [disabled]="historyPage() === historyTotalPages()"
+              (click)="changeHistoryPage(historyPage() + 1)"
+            >
+              Next →
+            </button>
+          </footer>
+        }
+      </main>
+    </div>
+  }
+</div>

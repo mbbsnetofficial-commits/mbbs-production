@@ -1,0 +1,370 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+// ===========================================================================
+// 1. UNIVERSITY PARTNERS SECTION (Matching Reference Image & Gostudy Movement)
+// ===========================================================================
+.univ-partners-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(64px, 7vw, 104px) 0 clamp(44px, 5vw, 76px) 0;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  @media (max-width: 1024px) {
+    padding: clamp(50px, 5.5vw, 76px) 0 clamp(36px, 4vw, 56px) 0;
+  }
+
+  @media (max-width: 640px) {
+    padding: clamp(38px, 4.8vw, 54px) 0 clamp(28px, 3.2vw, 42px) 0;
+  }
+}
+
+// ===========================================================================
+// 2. SECTION HEADER (Matching Reference Image Heading)
+// ===========================================================================
+.univ-partners-header {
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto clamp(36px, 4vw, 52px) auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    margin-bottom: 26px;
+    padding: 0 16px;
+  }
+}
+
+.univ-partners-heading {
+  font-family: inherit;
+  font-size: clamp(30px, 3.6vw, 44px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  color: #111827;
+  margin: 0;
+}
+
+// ===========================================================================
+// 3. SCROLLING CONTAINER & GRADIENT EDGE FADE MASKS (Gostudy Soft Lateral Blur)
+// ===========================================================================
+.univ-scrolling-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.scroll-fade-mask {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 5;
+  pointer-events: none;
+  width: clamp(80px, 14vw, 220px);
+
+  &.scroll-fade-left {
+    left: 0;
+    background: linear-gradient(to right, #ffffff 22%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  &.scroll-fade-right {
+    right: 0;
+    background: linear-gradient(to left, #ffffff 22%, rgba(255, 255, 255, 0) 100%);
+  }
+
+  @media (max-width: 640px) {
+    width: 48px;
+  }
+
+  @media (max-width: 380px) {
+    width: 32px;
+  }
+}
+
+// ===========================================================================
+// 4. MULTI-ROW MARQUEE TRACKS (4 Rows, Alternating Directions, 60fps Movement)
+// ===========================================================================
+.univ-scroller-rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.6vw, 20px);
+  width: 100%;
+}
+
+.univ-row-wrapper {
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+}
+
+.univ-row-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 20px);
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+
+  &.track-left {
+    animation-name: univScrollLeft;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  &.track-right {
+    animation-name: univScrollRight;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  &.track-speed-1 {
+    animation-duration: 145s;
+  }
+
+  &.track-speed-2 {
+    animation-duration: 160s;
+  }
+
+  &.track-speed-3 {
+    animation-duration: 150s;
+  }
+
+  &.track-speed-4 {
+    animation-duration: 165s;
+  }
+
+  @media (max-width: 768px) {
+    &.track-speed-1 {
+      animation-duration: 115s;
+    }
+    &.track-speed-2 {
+      animation-duration: 125s;
+    }
+    &.track-speed-3 {
+      animation-duration: 120s;
+    }
+    &.track-speed-4 {
+      animation-duration: 130s;
+    }
+  }
+}
+
+// ===========================================================================
+// 5. UNIVERSITY LOGO BADGE CARDS (Matching Reference Image Grid Boxes)
+// ===========================================================================
+.univ-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(210px, 17vw, 255px);
+  height: clamp(88px, 7.5vw, 100px);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  padding: 12px 18px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  user-select: none;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.22s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    border-color: #cbd5e1;
+
+    .univ-logo-img,
+    .univ-emblem-img {
+      transform: scale(1.05);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    width: 200px;
+    height: 86px;
+    padding: 10px 16px;
+    border-radius: 16px;
+  }
+
+  @media (max-width: 640px) {
+    width: 175px;
+    height: 74px;
+    padding: 8px 12px;
+    border-radius: 14px;
+  }
+
+  @media (max-width: 380px) {
+    width: 158px;
+    height: 68px;
+    padding: 6px 10px;
+    border-radius: 12px;
+  }
+}
+
+.univ-card-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.univ-logo-img {
+  max-width: 100%;
+  max-height: 52px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: auto;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (max-width: 640px) {
+    max-height: 42px;
+  }
+
+  @media (max-width: 380px) {
+    max-height: 36px;
+  }
+}
+
+.univ-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    gap: 10px;
+  }
+
+  @media (max-width: 380px) {
+    gap: 8px;
+  }
+}
+
+.univ-emblem-img {
+  width: clamp(38px, 3.5vw, 46px);
+  height: clamp(38px, 3.5vw, 46px);
+  max-width: 48px;
+  max-height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+  margin: 0 !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @media (max-width: 640px) {
+    width: 32px;
+    height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+  }
+
+  @media (max-width: 380px) {
+    width: 28px;
+    height: 28px;
+    max-width: 28px;
+    max-height: 28px;
+  }
+}
+
+.univ-lockup-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+
+  &.serif-text .univ-lockup-main {
+    font-family: Georgia, Cambria, 'Times New Roman', Times, serif;
+    font-weight: 700;
+  }
+}
+
+.univ-lockup-main {
+  font-size: clamp(13.5px, 1.1vw, 15px);
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.015em;
+
+  @media (max-width: 640px) {
+    font-size: 12.5px;
+  }
+
+  @media (max-width: 380px) {
+    font-size: 11.5px;
+  }
+}
+
+.univ-lockup-sub {
+  font-size: clamp(9px, 0.72vw, 10px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+  line-height: 1.15;
+
+  @media (max-width: 640px) {
+    font-size: 8.5px;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 380px) {
+    font-size: 7.5px;
+  }
+}
+
+// ===========================================================================
+// 6. ANIMATION KEYFRAMES & ACCESSIBILITY
+// ===========================================================================
+@keyframes univScrollLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes univScrollRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .univ-row-track {
+    animation: none !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

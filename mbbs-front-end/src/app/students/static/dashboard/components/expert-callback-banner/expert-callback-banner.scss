@@ -1,0 +1,533 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.expert-banner-section {
+  position: relative;
+  width: 100%;
+  background: #ffffff;
+  padding: clamp(24px, 2.8vw, 42px) 0 clamp(44px, 4.5vw, 68px) 0;
+  box-sizing: border-box;
+  overflow: visible; // Allow floating badges to overlap cleanly
+}
+
+.expert-banner-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3vw, 48px);
+  box-sizing: border-box;
+}
+
+// ---------------------------------------------------------------------------
+// 1. WARM PEACH-CREAM BANNER CARD (Matching Reference Image)
+// ---------------------------------------------------------------------------
+.expert-banner-card {
+  position: relative;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  background: #fdf0d6;
+  background: linear-gradient(135deg, #fef4dc 0%, #fdeece 100%);
+  border-radius: clamp(28px, 3vw, 38px);
+  padding: clamp(38px, 4vw, 56px) clamp(34px, 4.4vw, 68px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(24px, 3.2vw, 54px);
+  box-shadow: 0 10px 32px rgba(220, 140, 40, 0.08);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+
+  @media (max-width: 980px) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 38px 24px 34px 24px;
+    gap: 28px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 2. FLOATING UNIVERSITY CREST BADGES (Overlapping Card Borders)
+// ---------------------------------------------------------------------------
+.floating-badge {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  user-select: none;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  .badge-svg {
+    width: 44px;
+    height: 44px;
+    display: block;
+  }
+
+  // Left Border Badge (UCD Dublin Style)
+  &.badge-left {
+    left: -24px;
+    top: 28%;
+    transform: translateY(-50%);
+
+    @media (max-width: 980px) {
+      left: -12px;
+      top: 18%;
+      width: 48px;
+      height: 48px;
+
+      .badge-svg {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      display: none; // Avoid horizontal page overflow on small phones
+    }
+  }
+
+  // Top Border Badge (Medical University Seal)
+  &.badge-top {
+    top: -24px;
+    left: 49%;
+    transform: translateX(-50%);
+
+    @media (max-width: 980px) {
+      left: 78%;
+      width: 48px;
+      height: 48px;
+
+      .badge-svg {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      top: -18px;
+      right: 20px;
+      left: auto;
+      transform: none;
+      width: 42px;
+      height: 42px;
+
+      .badge-svg {
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
+
+  // Bottom Border Badge (Faculty Crest)
+  &.badge-bottom {
+    bottom: -24px;
+    left: 32%;
+    transform: translateX(-50%);
+
+    @media (max-width: 980px) {
+      bottom: -18px;
+      left: 35%;
+      width: 48px;
+      height: 48px;
+
+      .badge-svg {
+        width: 38px;
+        height: 38px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      display: none; // Clean card boundary on mobile
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 3. EDITORIAL HEADLINE
+// ---------------------------------------------------------------------------
+.expert-banner-text-col {
+  flex: 1 1 540px;
+  max-width: 600px;
+
+  @media (max-width: 980px) {
+    flex: 1 1 auto;
+    max-width: 100%;
+  }
+}
+
+.expert-banner-headline {
+  margin: 0;
+  font-family: var(--font-sans, 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif);
+  font-size: clamp(21px, 2.15vw, 28px);
+  font-weight: 550;
+  line-height: 1.38;
+  color: #1f2937;
+  letter-spacing: -0.015em;
+
+  @media (max-width: 640px) {
+    font-size: 19px;
+    line-height: 1.42;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 4. INTERACTIVE PILL FORM & SUCCESS STATE
+// ---------------------------------------------------------------------------
+.expert-banner-form-col {
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 490px;
+
+  @media (max-width: 980px) {
+    max-width: 100%;
+  }
+}
+
+.expert-pill-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+// Seamless white pill bar (Reworked without inner border box, extra clear)
+.expert-input-pill-bar {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 9999px;
+  height: 60px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+  border: 1.5px solid #e2e8f0;
+  box-sizing: border-box;
+  padding: 5px 6px 5px 22px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:focus-within {
+    border-color: #111827;
+    box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.1);
+  }
+
+  &.has-error {
+    border-color: #ef4444;
+    background: #fff8f8;
+  }
+
+  &.is-confirmed {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12), 0 4px 20px rgba(0, 0, 0, 0.06);
+  }
+
+  @media (max-width: 640px) {
+    height: auto;
+    flex-wrap: wrap;
+    border-radius: 20px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+}
+
+.phone-prefix {
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #0f172a;
+  padding: 0 16px 0 0;
+  border-right: 1.5px solid #e2e8f0;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  user-select: none;
+  flex-shrink: 0;
+
+  @media (max-width: 640px) {
+    padding: 6px 12px;
+    border-right: none;
+  }
+}
+
+// Override global input styles that add unwanted borders/outlines/shadows
+.phone-input,
+input.phone-input,
+.expert-input-pill-bar input[type='tel'] {
+  flex: 1;
+  min-width: 110px;
+  height: 100%;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 16px;
+  font-weight: 450;
+  color: #111827;
+  -webkit-appearance: none;
+  appearance: none;
+
+  &::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  &:focus,
+  &:focus-visible,
+  &:active {
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  @media (max-width: 640px) {
+    padding: 8px 4px !important;
+  }
+}
+
+.expert-submit-btn {
+  background: #111827;
+  color: #ffffff;
+  border: none !important;
+  border-radius: 9999px;
+  height: 50px;
+  padding: 0 32px;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.2);
+  flex-shrink: 0;
+  -webkit-font-smoothing: antialiased;
+
+  &:hover:not(:disabled) {
+    background: #000000;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+
+  &.is-success {
+    background: #15803d !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(21, 128, 61, 0.35) !important;
+    gap: 6px;
+
+    .btn-check-svg {
+      flex-shrink: 0;
+    }
+
+    &:hover {
+      background: #166534 !important;
+    }
+  }
+
+  .btn-spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: banner-spin 0.8s linear infinite;
+    display: inline-block;
+    margin-right: 8px;
+  }
+
+  @media (max-width: 640px) {
+    width: 100%;
+    height: 46px;
+    border-radius: 14px;
+  }
+}
+
+@keyframes banner-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.expert-error-msg {
+  margin: 0;
+  padding-left: 18px;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+// ---------------------------------------------------------------------------
+// 5. IN-PLACE SUCCESS STATUS BADGE (Sleek single-line, non-intrusive)
+// ---------------------------------------------------------------------------
+.expert-success-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin: 2px 0 0 0;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 13.5px;
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 9999px;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  animation: bannerFadeIn 0.25s ease-out;
+
+  .inline-check-icon {
+    color: #10b981;
+    flex-shrink: 0;
+  }
+
+  strong {
+    color: #042f2e;
+    font-weight: 700;
+  }
+}
+
+.expert-disclaimer {
+  margin: 0;
+  padding-left: 18px;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 12px;
+  color: #4b5563;
+  line-height: 1.4;
+
+  a {
+    color: #1f2937;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 500;
+
+    &:hover {
+      color: #000000;
+    }
+  }
+
+  @media (max-width: 640px) {
+    padding-left: 4px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6. FLOATING TOAST NOTIFICATION
+// ---------------------------------------------------------------------------
+.expert-toast-notification {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 99999;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.16), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1.5px solid #10b981;
+  animation: bannerToastSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 420px;
+
+  @media (max-width: 640px) {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: calc(100% - 32px);
+  }
+
+  .toast-check-bubble {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #10b981;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .toast-text-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+
+    .toast-title {
+      font-family: var(--font-sans, 'Satoshi', sans-serif);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .toast-desc {
+      font-family: var(--font-sans, 'Satoshi', sans-serif);
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.35;
+      margin: 0;
+
+      strong {
+        color: #0f172a;
+      }
+    }
+  }
+
+  .toast-close {
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #94a3b8;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px 4px;
+    margin-left: 6px;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #0f172a;
+    }
+  }
+}
+
+@keyframes bannerFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bannerToastSlideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

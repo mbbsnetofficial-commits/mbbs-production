@@ -1,0 +1,931 @@
+<div class="univ-profile-page">
+  <app-university-header />
+
+
+
+  <!-- Main Content -->
+  <main class="univ-profile-main">
+    <div class="profile-container">
+      <!-- Error State -->
+      @if (error() && !loading() && !profile()) {
+        <section class="alert-card error" role="alert">
+          <div class="alert-content">
+            <app-icon name="close" [size]="20" />
+            <div class="alert-text">
+              <strong>Failed to Load Organization Profile</strong>
+              <p>{{ error() }}</p>
+            </div>
+          </div>
+          <button type="button" class="btn-retry" (click)="retry()">
+            <app-icon name="retry" [size]="16" />
+            <span>Retry</span>
+          </button>
+        </section>
+      }
+
+      <!-- Skeleton Loading State -->
+      @if (loading() && !profile()) {
+        <div class="skeleton-profile">
+          <div class="skeleton-header-card"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+      }
+
+      <!-- Toast Notification -->
+      @if (toastSuccessMessage()) {
+        <div class="toast-banner success" role="status">
+          <app-icon name="check" [size]="18" />
+          <span>{{ toastSuccessMessage() }}</span>
+        </div>
+      }
+
+      <!-- Profile View Mode (API #17) -->
+      @if (profile(); as prof) {
+        @if (!isEditMode()) {
+          <div class="profile-view-layout">
+            <!-- Hero Identity Card with Campus Cover Banner & Official Logo -->
+            <article class="profile-card identity-card">
+              <!-- Second Place: Campus Cover Image Banner -->
+              <div class="campus-cover-banner" [class.has-image]="!!resolvedCoverImage()">
+                @if (resolvedCoverImage(); as coverUrl) {
+                  <img [src]="coverUrl" [alt]="prof.name + ' Campus'" class="campus-cover-img" />
+                  <div class="campus-cover-gradient"></div>
+                  <div class="campus-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                      <path d="M9 22v-4h6v4"></path>
+                      <path d="M8 6h.01"></path>
+                      <path d="M16 6h.01"></path>
+                      <path d="M8 10h.01"></path>
+                      <path d="M16 10h.01"></path>
+                      <path d="M8 14h.01"></path>
+                      <path d="M16 14h.01"></path>
+                    </svg>
+                    <span>Campus &amp; Facilities</span>
+                  </div>
+                } @else {
+                  <div class="campus-cover-placeholder">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                      <path d="M9 22v-4h6v4"></path>
+                      <path d="M8 6h.01"></path>
+                      <path d="M16 6h.01"></path>
+                      <path d="M8 10h.01"></path>
+                      <path d="M16 10h.01"></path>
+                      <path d="M8 14h.01"></path>
+                      <path d="M16 14h.01"></path>
+                    </svg>
+                    <span>No campus cover photo set</span>
+                  </div>
+                }
+
+                <!-- Direct quick-action in view mode -->
+                <button
+                  type="button"
+                  class="btn-cover-action"
+                  (click)="enterEditMode('cover')"
+                  title="Upload or change campus image"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                  <span>{{ resolvedCoverImage() ? 'Change Campus Photo' : 'Add Campus Photo' }}</span>
+                </button>
+              </div>
+
+              <div class="identity-body">
+                <div class="identity-header">
+                  <!-- First Place: University Logo -->
+                  <div class="logo-wrap-container">
+                    <div class="logo-wrap">
+                      @if (resolvedLogo(); as logoUrl) {
+                        <img [src]="logoUrl" [alt]="prof.name + ' Logo'" class="univ-logo" />
+                      } @else {
+                        <div class="logo-fallback">
+                          <app-icon name="graduation-cap" [size]="36" />
+                        </div>
+                      }
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-logo-quick-edit"
+                      (click)="enterEditMode('logo')"
+                      title="Change University Logo"
+                    >
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                      </svg>
+                    </button>
+                  </div>
+
+                  <div class="identity-info">
+                    <div class="name-badge-row">
+                      <h2 class="univ-name">{{ prof.name }}</h2>
+                      <span class="code-badge">{{ prof.code }}</span>
+                      <span class="org-id-pill">ID: {{ prof.organizationId }}</span>
+                    </div>
+
+                    <div class="location-row">
+                      <span class="location-item">
+                        <app-icon name="globe" [size]="15" />
+                        <span>{{ prof.city }}, {{ prof.country }}</span>
+                      </span>
+
+                      @if (prof.worldRanking) {
+                        <span class="ranking-badge">
+                          <app-icon name="sparkles" [size]="14" />
+                          <span>World Rank #{{ prof.worldRanking }}</span>
+                        </span>
+                      }
+
+                      @if (prof.website) {
+                        <a
+                          [href]="prof.website"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="website-link"
+                        >
+                          <app-icon name="share" [size]="13" />
+                          <span>{{ prof.website }}</span>
+                        </a>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="identity-actions">
+                    <button
+                      type="button"
+                      class="btn-edit-profile"
+                      (click)="enterEditMode()"
+                      [disabled]="loading() || !profile()"
+                    >
+                      <app-icon name="pencil" [size]="16" />
+                      <span>Edit Profile</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="btn-logout"
+                      (click)="logout()"
+                      [disabled]="logoutLoading()"
+                      title="Sign out of university session"
+                    >
+                      @if (logoutLoading()) {
+                        <span class="spinner-small"></span>
+                        <span>Signing Out...</span>
+                      } @else {
+                        <app-icon name="close" [size]="15" />
+                        <span>Sign Out</span>
+                      }
+                    </button>
+                  </div>
+                </div>
+
+                @if (prof.description) {
+                  <div class="description-box">
+                    <span class="section-label">About University</span>
+                    <p class="description-text">{{ prof.description }}</p>
+                  </div>
+                }
+              </div>
+            </article>
+
+            <!-- Details Grid -->
+            <div class="profile-details-grid">
+              <!-- Contact Information Card -->
+              <section class="profile-card">
+                <div class="card-title-row">
+                  <app-icon name="authors" [size]="18" />
+                  <h3>Contact & Location</h3>
+                </div>
+
+                <dl class="meta-definition-list">
+                  <div class="meta-row">
+                    <dt>Contact Email</dt>
+                    <dd>
+                      <a [href]="'mailto:' + prof.contactEmail" class="text-link">
+                        {{ prof.contactEmail }}
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div class="meta-row">
+                    <dt>Contact Phone</dt>
+                    <dd>{{ prof.contactPhone || '—' }}</dd>
+                  </div>
+
+                  <div class="meta-row">
+                    <dt>Campus Address</dt>
+                    <dd>{{ prof.address || '—' }}</dd>
+                  </div>
+
+                  <div class="meta-row">
+                    <dt>Official Website</dt>
+                    <dd>
+                      @if (prof.website) {
+                        <a
+                          [href]="prof.website"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-link"
+                        >
+                          {{ prof.website }}
+                        </a>
+                      } @else {
+                        <span>—</span>
+                      }
+                    </dd>
+                  </div>
+                </dl>
+              </section>
+
+              <!-- Tuition & Accreditations Card -->
+              <section class="profile-card">
+                <div class="card-title-row">
+                  <app-icon name="bookmark" [size]="18" />
+                  <h3>Tuition & Accreditations</h3>
+                </div>
+
+                <div class="tuition-box">
+                  <span class="section-label">Annual Tuition Fee Estimate</span>
+                  <div class="tuition-range">
+                    @if (prof.tuitionFeeMinUsd !== null && prof.tuitionFeeMaxUsd !== null) {
+                      <strong>${{ prof.tuitionFeeMinUsd | number }} - ${{ prof.tuitionFeeMaxUsd | number }}</strong>
+                      <span class="currency-tag">USD / Year</span>
+                    } @else if (prof.tuitionFeeMinUsd !== null) {
+                      <strong>From ${{ prof.tuitionFeeMinUsd | number }}</strong>
+                      <span class="currency-tag">USD / Year</span>
+                    } @else {
+                      <span>Contact Admissions for fee details</span>
+                    }
+                  </div>
+                </div>
+
+                <div class="financial-sub-grid">
+                  <div class="financial-stat-box">
+                    <span class="section-label">Scholarship / Grant</span>
+                    <div class="financial-val">
+                      @if (prof.scholarshipAmount !== null && prof.scholarshipAmount !== undefined && prof.scholarshipAmount > 0) {
+                        <strong>${{ prof.scholarshipAmount | number }}</strong>
+                        <span class="currency-tag">USD / Year</span>
+                      } @else {
+                        <span class="muted-text">Not specified</span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="financial-stat-box">
+                    <span class="section-label">Other Fees</span>
+                    <div class="financial-val">
+                      @if (prof.otherFees !== null && prof.otherFees !== undefined && prof.otherFees > 0) {
+                        <strong>${{ prof.otherFees | number }}</strong>
+                        <span class="currency-tag">USD / Year</span>
+                      } @else {
+                        <span class="muted-text">Not provided</span>
+                      }
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accreditations-section">
+                  <span class="section-label">Recognized Accreditations</span>
+                  @if (prof.accreditations && prof.accreditations.length > 0) {
+                    <div class="accreditation-chips">
+                      @for (acc of prof.accreditations; track acc) {
+                        <span class="acc-chip">{{ acc }}</span>
+                      }
+                    </div>
+                  } @else {
+                    <p class="empty-field-text">No accreditations specified.</p>
+                  }
+                </div>
+              </section>
+            </div>
+          </div>
+        }
+
+        <!-- Profile Edit Mode (API #18) -->
+        @if (isEditMode()) {
+          <div class="profile-edit-layout">
+            <article class="profile-card edit-card">
+              <div class="edit-card-header">
+                <div class="edit-header-title-wrap">
+                  <div class="edit-icon-badge">
+                    <app-icon name="pencil" [size]="20" />
+                  </div>
+                  <div>
+                    <h2 class="edit-title">Edit Organization Details</h2>
+                    <p class="edit-subtitle">
+                      Update public institutional parameters. Changes will be visible to prospective students.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="btn-cancel-top"
+                  (click)="cancelEditMode()"
+                  [disabled]="updating()"
+                >
+                  Cancel
+                </button>
+              </div>
+
+              <!-- Read-only metadata note -->
+              <div class="read-only-banner">
+                <span class="ro-label">Organization ID:</span>
+                <strong>{{ prof.organizationId }}</strong>
+                <span class="ro-separator">•</span>
+                <span class="ro-label">University Code:</span>
+                <strong>{{ prof.code }}</strong>
+                <span class="ro-note">(System identifiers cannot be modified)</span>
+              </div>
+
+              <form (ngSubmit)="submitForm()" class="profile-form">
+                <!-- Institutional Imagery (Place 1: Logo, Place 2: Campus Photo) -->
+                <div class="imagery-edit-section">
+                  <div class="section-title-row">
+                    <div class="sec-icon-circle">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                        <polyline points="21 15 16 10 5 21"></polyline>
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 class="imagery-section-title">Institutional Imagery &amp; Photos</h3>
+                      <p class="imagery-section-desc">Manage both your university emblem (first place) and your campus building photo (second place).</p>
+                    </div>
+                  </div>
+
+                  <div class="imagery-dual-grid">
+                    <!-- Place 1: University Logo -->
+                    <div class="image-uploader-card" id="uploader-logo">
+                      <div class="card-head-row">
+                        <label class="uploader-label">
+                          <span class="step-num">1</span>
+                          <span>University Logo</span>
+                          <span class="badge-role">First Place • Emblem</span>
+                        </label>
+                        <span class="format-hint">Square • max 5MB</span>
+                      </div>
+
+                      <div class="uploader-body">
+                        <div class="logo-preview-box">
+                          @if (formLogo) {
+                            <img [src]="formLogo" alt="Logo Preview" class="logo-preview-img" />
+                          } @else {
+                            <div class="logo-preview-empty">
+                              <app-icon name="graduation-cap" [size]="28" />
+                              <span>No Logo</span>
+                            </div>
+                          }
+                        </div>
+
+                        <div class="uploader-controls">
+                          <input
+                            #logoFileInput
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                            class="sr-only-input"
+                            (change)="onLogoFileSelected($event)"
+                          />
+                          <div class="btn-action-row">
+                            <button
+                              type="button"
+                              class="btn-choose-file"
+                              (click)="logoFileInput.click()"
+                              [disabled]="updating()"
+                            >
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                              </svg>
+                              <span>{{ formLogo ? 'Replace Logo' : 'Upload Logo' }}</span>
+                            </button>
+
+                            @if (formLogo) {
+                              <button
+                                type="button"
+                                class="btn-clear-image"
+                                (click)="removeLogo()"
+                                [disabled]="updating()"
+                                title="Remove Logo"
+                              >
+                                <app-icon name="close" [size]="12" />
+                                <span>Remove</span>
+                              </button>
+                            }
+                          </div>
+
+                          <div class="url-fallback-row">
+                            <span class="url-lbl">Or image URL:</span>
+                            <input
+                              type="url"
+                              [(ngModel)]="formLogo"
+                              name="logoUrl"
+                              placeholder="https://.../logo.png"
+                              class="input-url-field"
+                              [disabled]="updating()"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Place 2: Campus / Cover Image ("the second place") -->
+                    <div class="image-uploader-card highlight-second" id="uploader-cover">
+                      <div class="card-head-row">
+                        <label class="uploader-label">
+                          <span class="step-num step-num-second">2</span>
+                          <span>Campus Cover Photo</span>
+                          <span class="badge-role badge-role-second">Second Place • Campus Photo</span>
+                        </label>
+                        <span class="format-hint">Landscape • 1200×400</span>
+                      </div>
+
+                      <div class="uploader-body uploader-body-cover">
+                        <div class="cover-preview-box">
+                          @if (formCoverImage) {
+                            <img [src]="formCoverImage" alt="Campus Cover Preview" class="cover-preview-img" />
+                            <div class="cover-active-tag">
+                              <app-icon name="check" [size]="12" [strokeWidth]="2.5" />
+                              <span>Campus Photo Active</span>
+                            </div>
+                          } @else {
+                            <div class="cover-preview-empty">
+                              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                                <path d="M9 22v-4h6v4"></path>
+                                <path d="M8 6h.01"></path>
+                                <path d="M16 6h.01"></path>
+                                <path d="M8 10h.01"></path>
+                                <path d="M16 10h.01"></path>
+                              </svg>
+                              <span>No campus photo set</span>
+                              <small>Upload an exterior campus or building photo</small>
+                            </div>
+                          }
+                        </div>
+
+                        <div class="uploader-controls">
+                          <input
+                            #coverFileInput
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            class="sr-only-input"
+                            (change)="onCoverFileSelected($event)"
+                          />
+                          <div class="btn-action-row">
+                            <button
+                              type="button"
+                              class="btn-choose-file btn-choose-file-second"
+                              (click)="coverFileInput.click()"
+                              [disabled]="updating()"
+                            >
+                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                              </svg>
+                              <span>{{ formCoverImage ? 'Replace Campus Photo' : 'Upload Campus Photo' }}</span>
+                            </button>
+
+                            @if (formCoverImage) {
+                              <button
+                                type="button"
+                                class="btn-clear-image"
+                                (click)="removeCoverImage()"
+                                [disabled]="updating()"
+                                title="Remove Campus Photo"
+                              >
+                                <app-icon name="close" [size]="12" />
+                                <span>Remove</span>
+                              </button>
+                            }
+                          </div>
+
+                          <div class="url-fallback-row">
+                            <span class="url-lbl">Or image URL:</span>
+                            <input
+                              type="url"
+                              [(ngModel)]="formCoverImage"
+                              name="coverImageUrl"
+                              placeholder="/images/universities/tsmu-campus.png"
+                              class="input-url-field"
+                              [disabled]="updating()"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="prof-name">University Name *</label>
+                    <input
+                      id="prof-name"
+                      type="text"
+                      name="name"
+                      [(ngModel)]="formName"
+                      required
+                      placeholder="e.g. Tbilisi State Medical University"
+                      [disabled]="updating()"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-country">Country *</label>
+                    <input
+                      id="prof-country"
+                      type="text"
+                      name="country"
+                      [(ngModel)]="formCountry"
+                      required
+                      placeholder="e.g. Georgia"
+                      [disabled]="updating()"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-city">City *</label>
+                    <input
+                      id="prof-city"
+                      type="text"
+                      name="city"
+                      [(ngModel)]="formCity"
+                      required
+                      placeholder="e.g. Tbilisi"
+                      [disabled]="updating()"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-email">Admissions Contact Email *</label>
+                    <input
+                      id="prof-email"
+                      type="email"
+                      name="contactEmail"
+                      [(ngModel)]="formContactEmail"
+                      required
+                      placeholder="admissions@university.edu"
+                      [disabled]="updating()"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-phone">Contact Phone</label>
+                    <input
+                      id="prof-phone"
+                      type="tel"
+                      name="contactPhone"
+                      [(ngModel)]="formContactPhone"
+                      placeholder="+995 32 254 2488"
+                      [disabled]="updating()"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-website">Official Website</label>
+                    <input
+                      id="prof-website"
+                      type="url"
+                      name="website"
+                      [(ngModel)]="formWebsite"
+                      placeholder="https://university.edu"
+                      [disabled]="updating()"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="prof-desc">About / Description *</label>
+                  <textarea
+                    id="prof-desc"
+                    name="description"
+                    [(ngModel)]="formDescription"
+                    required
+                    rows="4"
+                    placeholder="Enter overview of your institution, programs, and strengths..."
+                    [disabled]="updating()"
+                  ></textarea>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="prof-fee-min">Tuition Fee Minimum (USD/year)</label>
+                    <input
+                      id="prof-fee-min"
+                      type="number"
+                      name="tuitionMin"
+                      [(ngModel)]="formTuitionMin"
+                      min="0"
+                      placeholder="e.g. 6000"
+                      [disabled]="updating()"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-fee-max">Tuition Fee Maximum (USD/year)</label>
+                    <input
+                      id="prof-fee-max"
+                      type="number"
+                      name="tuitionMax"
+                      [(ngModel)]="formTuitionMax"
+                      min="0"
+                      placeholder="e.g. 8000"
+                      [disabled]="updating()"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-scholarship">Scholarship / Grant (USD/year)</label>
+                    <input
+                      id="prof-scholarship"
+                      type="number"
+                      name="scholarshipAmount"
+                      [(ngModel)]="formScholarshipAmount"
+                      min="0"
+                      placeholder="e.g. 1000"
+                      [disabled]="updating()"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="prof-other-fees">Other Fees (USD/year)</label>
+                    <input
+                      id="prof-other-fees"
+                      type="number"
+                      name="otherFees"
+                      [(ngModel)]="formOtherFees"
+                      min="0"
+                      placeholder="e.g. 1200 (Hostel, admin, etc.)"
+                      [disabled]="updating()"
+                    />
+                  </div>
+                </div>
+
+                <!-- Interactive Accreditations Manager -->
+                <div class="form-group full-width">
+                  <label>Recognized Accreditations</label>
+                  <div class="accreditations-builder">
+                    <div class="tag-input-row">
+                      <input
+                        type="text"
+                        [(ngModel)]="newAccreditationInput"
+                        name="newAccreditation"
+                        placeholder="e.g. WHO, WFME, NMC, FAIMER, ECFMG"
+                        (keydown.enter)="$event.preventDefault(); addAccreditation()"
+                        [disabled]="updating()"
+                      />
+                      <button
+                        type="button"
+                        class="btn-add-tag"
+                        (click)="addAccreditation()"
+                        [disabled]="updating() || !newAccreditationInput.trim()"
+                      >
+                        <app-icon name="plus" [size]="15" />
+                        <span>Add</span>
+                      </button>
+                    </div>
+
+                    @if (formAccreditations().length > 0) {
+                      <div class="tags-container">
+                        @for (tag of formAccreditations(); track tag; let i = $index) {
+                          <span class="builder-tag">
+                            <span>{{ tag }}</span>
+                            <button
+                              type="button"
+                              class="btn-remove-tag"
+                              (click)="removeAccreditation(i)"
+                              [disabled]="updating()"
+                              title="Remove accreditation"
+                            >
+                              <app-icon name="close" [size]="12" />
+                            </button>
+                          </span>
+                        }
+                      </div>
+                    }
+                  </div>
+                       <!-- Portal Security & Password Management Section -->
+                <div class="password-edit-section">
+                  <div class="section-title-row">
+                    <div class="sec-icon-circle password-icon-circle">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                    </div>
+                    <div class="title-with-actions">
+                      <div>
+                        <h3 class="password-section-title">Change Password &amp; Account Security</h3>
+                        <p class="password-section-desc">
+                          Update your institutional portal login password. Leave these fields blank if you do not wish to change your password.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Password Inline Alerts -->
+                  @if (passwordSuccessMessage()) {
+                    <div class="password-alert success" role="status">
+                      <app-icon name="check" [size]="16" />
+                      <p>{{ passwordSuccessMessage() }}</p>
+                    </div>
+                  }
+
+                  @if (passwordErrorMessage()) {
+                    <div class="password-alert error" role="alert">
+                      <app-icon name="close" [size]="16" />
+                      <p>{{ passwordErrorMessage() }}</p>
+                    </div>
+                  }
+
+                  <div class="password-fields-grid">
+                    <!-- Current Password -->
+                    <div class="form-group password-group">
+                      <label for="prof-curr-password">Current Password</label>
+                      <div class="password-input-wrap">
+                        <input
+                          id="prof-curr-password"
+                          [type]="showCurrentPassword() ? 'text' : 'password'"
+                          name="currentPassword"
+                          [(ngModel)]="formCurrentPassword"
+                          placeholder="Enter current password"
+                          [disabled]="updating() || changingPassword()"
+                          autocomplete="current-password"
+                        />
+                        <button
+                          type="button"
+                          class="btn-toggle-pwd"
+                          (click)="toggleShowCurrentPassword()"
+                          [attr.aria-label]="showCurrentPassword() ? 'Hide password' : 'Show password'"
+                          [title]="showCurrentPassword() ? 'Hide password' : 'Show password'"
+                        >
+                          @if (showCurrentPassword()) {
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                              <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                          } @else {
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                              <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                          }
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- New Password -->
+                    <div class="form-group password-group">
+                      <div class="label-with-hint">
+                        <label for="prof-new-password">New Password</label>
+                        <span class="field-hint">Min 8 characters</span>
+                      </div>
+                      <div class="password-input-wrap">
+                        <input
+                          id="prof-new-password"
+                          [type]="showNewPassword() ? 'text' : 'password'"
+                          name="newPassword"
+                          [(ngModel)]="formNewPassword"
+                          placeholder="At least 8 characters"
+                          [disabled]="updating() || changingPassword()"
+                          autocomplete="new-password"
+                        />
+                        <button
+                          type="button"
+                          class="btn-toggle-pwd"
+                          (click)="toggleShowNewPassword()"
+                          [attr.aria-label]="showNewPassword() ? 'Hide password' : 'Show password'"
+                          [title]="showNewPassword() ? 'Hide password' : 'Show password'"
+                        >
+                          @if (showNewPassword()) {
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                              <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                          } @else {
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                              <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                          }
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Confirm New Password -->
+                    <div class="form-group password-group">
+                      <label for="prof-confirm-password">Confirm New Password</label>
+                      <div class="password-input-wrap">
+                        <input
+                          id="prof-confirm-password"
+                          [type]="showConfirmPassword() ? 'text' : 'password'"
+                          name="confirmPassword"
+                          [(ngModel)]="formConfirmPassword"
+                          placeholder="Re-enter new password"
+                          [disabled]="updating() || changingPassword()"
+                          autocomplete="new-password"
+                        />
+                        <button
+                          type="button"
+                          class="btn-toggle-pwd"
+                          (click)="toggleShowConfirmPassword()"
+                          [attr.aria-label]="showConfirmPassword() ? 'Hide password' : 'Show password'"
+                          [title]="showConfirmPassword() ? 'Hide password' : 'Show password'"
+                        >
+                          @if (showConfirmPassword()) {
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                              <line x1="1" y1="1" x2="23" y2="23"></line>
+                            </svg>
+                          } @else {
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                              <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                          }
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Password Action Row with Note & Dedicated Button -->
+                  <div class="password-action-row">
+                    <div class="password-security-note">
+                      <app-icon name="check" [size]="14" />
+                      <span>Password changes take effect immediately across all active university portal sessions.</span>
+                    </div>
+
+                    @if (formCurrentPassword || formNewPassword || formConfirmPassword) {
+                      <button
+                        type="button"
+                        class="btn-update-pwd-action"
+                        (click)="updatePasswordOnly()"
+                        [disabled]="changingPassword() || updating() || !formCurrentPassword.trim() || !formNewPassword.trim() || !formConfirmPassword.trim()"
+                        title="Update institutional login password"
+                      >
+                        @if (changingPassword()) {
+                          <span class="spinner-small"></span>
+                          <span>Updating Password...</span>
+                        } @else {
+                          <app-icon name="check" [size]="14" />
+                          <span>Update Password</span>
+                        }
+                      </button>
+                    }
+                  </div>
+                </div>
+              </div>
+
+                <!-- Validation or API Error Alert -->
+                @if (formValidationErrorMessage() || error()) {
+                  <div class="modal-alert error" role="alert">
+                    <app-icon name="close" [size]="16" />
+                    <p>{{ formValidationErrorMessage() || error() }}</p>
+                  </div>
+                }
+
+                <!-- Actions -->
+                <div class="form-actions-bar">
+                  <button
+                    type="button"
+                    class="btn-cancel"
+                    (click)="cancelEditMode()"
+                    [disabled]="updating()"
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    type="submit"
+                    class="btn-save"
+                    [disabled]="updating() || !formName.trim() || !formCountry.trim() || !formCity.trim() || !formDescription.trim() || !formContactEmail.trim()"
+                  >
+                    @if (updating()) {
+                      <span class="spinner-small"></span>
+                      <span>Saving Changes...</span>
+                    } @else {
+                      <app-icon name="check" [size]="16" />
+                      <span>Save Profile</span>
+                    }
+                  </button>
+                </div>
+              </form>
+            </article>
+          </div>
+        }
+      }
+    </div>
+  </main>
+</div>

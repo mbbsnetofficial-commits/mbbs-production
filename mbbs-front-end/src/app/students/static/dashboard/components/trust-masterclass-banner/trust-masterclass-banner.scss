@@ -1,0 +1,970 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+$primary-lime: #e2fe54;
+$deep-green: #092B2A;
+$dark-charcoal: #111827;
+
+// ===========================================================================
+// 1. SECTION & CONTAINER (All Screen Tiers: 4K, Desktop, Laptop, Tablet, Mobile)
+// ===========================================================================
+.trust-masterclass-section {
+  position: relative;
+  width: 100%;
+  padding: clamp(24px, 3vw, 48px) 0 clamp(24px, 3vw, 44px) 0;
+  box-sizing: border-box;
+  background: transparent;
+  overflow: hidden;
+}
+
+.trust-masterclass-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.8vw, 48px);
+  box-sizing: border-box;
+
+  @media (max-width: 640px) {
+    padding: 0 14px;
+  }
+
+  @media (max-width: 360px) {
+    padding: 0 10px;
+  }
+}
+
+// ===========================================================================
+// 2. HERO BANNER CARD (#e2fe54 Lime Theme)
+// ===========================================================================
+.trust-masterclass-card {
+  position: relative;
+  width: 100%;
+  background: $primary-lime;
+  background: linear-gradient(135deg, #e2fe54 0%, #dbfa38 52%, #cbf223 100%);
+  border-radius: clamp(22px, 2.8vw, 36px);
+  padding: clamp(36px, 4vw, 56px) clamp(20px, 3.2vw, 48px) 0 clamp(20px, 3.2vw, 48px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+  border: 1.5px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 16px 44px -10px rgba(226, 254, 84, 0.45), 0 4px 18px rgba(9, 43, 42, 0.06);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  // Tablet Viewports (768px - 1024px)
+  @media (max-width: 1024px) {
+    padding: 38px 24px 0 24px;
+    border-radius: 26px;
+  }
+
+  // Mobile Viewports (<= 640px)
+  @media (max-width: 640px) {
+    border-radius: 20px;
+    padding: 28px 16px 0 16px;
+  }
+
+  // Small Phone Viewports (<= 380px)
+  @media (max-width: 380px) {
+    border-radius: 16px;
+    padding: 22px 12px 0 12px;
+  }
+}
+
+// ===========================================================================
+// 3. GEOMETRIC CORNER DECORATIONS
+// ===========================================================================
+.card-decor {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+
+  &.decor-top-left {
+    top: 0;
+    left: 0;
+
+    svg {
+      width: clamp(38px, 4.5vw, 68px);
+      height: clamp(38px, 4.5vw, 68px);
+      display: block;
+    }
+  }
+
+  &.decor-bottom-left {
+    bottom: 0;
+    left: 0;
+
+    svg {
+      width: clamp(34px, 4vw, 58px);
+      height: clamp(34px, 4vw, 58px);
+      display: block;
+    }
+  }
+
+  &.decor-right {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+
+    svg {
+      width: clamp(32px, 3.8vw, 60px);
+      height: clamp(52px, 6vw, 96px);
+      display: block;
+    }
+
+    // Hide right accent on small screens to give editorial text 100% breathing room
+    @media (max-width: 640px) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 360px) {
+    opacity: 0.5;
+  }
+}
+
+// ===========================================================================
+// 4. EDITORIAL CONTENT (Title & Action Button)
+// ===========================================================================
+.trust-masterclass-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trust-masterclass-title {
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  font-size: clamp(20px, 3.2vw, 40px);
+  font-weight: 900;
+  line-height: 1.18;
+  color: $deep-green;
+  letter-spacing: -0.025em;
+  margin: 0 0 clamp(14px, 1.8vw, 22px) 0;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+
+  // Tablet Optimization
+  @media (max-width: 1024px) {
+    font-size: clamp(22px, 2.9vw, 32px);
+    line-height: 1.22;
+  }
+
+  // Mobile Optimization
+  @media (max-width: 640px) {
+    font-size: clamp(19px, 5.2vw, 24px);
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+  }
+
+  // Small Phone (< 380px)
+  @media (max-width: 380px) {
+    font-size: 18px;
+    line-height: 1.25;
+  }
+}
+
+.btn-masterclass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $dark-charcoal;
+  color: #ffffff;
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 13px clamp(24px, 3vw, 36px);
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: clamp(14.5px, 1.4vw, 16px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(17, 24, 39, 0.28);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: #000000;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  }
+
+  &:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  // Mobile full touch target
+  @media (max-width: 640px) {
+    min-height: 46px;
+    padding: 12px 28px;
+    font-size: 14.5px;
+  }
+
+  @media (max-width: 380px) {
+    width: 100%;
+    max-width: 270px;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+}
+
+// ===========================================================================
+// 5. FACULTY VISUAL TEAM CUTOUT
+// ===========================================================================
+.trust-faculty-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 960px;
+  margin: clamp(16px, 2.6vw, 36px) auto 0 auto;
+  line-height: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.trust-faculty-img {
+  width: 100%;
+  height: auto;
+  max-height: clamp(230px, 26vw, 360px);
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 14px 28px rgba(9, 43, 42, 0.14));
+  display: block;
+
+  // Tablet Landscape & Portrait
+  @media (max-width: 1024px) {
+    max-height: clamp(190px, 22vw, 270px);
+  }
+
+  // Mobile
+  @media (max-width: 640px) {
+    max-height: clamp(150px, 36vw, 200px);
+  }
+
+  // Small Mobile
+  @media (max-width: 380px) {
+    max-height: 135px;
+  }
+}
+
+// ===========================================================================
+// 6. POP-UP MODAL (Responsive for Laptop, Tablet, Mobile)
+// ===========================================================================
+.expert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2.5vw, 24px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: modalFadeIn 0.22s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.expert-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 890px;
+  max-height: min(650px, 94vh);
+  background: #ffffff;
+  border-radius: clamp(18px, 2.4vw, 24px);
+  overflow: hidden;
+  box-shadow:
+    0 25px 60px -10px rgba(0, 0, 0, 0.4),
+    0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  animation: modalSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  margin: auto;
+
+  // Laptops / Desktops with short vertical height
+  @media (max-height: 700px) {
+    max-height: 92vh;
+  }
+
+  // Tablets Landscape (900px - 1024px)
+  @media (max-width: 1024px) and (min-width: 769px) {
+    max-width: 800px;
+    max-height: 90vh;
+  }
+
+  // Tablets Portrait & Mobiles (<= 768px)
+  @media (max-width: 768px) {
+    max-width: 520px;
+    max-height: 92vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 20px;
+  }
+
+  // Small Phones (<= 380px)
+  @media (max-width: 380px) {
+    border-radius: 16px;
+    max-height: 95vh;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Modal Close Button (×)
+.modal-close-btn {
+  position: absolute;
+  top: clamp(10px, 1.6vw, 14px);
+  right: clamp(10px, 1.6vw, 16px);
+  width: clamp(32px, 3.6vw, 36px);
+  height: clamp(32px, 3.6vw, 36px);
+  border-radius: 50%;
+  border: 0;
+  background: rgba(0, 0, 0, 0.06);
+  color: #4b5563;
+  font-size: clamp(22px, 2.4vw, 24px);
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 25;
+  transition: all 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.14);
+    color: #111827;
+    transform: rotate(90deg);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+// Grid: 2-column on Laptop/Tablet, 1-column on Mobile
+.modal-grid {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  min-height: 525px;
+  width: 100%;
+
+  // Tablet Landscape (860px - 1024px)
+  @media (max-width: 1024px) and (min-width: 769px) {
+    grid-template-columns: 40% 60%;
+    min-height: 480px;
+  }
+
+  // Tablet Portrait & Mobile (<= 768px)
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6A. LEFT BANNER COLUMN (Festive #e2fe54 Celebration)
+// ---------------------------------------------------------------------------
+.modal-banner-col {
+  position: relative;
+  background: #e2fe54;
+  background: linear-gradient(150deg, #e2fe54 0%, #daf93c 60%, #cbf523 100%);
+  padding: clamp(32px, 3.6vw, 44px) clamp(24px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #092B2A;
+  box-sizing: border-box;
+
+  // Tablet Landscape
+  @media (max-width: 1024px) and (min-width: 769px) {
+    padding: 30px 24px;
+  }
+
+  // Mobile: Converts to a compact festive header banner
+  @media (max-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    min-height: auto;
+    flex-shrink: 0;
+  }
+
+  // Small Phones (<= 380px)
+  @media (max-width: 380px) {
+    padding: 14px 16px;
+  }
+}
+
+// Falling Confetti Pieces
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  .confetti {
+    position: absolute;
+    width: 8px;
+    height: 14px;
+    opacity: 0.85;
+    transform: rotate(15deg);
+
+    &.c1 { top: 12%; left: 15%; background: #092B2A; transform: rotate(25deg); }
+    &.c2 { top: 22%; right: 18%; background: #ffffff; transform: rotate(-35deg); width: 6px; height: 10px; }
+    &.c3 { top: 38%; left: 12%; background: #ff5722; transform: rotate(45deg); }
+    &.c4 { top: 52%; right: 22%; background: #059669; transform: rotate(-15deg); }
+    &.c5 { top: 68%; left: 24%; background: #092B2A; transform: rotate(60deg); width: 7px; height: 12px; }
+    &.c6 { top: 15%; right: 35%; background: #0284c7; transform: rotate(10deg); }
+    &.c7 { top: 82%; left: 10%; background: #ffffff; transform: rotate(-50deg); }
+    &.c8 { top: 78%; right: 12%; background: #ff7849; transform: rotate(30deg); }
+  }
+
+  @media (max-width: 768px) {
+    .confetti {
+      width: 6px;
+      height: 10px;
+      opacity: 0.7;
+
+      &.c4, &.c5, &.c7 {
+        display: none; // Reduce visual noise in compact mobile banner
+      }
+    }
+  }
+}
+
+.modal-banner-title {
+  margin: 0;
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  font-size: clamp(24px, 2.9vw, 36px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #092B2A;
+  letter-spacing: -0.015em;
+  position: relative;
+  z-index: 2;
+  text-align: left;
+
+  // Tablet
+  @media (max-width: 1024px) and (min-width: 769px) {
+    font-size: 24px;
+    line-height: 1.18;
+  }
+
+  // Mobile: Horizontal banner layout
+  @media (max-width: 768px) {
+    font-size: clamp(17px, 4.4vw, 21px);
+    line-height: 1.22;
+    max-width: 65%;
+
+    br {
+      display: inline;
+      content: ' ';
+    }
+  }
+
+  @media (max-width: 380px) {
+    font-size: 15.5px;
+    max-width: 62%;
+  }
+}
+
+// 3D Graduation Cap Graphic
+.grad-cap-art {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+
+  .grad-cap-3d-img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 14px 28px rgba(9, 43, 42, 0.22));
+    margin-bottom: -16px;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    // Tablet
+    @media (max-width: 1024px) and (min-width: 769px) {
+      max-width: 200px;
+      max-height: 240px;
+      margin-bottom: -12px;
+    }
+  }
+
+  // Mobile: Positioned to the right of the headline
+  @media (max-width: 768px) {
+    margin-top: 0;
+    width: auto;
+    flex-shrink: 0;
+
+    .grad-cap-3d-img {
+      max-width: 105px;
+      max-height: 100px;
+      margin-bottom: 0;
+      filter: drop-shadow(0 6px 14px rgba(9, 43, 42, 0.18));
+    }
+  }
+
+  @media (max-width: 380px) {
+    .grad-cap-3d-img {
+      max-width: 80px;
+      max-height: 80px;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6B. RIGHT FORM COLUMN (Clean White Form & Hotline Reach)
+// ---------------------------------------------------------------------------
+.modal-form-col {
+  padding: clamp(28px, 3.4vw, 42px) clamp(24px, 3.2vw, 42px) clamp(22px, 2.8vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  text-align: left;
+  background: #ffffff;
+
+  // Tablet Landscape
+  @media (max-width: 1024px) and (min-width: 769px) {
+    padding: 28px 28px 24px;
+  }
+
+  // Mobile
+  @media (max-width: 768px) {
+    padding: 22px 20px 20px;
+    gap: 16px;
+  }
+
+  // Small Phone (< 380px)
+  @media (max-width: 380px) {
+    padding: 16px 14px 16px;
+    gap: 12px;
+  }
+}
+
+// Brand Logo
+.modal-brand-header {
+  margin-bottom: clamp(10px, 1.4vw, 16px);
+
+  .modal-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    .modal-brand-logo-img {
+      width: clamp(28px, 3vw, 32px);
+      height: clamp(28px, 3vw, 32px);
+      border-radius: 8px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand-text {
+      font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+      font-size: clamp(19px, 2vw, 21px);
+      font-weight: 800;
+      color: #092B2A;
+      letter-spacing: -0.01em;
+
+      .brand-dot {
+        color: #00A859;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    margin-bottom: 8px;
+  }
+}
+
+// Lead Headline
+.modal-lead-heading {
+  margin: 0 0 clamp(14px, 1.8vw, 24px) 0;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: clamp(16px, 1.6vw, 21px);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #1f2937;
+  text-align: left;
+
+  strong {
+    font-weight: 800;
+    color: #092B2A;
+  }
+
+  @media (max-width: 768px) {
+    font-size: clamp(15px, 4vw, 17.5px);
+    line-height: 1.36;
+    margin-bottom: 14px;
+  }
+
+  @media (max-width: 380px) {
+    font-size: 14.5px;
+    margin-bottom: 12px;
+  }
+}
+
+// Form Elements
+.callback-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.4vw, 14px);
+  margin-bottom: clamp(14px, 2vw, 24px);
+
+  @media (max-width: 768px) {
+    margin-bottom: 14px;
+  }
+}
+
+.phone-input-group {
+  display: flex;
+  align-items: center;
+  background: #f3f4f6;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 999px;
+  padding: 0;
+  min-height: 50px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: all 0.2s ease;
+
+  &:focus-within {
+    background: #ffffff;
+    border-color: #092B2A;
+    box-shadow: 0 0 0 3px rgba(226, 254, 84, 0.7);
+  }
+
+  &.has-error {
+    border-color: #ef4444;
+    background: #fff5f5;
+  }
+
+  .country-prefix-pill {
+    padding: 0 clamp(14px, 1.6vw, 18px);
+    font-family: var(--font-sans, 'Satoshi', sans-serif);
+    font-size: clamp(14.5px, 1.4vw, 16px);
+    font-weight: 700;
+    color: #374151;
+    border-right: 1.5px solid #e5e7eb;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 52%;
+  }
+
+  // Override global input styles to completely remove inner box / border / radius / background
+  .mobile-input-field,
+  input.mobile-input-field,
+  input[type='tel'] {
+    flex: 1;
+    width: 100%;
+    height: 100% !important;
+    min-height: 48px;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding: 0 clamp(12px, 1.5vw, 18px) !important;
+    font-family: var(--font-sans, 'Satoshi', sans-serif);
+    font-size: clamp(14.5px, 1.4vw, 16px);
+    font-weight: 500;
+    color: #111827;
+    margin: 0 !important;
+    min-width: 0;
+
+    &:focus,
+    &:active,
+    &:hover {
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    &::placeholder {
+      color: #9ca3af;
+      font-weight: 400;
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 380px) {
+    min-height: 44px;
+  }
+}
+
+.form-error-msg {
+  margin: -4px 0 0 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #dc2626;
+  text-align: left;
+}
+
+.callback-submit-btn {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 999px;
+  border: 0;
+  background: #18181b;
+  color: #ffffff;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: clamp(14.5px, 1.4vw, 16px);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover:not(:disabled) {
+    background: #092B2A;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(226, 254, 84, 0.4), 0 4px 12px rgba(9, 43, 42, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  @media (max-width: 380px) {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+
+// Confirmation / Success Card
+.callback-success-card {
+  padding: clamp(16px, 2vw, 20px);
+  border-radius: 16px;
+  background: #fbfded;
+  border: 1px solid #d8fa42;
+  text-align: center;
+  margin-bottom: clamp(14px, 2vw, 20px);
+
+  .success-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #092B2A;
+    color: #e2fe54;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 12px rgba(226, 254, 84, 0.35);
+  }
+
+  .success-title {
+    margin: 0 0 4px 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #092B2A;
+  }
+
+  .success-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: #374151;
+    line-height: 1.4;
+
+    strong {
+      color: #092B2A;
+    }
+  }
+
+  @media (max-width: 380px) {
+    padding: 12px;
+    .success-desc {
+      font-size: 12.5px;
+    }
+  }
+}
+
+// Secondary Contact: QR Code + Telephone Hotline
+.secondary-contact-wrap {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.8vw, 20px);
+  padding-top: clamp(12px, 1.6vw, 18px);
+  border-top: 1px solid #f3f4f6;
+  margin-bottom: clamp(10px, 1.4vw, 16px);
+
+  .scan-chat-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    flex-shrink: 0;
+
+    .chat-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #6b7280;
+      text-transform: uppercase;
+    }
+
+    .qr-code-link {
+      display: block;
+      width: clamp(68px, 7.5vw, 92px);
+      height: clamp(68px, 7.5vw, 92px);
+      padding: 5px;
+      background: #ffffff;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+
+      .qr-svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      &:hover {
+        transform: scale(1.04);
+        border-color: #092B2A;
+        box-shadow: 0 6px 18px rgba(226, 254, 84, 0.45);
+      }
+    }
+  }
+
+  .phone-reach-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding-left: clamp(12px, 1.8vw, 22px);
+    border-left: 1px solid #e5e7eb;
+    min-width: 0;
+
+    .reach-label {
+      font-size: clamp(12px, 1.3vw, 13.5px);
+      font-weight: 500;
+      color: #4b5563;
+      white-space: nowrap;
+    }
+
+    .reach-number {
+      font-size: clamp(15px, 1.7vw, 18.5px);
+      font-weight: 800;
+      color: #111827;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+
+      &:hover {
+        color: #092B2A;
+      }
+    }
+  }
+
+  // Small Phones: Ensure reach label and number fit without wrapping or overlapping
+  @media (max-width: 380px) {
+    gap: 10px;
+
+    .scan-chat-block .qr-code-link {
+      width: 60px;
+      height: 60px;
+      padding: 4px;
+      border-radius: 10px;
+    }
+
+    .phone-reach-block {
+      padding-left: 10px;
+      .reach-label {
+        font-size: 11px;
+      }
+      .reach-number {
+        font-size: 14.5px;
+      }
+    }
+  }
+}
+
+// Legal Copy
+.modal-legal-copy {
+  margin: 0;
+  font-size: clamp(11px, 1.1vw, 12px);
+  color: #9ca3af;
+  line-height: 1.4;
+
+  a {
+    color: #4b5563;
+    text-decoration: underline;
+
+    &:hover {
+      color: #111827;
+    }
+  }
+
+  @media (max-width: 380px) {
+    font-size: 10.5px;
+  }
+}

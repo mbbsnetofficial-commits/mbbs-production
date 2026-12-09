@@ -1,0 +1,42 @@
+{
+  "name": "mbbs-front-end-01",
+  "version": "0.0.0",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "ng": "ng",
+    "start": "node server.mjs",
+    "start:dev": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "verify:webhooks": "node scripts/verify-peopleindex-webhook.mjs",
+    "sync:dev": "node scripts/sync-dev-env.mjs"
+  },
+  "private": true,
+  "packageManager": "npm@11.13.0",
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "marked": "^18.0.11",
+    "potrace": "^2.1.8",
+    "rxjs": "~7.8.0",
+    "three": "^0.186.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.13",
+    "@angular/cli": "^21.2.13",
+    "@angular/compiler-cli": "^21.2.0",
+    "@types/three": "^0.185.4",
+    "jsdom": "^28.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  }
+}

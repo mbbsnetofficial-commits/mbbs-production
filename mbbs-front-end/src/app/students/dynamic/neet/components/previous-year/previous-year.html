@@ -1,0 +1,406 @@
+<main class="previous-year-page">
+  @if (view() === 'papers') {
+    <header class="page-header">
+      <div>
+        <a class="back-link" routerLink="/dynamic/neet">&larr; NEET dashboard</a>
+        <p class="eyebrow">Official examination practice</p>
+        <h1>Previous Year Tests</h1>
+        <p>Attempt mapped NEET papers in a focused, timed test environment.</p>
+      </div>
+      @if (papers().length > 0) {
+        <div class="paper-count">
+          <strong>{{ availablePaperCount() }}</strong>
+          <span>papers available</span>
+        </div>
+      }
+    </header>
+
+    @if (errorMessage()) {
+      <div class="alert" role="alert">
+        <span>{{ errorMessage() }}</span>
+        <button type="button" (click)="loadPapers()">Retry</button>
+      </div>
+    }
+
+    @if (isLoading()) {
+      <div class="paper-skeleton" role="status" aria-label="Loading previous year papers">
+        @for (item of [1, 2, 3]; track item) {
+          <span><i></i><i></i><i></i><i></i></span>
+        }
+      </div>
+    } @else if (papers().length === 0 && !errorMessage()) {
+      <div class="empty-state">
+        <span aria-hidden="true">&#128196;</span>
+        <h2>No papers available</h2>
+        <p>Previous year NEET papers will appear here when they are published.</p>
+      </div>
+    } @else {
+      <section class="paper-grid" aria-label="Previous year papers">
+        @for (paper of papers(); track (paper.test_id || paper.id)) {
+          <article
+            class="paper-card"
+            [class.unavailable]="!isPaperAvailable(paper)"
+          >
+            <div class="paper-card-top">
+              <span class="paper-icon" aria-hidden="true">&#128214;</span>
+              <span
+                class="availability"
+                [class.ready]="isPaperAvailable(paper)"
+              >
+                {{ isPaperAvailable(paper) ? 'Available' : 'Unavailable' }}
+              </span>
+            </div>
+            <p class="exam-type">{{ (paper.subject && paper.subject !== 'All' ? paper.subject : (paper.test_type || paper.exam_type || 'NEET')) | uppercase }}</p>
+            <h2>{{ paper.test_name || paper.name }}</h2>
+            @if (paper.description) {
+              <p class="paper-desc">{{ paper.description }}</p>
+            }
+            <div class="paper-meta">
+              <span><strong>{{ paper.total_questions || paper.question_count || 180 }}</strong> questions</span>
+              <span><strong>{{ paper.total_marks || 720 }}</strong> marks</span>
+              <span><strong>{{ paper.duration_minutes || 180 }}</strong> mins</span>
+            </div>
+            <button
+              type="button"
+              [disabled]="!isPaperAvailable(paper) || isLoading()"
+              (click)="selectPaper(paper)"
+            >
+              {{ isPaperAvailable(paper) ? 'View Test' : 'Unavailable' }}
+              @if (isPaperAvailable(paper)) {
+                <span aria-hidden="true">&rarr;</span>
+              }
+            </button>
+          </article>
+        }
+      </section>
+    }
+  }
+
+  @if (view() === 'configure' && selectedPaper(); as paper) {
+    <header class="compact-header">
+      <button type="button" class="back-button" (click)="backToPapers()">
+        &larr;
+      </button>
+      <div>
+        <p class="eyebrow">Configure test</p>
+        <h1>{{ paper.test_name || paper.name }}</h1>
+      </div>
+    </header>
+
+    <section class="configure-card">
+      <div class="paper-summary">
+        <div class="summary-icon" aria-hidden="true">&#128214;</div>
+        <div>
+          <p class="exam-type">{{ (paper.subject && paper.subject !== 'All' ? paper.subject : (paper.test_type || paper.exam_type || 'NEET')) | uppercase }}</p>
+          <h2>{{ paper.test_name || paper.name }}</h2>
+          <p>{{ paper.description || ((paper.total_questions || paper.question_count || 180) + ' questions are ready.') }}</p>
+        </div>
+      </div>
+
+      <div class="instruction-box">
+        <h3>Before you begin</h3>
+        <ul>
+          <li>The timer starts immediately after the test loads.</li>
+          <li>Marking scheme: +{{ paper.marking_scheme?.correct ?? 4 }} for correct, {{ paper.marking_scheme?.wrong ?? -1 }} for wrong, {{ paper.marking_scheme?.skipped ?? 0 }} for skipped.</li>
+          <li>You can navigate, clear answers and mark questions for review.</li>
+          <li>The test submits automatically when the selected time ends.</li>
+        </ul>
+      </div>
+
+      <label class="duration-field" for="paper-duration">
+        <span>Test duration</span>
+        <div>
+          <input
+            id="paper-duration"
+            type="number"
+            min="1"
+            max="300"
+            [value]="duration()"
+            (input)="updateDuration($event)"
+          />
+          <span>minutes</span>
+        </div>
+        <small>Recommended: {{ paper.duration_minutes || paper.total_questions || paper.question_count || 180 }} minutes</small>
+      </label>
+
+      @if (errorMessage()) {
+        <div class="alert" role="alert">{{ errorMessage() }}</div>
+      }
+
+      <button
+        type="button"
+        class="start-button"
+        [disabled]="isStarting()"
+        (click)="startTest()"
+      >
+        {{ isStarting() ? 'Preparing Test...' : 'Start Test' }}
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </section>
+  }
+
+  @if (view() === 'test' && activeSession(); as session) {
+    <header class="test-header">
+      <div>
+        <p class="eyebrow">Previous year test</p>
+        <h1>{{ session.paper.name }}</h1>
+      </div>
+      <div class="test-progress">
+        @if (autosaveStatus() === 'saving') {
+          <span class="autosave-badge saving">&#8635; Saving...</span>
+        } @else if (autosaveStatus() === 'saved') {
+          <span class="autosave-badge saved">&#10003; Saved</span>
+        } @else if (autosaveStatus() === 'error') {
+          <span class="autosave-badge error" [title]="autosaveError() || 'Unable to save answer'">&#9888; Not saved</span>
+        }
+        <span>{{ answeredCount() }} / {{ session.totalQuestions }} answered</span>
+        <strong class="timer" [class.urgent]="remainingSeconds() <= 300">
+          <span aria-hidden="true">&#9201;</span>
+          {{ formattedTime() }}
+        </strong>
+      </div>
+    </header>
+
+    @if (errorMessage()) {
+      <div class="alert submit-alert" role="alert">
+        <span>{{ errorMessage() }}</span>
+        @if (remainingSeconds() === 0) {
+          <button type="button" (click)="retrySubmission()">Retry submit</button>
+        }
+      </div>
+    }
+
+    <div class="test-layout">
+      <section class="question-card">
+        @if (currentQuestion(); as question) {
+          <div class="question-heading">
+            <div>
+              <span>Question {{ currentQuestionIndex() + 1 }}</span>
+              <small>of {{ session.totalQuestions }}</small>
+            </div>
+            <button
+              type="button"
+              class="mark-button"
+              [class.active]="currentQuestionState()?.markedForReview"
+              (click)="toggleMarkForReview()"
+            >
+              &#9873;
+              {{ currentQuestionState()?.markedForReview ? 'Marked' : 'Mark for review' }}
+            </button>
+          </div>
+
+          <p class="question-text">{{ question.question }}</p>
+
+          <div class="options" role="radiogroup" aria-label="Answer options">
+            @for (option of optionKeys; track option) {
+              <button
+                type="button"
+                role="radio"
+                [attr.aria-checked]="currentQuestionState()?.selectedOption === option"
+                [class.selected]="currentQuestionState()?.selectedOption === option"
+                (click)="selectOption(option)"
+              >
+                <span class="option-letter">{{ option }}</span>
+                <span>{{ optionText(question, option) }}</span>
+              </button>
+            }
+          </div>
+
+          <div class="question-actions">
+            <button
+              type="button"
+              class="secondary-button"
+              [disabled]="currentQuestionIndex() === 0"
+              (click)="previousQuestion()"
+            >
+              &larr; Previous
+            </button>
+            <button
+              type="button"
+              class="clear-button"
+              [disabled]="!currentQuestionState()?.selectedOption"
+              (click)="clearResponse()"
+            >
+              Clear response
+            </button>
+            @if (currentQuestionIndex() < session.questions.length - 1) {
+              <button type="button" class="next-button" (click)="nextQuestion()">
+                Save &amp; Next &rarr;
+              </button>
+            } @else {
+              <button
+                type="button"
+                class="submit-button"
+                [disabled]="isSubmitting()"
+                (click)="requestSubmit()"
+              >
+                {{ isSubmitting() ? 'Submitting...' : 'Submit Test' }}
+              </button>
+            }
+          </div>
+        }
+      </section>
+
+      <aside class="question-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Question Palette</h2>
+            <p>Jump to any question</p>
+          </div>
+          <strong>{{ markedCount() }} marked</strong>
+        </div>
+
+        <div class="legend">
+          <span><i class="answered-dot"></i>Answered</span>
+          <span><i class="marked-dot"></i>Marked</span>
+          <span><i class="visited-dot"></i>Visited</span>
+        </div>
+
+        <div class="question-palette">
+          @for (question of session.questions; track question.id; let index = $index) {
+            <button
+              type="button"
+              [class.current]="index === currentQuestionIndex()"
+              [class.answered]="questionStatusClass(index) === 'answered'"
+              [class.marked]="questionStatusClass(index) === 'marked'"
+              [class.visited]="questionStatusClass(index) === 'visited'"
+              (click)="goToQuestion(index)"
+              [attr.aria-label]="'Go to question ' + (index + 1)"
+            >
+              {{ index + 1 }}
+            </button>
+          }
+        </div>
+
+        <button
+          type="button"
+          class="panel-submit"
+          [disabled]="isSubmitting()"
+          (click)="requestSubmit()"
+        >
+          {{ isSubmitting() ? 'Submitting...' : 'Submit Test' }}
+        </button>
+      </aside>
+    </div>
+  }
+
+  @if (view() === 'result' && result(); as testResult) {
+    <header class="result-header">
+      <div>
+        <p class="eyebrow">Test completed</p>
+        <h1>{{ activeSession()?.paper?.name }} Result</h1>
+        <p>Your result is ready. Review your performance below.</p>
+      </div>
+      <div class="result-actions">
+        <button type="button" class="another-button" (click)="backToLearningReport()">
+          Back to Learning Report
+        </button>
+      </div>
+    </header>
+
+    <section class="result-summary">
+      <article class="score-card">
+        <span>Score</span>
+        <strong>{{ testResult.score }}</strong>
+      </article>
+      <article>
+        <span>Accuracy</span>
+        <strong>{{ testResult.accuracy }}%</strong>
+      </article>
+      <article class="correct-stat">
+        <span>Correct</span>
+        <strong>{{ testResult.correct }}</strong>
+      </article>
+      <article class="wrong-stat">
+        <span>Wrong</span>
+        <strong>{{ testResult.wrong }}</strong>
+      </article>
+      <article class="skipped-stat">
+        <span>Skipped</span>
+        <strong>{{ testResult.skipped }}</strong>
+      </article>
+    </section>
+
+    <section class="review-section">
+      <div class="review-heading">
+        <div>
+          <p class="eyebrow">Answer analysis</p>
+          <h2>Review attempted questions</h2>
+          <p>The submit API returns answer details for attempted questions.</p>
+        </div>
+        <div class="result-filters" aria-label="Filter reviewed answers">
+          <button
+            type="button"
+            [class.active]="resultFilter() === 'all'"
+            (click)="setResultFilter('all')"
+          >
+            All ({{ reviewedQuestions().length }})
+          </button>
+          <button
+            type="button"
+            [class.active]="resultFilter() === 'correct'"
+            (click)="setResultFilter('correct')"
+          >
+            Correct ({{ testResult.correct }})
+          </button>
+          <button
+            type="button"
+            [class.active]="resultFilter() === 'wrong'"
+            (click)="setResultFilter('wrong')"
+          >
+            Wrong ({{ testResult.wrong }})
+          </button>
+        </div>
+      </div>
+
+      @if (filteredReview().length === 0) {
+        <div class="empty-review">No answers match this filter.</div>
+      } @else {
+        <div class="review-list">
+          @for (review of filteredReview(); track review.question.id; let index = $index) {
+            <article class="review-card">
+              <div class="review-card-header">
+                <strong>Question {{ index + 1 }}</strong>
+                <div>
+                  <span
+                    class="review-status"
+                    [class.correct]="review.result.isCorrect"
+                    [class.wrong]="!review.result.isCorrect"
+                  >
+                    {{ review.result.isCorrect ? 'Correct' : 'Wrong' }}
+                  </span>
+                  <small>{{ formatSeconds(review.timeSpent) }}</small>
+                </div>
+              </div>
+
+              <p class="review-question">{{ review.question.question }}</p>
+              <div class="review-options">
+                @for (option of optionKeys; track option) {
+                  <div [ngClass]="reviewOptionClass(review, option)">
+                    <span class="option-letter">{{ option }}</span>
+                    <span>{{ optionText(review.question, option) }}</span>
+                    @if (option === review.result.correct_answer) {
+                      <small>Correct answer</small>
+                    } @else if (option === review.result.selected) {
+                      <small>Your answer</small>
+                    }
+                  </div>
+                }
+              </div>
+
+              @if (review.question.explanation_image) {
+                <details class="explanation-image">
+                  <summary>View explanation image</summary>
+                  <img
+                    [src]="imageSource(review.question.explanation_image)"
+                    alt="Explanation for this question"
+                  />
+                </details>
+              }
+            </article>
+          }
+        </div>
+      }
+    </section>
+  }
+</main>

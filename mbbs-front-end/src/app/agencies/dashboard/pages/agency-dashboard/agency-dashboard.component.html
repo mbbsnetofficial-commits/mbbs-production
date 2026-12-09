@@ -1,0 +1,329 @@
+<div class="dashboard-page">
+  <!-- Welcome Banner -->
+  <div class="dashboard-header">
+    <div class="header-left">
+      <h1 class="page-title">Welcome back, {{ currentUser()?.full_name }}</h1>
+      <p class="page-subtitle">
+        {{ currentAgency()?.brand_name || 'Agency Portal' }} • Real-time overview of student leads, active dossiers, and university admissions.
+      </p>
+    </div>
+    <div class="header-actions">
+      @if (isOwnerOrAdmin()) {
+        <button type="button" class="btn btn-secondary" (click)="openInviteModal()">
+          <app-icon name="plus" [size]="16"></app-icon>
+          <span>Invite Team Member</span>
+        </button>
+      }
+      <a routerLink="/agencies/leads/create" class="btn btn-primary">
+        <app-icon name="authors" [size]="16"></app-icon>
+        <span>Register New Lead</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Verification Notice Banner if not verified -->
+  @if (summary()?.verification_status !== 'verified') {
+    <div class="kyc-notice-card" [class.under-review]="summary()?.verification_status === 'under_review'">
+      <div class="notice-icon">
+        <app-icon [name]="summary()?.verification_status === 'under_review' ? 'clock' : 'flame'" [size]="24"></app-icon>
+      </div>
+      <div class="notice-body">
+        <h4>
+          {{ summary()?.verification_status === 'under_review' ? 'KYC Documents Under Review' : 'KYC Verification Required' }}
+        </h4>
+        <p>
+          {{ summary()?.verification_status === 'under_review'
+            ? 'Our admissions operations team is reviewing your uploaded business documents. Verification takes 24-48 business hours.'
+            : 'To unlock bilateral university collaborations and student dossier submissions, please upload your agency license or incorporation certificates.' }}
+        </p>
+      </div>
+      <div class="notice-action">
+        <a routerLink="/agencies/workspace" class="btn btn-outline-notice">
+          {{ summary()?.verification_status === 'under_review' ? 'View Submitted Documents' : 'Upload Documents' }}
+        </a>
+      </div>
+    </div>
+  }
+
+  <!-- KPI Cards Grid -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon icon-blue">
+        <app-icon name="authors" [size]="24"></app-icon>
+      </div>
+      <div class="kpi-content">
+        <span class="kpi-label">Total Student Leads</span>
+        <span class="kpi-value">{{ totalLeadsCount() }}</span>
+      </div>
+      <div class="kpi-footer">
+        <a routerLink="/agencies/leads" class="kpi-link">View all leads →</a>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-icon icon-indigo">
+        <app-icon name="graduation-cap" [size]="24"></app-icon>
+      </div>
+      <div class="kpi-content">
+        <span class="kpi-label">Active Applications</span>
+        <span class="kpi-value">{{ activeAppsCount() }}</span>
+      </div>
+      <div class="kpi-footer">
+        <a routerLink="/agencies/applications" class="kpi-link">Track dossiers →</a>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-icon icon-emerald">
+        <app-icon name="sparkles" [size]="24"></app-icon>
+      </div>
+      <div class="kpi-content">
+        <span class="kpi-label">Issued Offers</span>
+        <span class="kpi-value">{{ issuedOffersCount() }}</span>
+      </div>
+      <div class="kpi-footer">
+        <a routerLink="/agencies/offers" class="kpi-link">Review conditions →</a>
+      </div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-icon icon-purple">
+        <app-icon name="check" [size]="24"></app-icon>
+      </div>
+      <div class="kpi-content">
+        <span class="kpi-label">Confirmed Admissions</span>
+        <span class="kpi-value">{{ confirmedAdmissionsCount() }}</span>
+      </div>
+      <div class="kpi-footer">
+        <span class="kpi-subtext">Deposits confirmed</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Split Grid -->
+  <div class="dashboard-split-grid">
+    <!-- Recent Student Leads Panel -->
+    <div class="card panel-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h3 class="card-title">Recent Student Leads</h3>
+          <span class="card-badge">{{ recentLeads().length }} recent</span>
+        </div>
+        <a routerLink="/agencies/leads" class="card-action-link">View All Leads</a>
+      </div>
+
+      <div class="card-body">
+        @if (isLoading()) {
+          <div class="skeleton-container">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        } @else if (recentLeads().length === 0) {
+          <div class="empty-state">
+            <app-icon name="authors" [size]="36" class="empty-icon"></app-icon>
+            <p>No student leads registered yet.</p>
+            <a routerLink="/agencies/leads/create" class="btn btn-sm btn-primary">Register First Lead</a>
+          </div>
+        } @else {
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>NEET Status</th>
+                  <th>Target Countries</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (lead of recentLeads(); track lead.lead_id) {
+                  <tr>
+                    <td>
+                      <div class="student-name-cell">
+                        <strong>{{ lead.first_name }} {{ lead.last_name }}</strong>
+                        <span>{{ lead.email }}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <span
+                        class="neet-pill"
+                        [class.neet-qualified]="lead.academic_profile.neet_status === 'QUALIFIED'"
+                        [class.neet-appearing]="lead.academic_profile.neet_status === 'APPEARING'"
+                      >
+                        {{ lead.academic_profile.neet_status || 'NOT_QUALIFIED' }}
+                        @if (lead.academic_profile.neet_score) {
+                          ({{ lead.academic_profile.neet_score }})
+                        }
+                      </span>
+                    </td>
+                    <td>
+                      <div class="country-tags">
+                        @for (c of lead.target_preferences.preferred_countries.slice(0, 2); track c) {
+                          <span class="country-tag">{{ c }}</span>
+                        }
+                        @if (lead.target_preferences.preferred_countries.length > 2) {
+                          <span class="country-tag-more">+{{ lead.target_preferences.preferred_countries.length - 2 }}</span>
+                        }
+                      </div>
+                    </td>
+                    <td>
+                      <span class="badge" [ngClass]="getStatusClass(lead.lead_status)">
+                        {{ formatStatus(lead.lead_status) }}
+                      </span>
+                    </td>
+                    <td>
+                      <a [routerLink]="['/agencies/leads', lead.lead_id]" class="table-action-link">
+                        Dossier →
+                      </a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Active Applications Pipeline Panel -->
+    <div class="card panel-card">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h3 class="card-title">Active Applications</h3>
+          <span class="card-badge">{{ recentApplications().length }} recent</span>
+        </div>
+        <a routerLink="/agencies/applications" class="card-action-link">View All Applications</a>
+      </div>
+
+      <div class="card-body">
+        @if (isLoading()) {
+          <div class="skeleton-container">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        } @else if (recentApplications().length === 0) {
+          <div class="empty-state">
+            <app-icon name="graduation-cap" [size]="36" class="empty-icon"></app-icon>
+            <p>No university applications in progress.</p>
+            <a routerLink="/agencies/applications/create" class="btn btn-sm btn-primary">Create Application</a>
+          </div>
+        } @else {
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Application ID</th>
+                  <th>University</th>
+                  <th>Intake</th>
+                  <th>Stage</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (app of recentApplications(); track app.application_id) {
+                  <tr>
+                    <td>
+                      <span class="mono-id">{{ app.application_id }}</span>
+                    </td>
+                    <td>
+                      <div class="uni-cell">
+                        <strong>{{ app.university_name }}</strong>
+                        <span>{{ app.course_name }}</span>
+                      </div>
+                    </td>
+                    <td>{{ app.intake }}</td>
+                    <td>
+                      <span class="badge" [ngClass]="getStatusClass(app.status)">
+                        {{ formatStatus(app.status) }}
+                      </span>
+                    </td>
+                    <td>
+                      <a [routerLink]="['/agencies/applications', app.application_id]" class="table-action-link">
+                        Inspect →
+                      </a>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Invite Team Member Modal -->
+@if (inviteModalOpen()) {
+  <div class="modal-backdrop" (click)="closeInviteModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Invite Team Member</h3>
+        <button class="modal-close-btn" type="button" (click)="closeInviteModal()">
+          <app-icon name="close" [size]="18"></app-icon>
+        </button>
+      </div>
+
+      @if (inviteSuccessMessage()) {
+        <div class="modal-alert alert-success">
+          <app-icon name="check" [size]="18"></app-icon>
+          <span>{{ inviteSuccessMessage() }}</span>
+        </div>
+      }
+
+      @if (inviteErrorMessage()) {
+        <div class="modal-alert alert-danger">
+          <app-icon name="close" [size]="18"></app-icon>
+          <span>{{ inviteErrorMessage() }}</span>
+        </div>
+      }
+
+      @if (!inviteSuccessMessage()) {
+        <form [formGroup]="inviteForm" (ngSubmit)="submitInvite()" class="modal-form">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" formControlName="full_name" class="form-control" placeholder="Jane Doe" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Work Email</label>
+            <input type="email" formControlName="email" class="form-control" placeholder="jane@agency.com" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <select formControlName="role" class="form-control">
+              <option value="AGENCY_COUNSELOR">Counsellor (Lead & Dossier Access)</option>
+              <option value="AGENCY_ADMIN">Admin (Full Team & Workspace Control)</option>
+              <option value="AGENCY_PROCESSOR">Processor (Checklist Document Review)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Designation</label>
+            <input type="text" formControlName="designation" class="form-control" placeholder="Senior Medical Counsellor" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Phone Number (Optional)</label>
+            <input type="text" formControlName="phone" class="form-control" placeholder="+91 98765 43210" />
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" (click)="closeInviteModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="inviteForm.invalid || inviteSubmitting()">
+              {{ inviteSubmitting() ? 'Sending Invitation...' : 'Send Invitation' }}
+            </button>
+          </div>
+        </form>
+      } @else {
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" (click)="closeInviteModal()">Done</button>
+        </div>
+      }
+    </div>
+  </div>
+}

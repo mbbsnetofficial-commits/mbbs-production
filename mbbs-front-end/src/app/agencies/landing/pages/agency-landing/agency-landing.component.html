@@ -1,0 +1,488 @@
+<div class="b2b-landing-page">
+  <!-- Top Global B2B Navigation -->
+  <header class="b2b-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a routerLink="/agencies" class="brand-link">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">MBBS.NET</span>
+            <span class="brand-badge">AGENCY NETWORK</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="desktop-nav">
+        <a href="javascript:void(0)" (click)="scrollToSection('features')">Platform Features</a>
+        <a href="javascript:void(0)" (click)="scrollToSection('destinations')">Medical Destinations</a>
+        <a href="javascript:void(0)" (click)="scrollToSection('how-it-works')">How It Works</a>
+        <a href="javascript:void(0)" (click)="scrollToSection('collaborations')">Commission Split</a>
+        <a routerLink="/students" class="b2c-portal-link">Student Portal ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        @if (tokenService.isAuthenticated()) {
+          <a routerLink="/agencies/dashboard" class="btn btn-primary btn-sm">
+            <span>Go to Agency Dashboard</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </a>
+        } @else {
+          <a routerLink="/agencies/auth/login" class="btn btn-ghost btn-sm">Sign In</a>
+          <button (click)="scrollToSection('register')" class="btn btn-primary btn-sm">
+            <span>Become a Partner</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="pill-badge">
+          <span class="pulse-dot"></span>
+          <span>B2B Medical Admissions Operating System</span>
+        </div>
+
+        <h1 class="hero-title">
+          Empowering Education Agencies to Scale <span class="highlight-text">MBBS Admissions Globally</span>
+        </h1>
+
+        <p class="hero-description">
+          The unified platform connecting student recruitment agencies directly with accredited medical universities across 15+ countries. Package verified student dossiers, track conditional offers in real-time, and collaborate with overseas desks with bilateral commission tracking.
+        </p>
+
+        <div class="hero-cta-group">
+          @if (tokenService.isAuthenticated()) {
+            <a routerLink="/agencies/dashboard" class="btn btn-primary btn-lg">
+              <span>Open Agency Dashboard</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          } @else {
+            <a routerLink="/agencies/auth/login" class="btn btn-primary btn-lg">
+              <span>Sign In to Agency Portal</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <button (click)="scrollToSection('register')" class="btn btn-secondary btn-lg">
+              <span>Request Agency Onboarding</span>
+            </button>
+          }
+        </div>
+
+        <div class="hero-badges">
+          <div class="badge-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>NMC & WHO Accredited Programs</span>
+          </div>
+          <div class="badge-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>NEET 2025 Verification Engine</span>
+          </div>
+          <div class="badge-item">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span>Bilateral Revenue Splits</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Stats Card -->
+      <div class="hero-visual">
+        <div class="metrics-grid-card">
+          <div class="card-glow-edge"></div>
+          <div class="metrics-header">
+            <div class="portal-indicator">
+              <span class="status-circle active"></span>
+              <span>Live Partner Metrics</span>
+            </div>
+            <span class="verified-tag">Accredited Network</span>
+          </div>
+
+          <div class="kpi-quad">
+            <div class="kpi-box">
+              <div class="kpi-num">150+</div>
+              <div class="kpi-label">Recognized Medical Universities</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">15+</div>
+              <div class="kpi-label">International Destinations</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">24-48h</div>
+              <div class="kpi-label">Average Offer Turnaround</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">100%</div>
+              <div class="kpi-label">Transparent Fee & Payout Tracking</div>
+            </div>
+          </div>
+
+          <div class="recent-offer-ticker">
+            <div class="ticker-label">LATEST ADMISSION ISSUED</div>
+            <div class="ticker-body">
+              <div class="ticker-avatar">🇬🇪</div>
+              <div class="ticker-meta">
+                <strong>Tbilisi State Medical University</strong>
+                <span>MD General Medicine • Fall 2025 Intake</span>
+              </div>
+              <span class="ticker-status">Offer Confirmed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Features Section -->
+  <section id="features" class="section features-section">
+    <div class="container">
+      <div class="section-heading text-center">
+        <div class="sub-label">DESIGNED FOR RECRUITMENT AGENCIES</div>
+        <h2 class="section-title">The Complete Medical Admissions Infrastructure</h2>
+        <p class="section-subtitle">
+          Say goodbye to lost WhatsApp attachments, missed offer deadlines, and opaque commission splits. MBBS.NET delivers enterprise-grade tooling built specifically for education consultants.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-purple">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <h3>Intelligent Dossier Verification</h3>
+          <p>
+            Audit student 10th marks, 12th PCB percentages, and NEET qualification status before university transmission. Ensure 100% first-time document compliance.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-blue">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3>Counsellor Caseload Control</h3>
+          <p>
+            Allocate incoming leads across your counselling team, monitor follow-up session notes chronologically, and prevent lead leakage with full role-based access.
+          </p>
+        </div>
+
+        <div class="feature-card" id="collaborations">
+          <div class="feature-icon-wrap icon-emerald">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="m4.93 4.93 4.24 4.24"></path>
+              <path d="m14.83 9.17 4.24-4.24"></path>
+              <path d="m14.83 14.83 4.24 4.24"></path>
+              <path d="m9.17 14.83-4.24 4.24"></path>
+              <circle cx="12" cy="12" r="4"></circle>
+            </svg>
+          </div>
+          <h3>Bilateral Cross-Agency Splits</h3>
+          <p>
+            Have student leads in India but no destination desk in Russia or Georgia? Collaborate with overseas verified processing partners with automated split escrow agreements.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-amber">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M7 15h0M2 9.5h20"></path>
+            </svg>
+          </div>
+          <h3>Real-time Offer Lifecycle</h3>
+          <p>
+            Receive official university admission letters, track condition fulfillment countdowns, and upload signed acceptance proof with zero manual email back-and-forth.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-cyan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <h3>Deposit & Tuition Verification</h3>
+          <p>
+            Keep transparent audit logs of university application fees, swift bank transfers, and student tuition deposit receipts to trigger fast visa processing.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-wrap icon-rose">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <h3>Corporate KYC & Compliance</h3>
+          <p>
+            Store corporate incorporation certificates, GST/tax licenses, and director credentials for instant verification and privileged partnership tiering.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Top Medical Destinations Section -->
+  <section id="destinations" class="section destinations-section">
+    <div class="container">
+      <div class="section-heading text-center">
+        <div class="sub-label">GLOBAL REACH</div>
+        <h2 class="section-title">Top Medical Destinations in Our Partner Network</h2>
+        <p class="section-subtitle">
+          Direct partnership contracts and vetted admissions desks across leading medical education hubs worldwide.
+        </p>
+      </div>
+
+      <div class="destinations-grid">
+        @for (dest of destinations; track dest.country) {
+          <div class="dest-card">
+            <div class="dest-flag">{{ dest.flag }}</div>
+            <div class="dest-country">{{ dest.country }}</div>
+            <div class="dest-unis">{{ dest.universitiesCount }}</div>
+            <div class="dest-meta-row">
+              <span class="meta-label">Est. Tuition:</span>
+              <span class="meta-value">{{ dest.tuitionRange }}</span>
+            </div>
+            <div class="dest-meta-row">
+              <span class="meta-label">Course:</span>
+              <span class="meta-value">{{ dest.duration }}</span>
+            </div>
+            <ul class="dest-highlights">
+              @for (h of dest.highlights; track h) {
+                <li>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>{{ h }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section id="how-it-works" class="section how-section">
+    <div class="container">
+      <div class="section-heading text-center">
+        <div class="sub-label">STREAMLINED WORKFLOW</div>
+        <h2 class="section-title">How Your Agency Operates on MBBS.NET</h2>
+        <p class="section-subtitle">
+          From student lead registration to final visa stamping and commission disbursement in 4 simple stages.
+        </p>
+      </div>
+
+      <div class="steps-flow">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <h4>Register & Complete KYC</h4>
+          <p>Sign up, submit your agency business license, and receive verified partner status within 24 hours.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <h4>Intake & Verify Student Leads</h4>
+          <p>Record student marks, NEET qualification, and passport info. Pre-audit eligibility against university standards.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <h4>1-Click University Dossier</h4>
+          <p>Select target university and submit documents directly to admissions desks or cross-agency collaboration partners.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">04</div>
+          <h4>Offers, Deposits & Payout</h4>
+          <p>Receive official admission letters, confirm tuition deposits, and track transparent commission payouts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agency Registration / Inquiry Form -->
+  <section id="register" class="section inquiry-section">
+    <div class="container">
+      <div class="inquiry-card">
+        <div class="inquiry-header text-center">
+          <div class="sub-label">BECOME A VERIFIED PARTNER</div>
+          <h2 class="section-title">Join the MBBS.NET Agency Network</h2>
+          <p class="section-subtitle">
+            Scale your medical recruitment business with guaranteed university direct contracts and automated operational tools.
+          </p>
+        </div>
+
+        @if (inquiryFormSuccess) {
+          <div class="alert-success-banner">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div class="success-text">
+              <h3>Partnership Inquiry Received!</h3>
+              <p>Our agency onboarding director will reach out within 4 business hours to complete your verification and portal setup.</p>
+              <a routerLink="/agencies/auth/login" class="btn btn-primary btn-sm mt-3">Already Have Credentials? Sign In</a>
+            </div>
+          </div>
+        } @else {
+          <form [formGroup]="inquiryForm" (ngSubmit)="submitInquiry()" class="inquiry-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Agency / Consultancy Legal Name *</label>
+                <input type="text" formControlName="agency_name" class="form-control" placeholder="e.g. Apex Global Education Pvt Ltd" />
+                @if (inquiryFormSubmitted && inquiryForm.get('agency_name')?.invalid) {
+                  <span class="error-msg">Valid agency name is required</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Authorized Contact Person *</label>
+                <input type="text" formControlName="contact_name" class="form-control" placeholder="e.g. Vikram Malhotra" />
+                @if (inquiryFormSubmitted && inquiryForm.get('contact_name')?.invalid) {
+                  <span class="error-msg">Contact person name is required</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label">Corporate Email Address *</label>
+                <input type="email" formControlName="email" class="form-control" placeholder="director@agency.com" />
+                @if (inquiryFormSubmitted && inquiryForm.get('email')?.invalid) {
+                  <span class="error-msg">Valid corporate email is required</span>
+                }
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Contact Phone / WhatsApp *</label>
+                <input type="text" formControlName="phone" class="form-control" placeholder="+91 98765 43210" />
+                @if (inquiryFormSubmitted && inquiryForm.get('phone')?.invalid) {
+                  <span class="error-msg">Valid phone number is required</span>
+                }
+              </div>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label class="form-label">Operating Country</label>
+                <select formControlName="country" class="form-control">
+                  <option value="India">India</option>
+                  <option value="Nepal">Nepal</option>
+                  <option value="Bangladesh">Bangladesh</option>
+                  <option value="Sri Lanka">Sri Lanka</option>
+                  <option value="UAE / Gulf">UAE / Gulf</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Annual MBBS Volume</label>
+                <select formControlName="annual_volume" class="form-control">
+                  <option value="1-10">1 – 10 Students / Year</option>
+                  <option value="10-50">10 – 50 Students / Year</option>
+                  <option value="50-150">50 – 150 Students / Year</option>
+                  <option value="150+">150+ Students / Year (Enterprise)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Partnership Interest</label>
+                <select formControlName="primary_interest" class="form-control">
+                  <option value="Both Direct Admissions & Collaborations">Direct & Cross-Agency</option>
+                  <option value="Direct University Admissions">Direct University Admissions Only</option>
+                  <option value="Outsourcing To Processing Desks">Sub-agency Processing Desks</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-submit-row">
+              <button type="submit" class="btn btn-primary btn-lg submit-btn" [disabled]="isSubmitting">
+                <span>{{ isSubmitting ? 'Submitting Application...' : 'Submit Agency Onboarding Application' }}</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+              <div class="login-prompt">
+                Already registered? <a routerLink="/agencies/auth/login">Sign In to Agency Portal →</a>
+              </div>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Global B2B Footer -->
+  <footer class="b2b-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand-group">
+          <span class="footer-title">MBBS.NET B2B PARTNER NETWORK</span>
+        </div>
+        <p class="footer-desc">
+          The global admissions technology infrastructure empowering authorized medical education agencies and university desks.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div class="link-col">
+          <strong>Portals</strong>
+          <a routerLink="/agencies/auth/login">Agency Sign In</a>
+          <a routerLink="/university/auth/login">University Portal</a>
+          <a routerLink="/students">Student Platform</a>
+        </div>
+        <div class="link-col">
+          <strong>Features</strong>
+          <a href="javascript:void(0)" (click)="scrollToSection('features')">Dossier Processing</a>
+          <a href="javascript:void(0)" (click)="scrollToSection('destinations')">Medical Universities</a>
+          <a href="javascript:void(0)" (click)="scrollToSection('collaborations')">Split Escrow</a>
+        </div>
+        <div class="link-col">
+          <strong>Security</strong>
+          <span>256-bit Encryption</span>
+          <span>NMC 2021 Alignment</span>
+          <span>GDPR Compliant Dossiers</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 MBBS.NET Technologies Inc. All rights reserved. B2B Partner Portal.</span>
+      <div class="footer-bottom-links">
+        <a routerLink="/agencies/auth/login">Sign In</a>
+        <span>•</span>
+        <a routerLink="/students">Student Home</a>
+      </div>
+    </div>
+  </footer>
+</div>

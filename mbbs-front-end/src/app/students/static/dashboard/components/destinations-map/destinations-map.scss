@@ -1,0 +1,483 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: none;
+  background: #0b0d0d;
+}
+* {
+  box-sizing: border-box;
+}
+.destinations-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(640px, 91svh, 960px);
+  overflow: hidden;
+  background: #0b0d0d;
+  color: #f3f1ea;
+  scroll-margin-top: 68px;
+}
+button,
+select,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+select {
+  font: inherit;
+}
+button,
+a,
+select {
+  &:focus-visible {
+    outline: 2px solid #e2fe54;
+    outline-offset: 4px;
+  }
+}
+button {
+  cursor: pointer;
+}
+.globe-stage,
+.globe-host,
+.geographic-labels {
+  position: absolute;
+  inset: 0;
+}
+.globe-stage {
+  opacity: 0;
+  transition: opacity 850ms ease;
+  &.is-ready {
+    opacity: 1;
+  }
+}
+.globe-host {
+  cursor: grab;
+  &:active {
+    cursor: grabbing;
+  }
+  &:focus-visible {
+    outline: 1px solid #e2fe5460;
+    outline-offset: -3px;
+  }
+}
+.geographic-labels {
+  pointer-events: none;
+  z-index: 1;
+}
+// The camera remains centred. Only the close terrain softens into the section edges.
+.globe-stage.is-country::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0b0d0d 0%, #0b0d0d00 15%, #0b0d0d00 84%, #0b0d0d 100%);
+}
+.geo-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f3f1ea;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+}
+.marker-label {
+  position: absolute;
+  left: 23px;
+  top: 8px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  padding: 3px 5px;
+  background: #0b0d0db3;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.country-control {
+  position: absolute;
+  z-index: 3;
+  top: 34px;
+  left: 4%;
+  width: 248px;
+  > label {
+    display: block;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: #afb8ac;
+    margin-bottom: 11px;
+  }
+}
+.picker-wrap {
+  position: relative;
+  svg {
+    position: absolute;
+    top: 15px;
+    left: 16px;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #e2fe54;
+    stroke-width: 1.4;
+    pointer-events: none;
+  }
+  select {
+    width: 100%;
+    min-height: 50px;
+    padding: 10px 34px 10px 49px;
+    color: #f3f1ea;
+    border: 1px solid #ffffff30;
+    background: #0b0d0de8;
+    border-radius: 6px;
+    font-size: 13px;
+    color-scheme: dark;
+    cursor: pointer;
+  }
+}
+.country-caption {
+  position: absolute;
+  z-index: 3;
+  top: 36px;
+  right: 4%;
+  width: 230px;
+  text-align: right;
+}
+.btn-back-to-world {
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: #bcc6b9;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  &:hover {
+    color: #e2fe54;
+  }
+}
+.explorer-country-title {
+  margin: 12px 0 6px;
+  font-size: clamp(18px, 1.6vw, 26px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.country-count {
+  color: #e2fe54;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  margin: 0 0 14px;
+}
+.university-picker {
+  max-width: 100%;
+  width: 190px;
+  min-height: 34px;
+  padding: 6px 8px;
+  font-size: 11px;
+  border: 0;
+  border-bottom: 1px solid #ffffff28;
+  border-radius: 0;
+  background: #0b0d0de8;
+  color: #c8d0c4;
+  color-scheme: dark;
+  cursor: pointer;
+}
+.location-note {
+  font-size: 10px;
+  line-height: 1.6;
+  color: #a3afa0;
+  margin: 10px 0;
+}
+.country-caption {
+  text-shadow: 0 1px 5px #0b0d0d;
+}
+.university-detail-card {
+  position: absolute;
+  z-index: 4;
+  bottom: 90px;
+  left: 4%;
+  width: min(300px, 35%);
+  padding: 19px;
+  background: #101511f5;
+  border: 1px solid #ffffff24;
+  h3 {
+    margin: 13px 15px 8px 0;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  p {
+    color: #b3bdb0;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+  }
+}
+.university-media {
+  width: 104px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #f3f1ea;
+  border: 1px solid #ffffff12;
+  margin-bottom: 12px;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+    background: #f3f1ea;
+  }
+}
+.university-media-fallback {
+  background: #0b0d0d;
+  color: #e2fe54;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.campus-location {
+  color: #d5dccf !important;
+}
+.coordinate-source {
+  margin-top: 10px !important;
+  color: #8d9789 !important;
+  font-size: 10px !important;
+  a {
+    color: #bacc75;
+    margin-left: 6px;
+    text-decoration: none;
+  }
+}
+.university-type {
+  font-size: 9px;
+  color: #9ca997;
+  letter-spacing: 0.1em;
+}
+.university-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 13px;
+  a {
+    color: #e2fe54;
+    font-size: 10px;
+    text-decoration: none;
+  }
+}
+.card-close {
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 0;
+  color: #d2dacd;
+  font-size: 21px;
+}
+.map-status {
+  position: absolute;
+  z-index: 2;
+  bottom: 35px;
+  left: 4%;
+  max-width: 65%;
+  color: #a6b0a1;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.015em;
+  pointer-events: none;
+}
+.mobile-hint {
+  display: none;
+}
+.globe-controls {
+  position: absolute;
+  z-index: 3;
+  right: 6%;
+  bottom: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #0b0d0dcc;
+    color: #d2dacd;
+    border: 1px solid #ffffff30;
+    font-size: 25px;
+    font-weight: 300;
+    display: grid;
+    place-items: center;
+    &:hover {
+      color: #e2fe54;
+      border-color: #a0b376;
+    }
+  }
+  svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    fill: none;
+  }
+}
+.world-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #aab6a5;
+  font-size: 14px;
+  padding: 100px 25px;
+  text-align: center;
+  pointer-events: none;
+  .eyebrow {
+    font-size: 10px;
+    color: #e2fe54;
+    letter-spacing: 0.15em;
+  }
+  p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+.loading-orbit {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff18;
+  border-top-color: #a8b97d;
+  border-radius: 50%;
+  animation: orbit 2s linear infinite;
+  margin-bottom: 10px;
+}
+.text-button {
+  pointer-events: auto;
+  background: none;
+  border: 0;
+  color: #c6d4bd;
+  font-size: 12px;
+  padding: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  &:focus-visible {
+    width: auto;
+    height: auto;
+    padding: 8px;
+    clip-path: none;
+    background: #0b0d0d;
+    color: #e2fe54;
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 699px) {
+  .destinations-section {
+    height: clamp(610px, 86svh, 800px);
+  }
+  .country-control {
+    top: 26px;
+    left: 6%;
+    width: 230px;
+    max-width: 88%;
+    > label {
+      font-size: 8px;
+      margin-bottom: 9px;
+    }
+  }
+  .picker-wrap select {
+    min-height: 46px;
+    font-size: 12px;
+  }
+  .picker-wrap svg {
+    top: 13px;
+  }
+  .country-caption {
+    top: auto;
+    bottom: 68px;
+    left: 6%;
+    right: auto;
+    text-align: left;
+    width: 65%;
+  }
+  .explorer-country-title {
+    font-size: 20px;
+    margin: 8px 0 5px;
+  }
+  .country-count {
+    margin-bottom: 9px;
+    font-size: 8px;
+  }
+  .location-note {
+    font-size: 9px;
+    margin: 8px 0 0;
+  }
+  .map-status {
+    left: 6%;
+    bottom: 28px;
+    max-width: 68%;
+    font-size: 9px;
+  }
+  .desktop-hint {
+    display: none;
+  }
+  .mobile-hint {
+    display: inline;
+  }
+  .globe-controls {
+    right: 6%;
+    bottom: 96px;
+    gap: 8px;
+    button {
+      width: 38px;
+      height: 38px;
+      font-size: 22px;
+    }
+  }
+  .university-detail-card {
+    left: 6%;
+    bottom: 245px;
+    width: 88%;
+    max-width: 330px;
+    padding: 15px;
+    h3 {
+      font-size: 14px;
+    }
+  }
+  .globe-stage.is-country::after {
+    background: linear-gradient(180deg, #0b0d0d 0%, #0b0d0d00 18%, #0b0d0d00 67%, #0b0d0d 91%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

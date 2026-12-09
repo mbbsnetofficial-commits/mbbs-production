@@ -1,0 +1,259 @@
+.student-testimonial-section {
+  position: relative;
+  width: 100%;
+  max-width: var(--landingmaxwidth, 1200px);
+  margin: 0 auto 100px;
+  padding: 0 20px;
+  box-sizing: border-box;
+
+  .testimonial-container {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .testimonial-heading {
+    font-family: inherit;
+    font-size: clamp(30px, 3.6vw, 42px);
+    font-weight: 800;
+    color: #1c1c1c;
+    margin: 0 0 36px 0;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .testimonial-main-layout {
+    display: grid;
+    grid-template-columns: 44% 56%;
+    gap: 36px;
+    align-items: stretch;
+  }
+
+  // Left Column: Big Student Image
+  .testimonial-left-col {
+    width: 100%;
+
+    .testimonial-img-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 490px;
+      max-height: 550px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #e5e7eb;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+
+      .active-student-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+        display: block;
+        transition: opacity 0.25s ease;
+      }
+    }
+  }
+
+  // Right Column: Quote Card + Thumbnails
+  .testimonial-right-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+
+    .testimonial-bio-card {
+      background: #f1f3f4;
+      border-radius: 26px;
+      padding: 38px 34px;
+      box-sizing: border-box;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+
+      .student-name {
+        font-family: inherit;
+        font-size: clamp(22px, 2vw, 25px);
+        font-weight: 800;
+        color: #111827;
+        margin: 0 0 6px 0;
+        letter-spacing: -0.015em;
+        line-height: 1.25;
+      }
+
+      .student-academics {
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 600;
+        color: #4b5563;
+        margin: 0 0 20px 0;
+        line-height: 1.4;
+      }
+
+      .quote-scroll-wrap {
+        max-height: 180px;
+        overflow-y: auto;
+        padding-right: 18px;
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 transparent;
+
+        &::-webkit-scrollbar {
+          width: 5px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: transparent;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #cbd5e1;
+          border-radius: 9999px;
+
+          &:hover {
+            background: #94a3b8;
+          }
+        }
+
+        .student-quote {
+          font-family: inherit;
+          font-size: 15.5px;
+          line-height: 1.72;
+          color: #374151;
+          margin: 0;
+          font-weight: 400;
+        }
+      }
+    }
+
+    .testimonial-thumbs-container {
+      width: 100%;
+
+      .testimonial-thumbs-track {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 4px 2px 8px;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
+        .thumb-card {
+          position: relative;
+          width: 110px;
+          height: 130px;
+          min-width: 110px;
+          border-radius: 22px;
+          overflow: hidden;
+          border: 2.5px solid transparent;
+          padding: 0;
+          background: #e5e7eb;
+          cursor: pointer;
+          outline: none;
+          box-sizing: border-box;
+          transition:
+            transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+            border-color 0.2s ease,
+            box-shadow 0.22s ease;
+
+          &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+          }
+
+          &.is-active {
+            border-color: #092b2a;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(9, 43, 42, 0.22);
+          }
+
+          .thumb-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          }
+        }
+      }
+    }
+  }
+
+  // Tablet Viewport (<=960px)
+  @media (max-width: 960px) {
+    margin-bottom: 70px;
+
+    .testimonial-main-layout {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .testimonial-left-col .testimonial-img-card {
+      min-height: 380px;
+      max-height: 420px;
+    }
+
+    .testimonial-right-col .testimonial-bio-card {
+      padding: 30px 24px;
+    }
+  }
+
+  // Mobile Viewport (<=640px)
+  @media (max-width: 640px) {
+    margin-bottom: 60px;
+    padding: 0 16px;
+
+    .testimonial-heading {
+      font-size: 26px;
+      margin-bottom: 22px;
+    }
+
+    .testimonial-left-col .testimonial-img-card {
+      min-height: 290px;
+      max-height: 330px;
+      border-radius: 20px;
+    }
+
+    .testimonial-right-col {
+      gap: 18px;
+
+      .testimonial-bio-card {
+        padding: 22px 18px;
+        border-radius: 20px;
+
+        .student-name {
+          font-size: 20px;
+        }
+
+        .student-academics {
+          font-size: 13.5px;
+          margin-bottom: 14px;
+        }
+
+        .quote-scroll-wrap {
+          max-height: 160px;
+          padding-right: 10px;
+
+          .student-quote {
+            font-size: 14px;
+            line-height: 1.6;
+          }
+        }
+      }
+
+      .testimonial-thumbs-container .testimonial-thumbs-track {
+        gap: 12px;
+
+        .thumb-card {
+          width: 90px;
+          height: 110px;
+          min-width: 90px;
+          border-radius: 16px;
+        }
+      }
+    }
+  }
+}

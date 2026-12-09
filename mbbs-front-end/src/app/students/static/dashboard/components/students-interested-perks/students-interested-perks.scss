@@ -1,0 +1,837 @@
+// ===========================================================================
+// Students Often Interested In - Multi-Perk Cards Gallery
+// Matching Reference Image & GoStudy Visual Aesthetics & Dynamic Animations
+// ===========================================================================
+
+:host {
+  display: block;
+}
+
+.students-perks-section {
+  width: 100%;
+  padding: clamp(52px, 6vw, 84px) 0;
+  background-color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.perks-outer-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.5vw, 48px);
+  box-sizing: border-box;
+}
+
+// ---------------------------------------------------------------------------
+// Header Block (Heading + Nav Arrows)
+// ---------------------------------------------------------------------------
+.perks-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(18px, 2.5vw, 28px);
+}
+
+.perks-main-heading {
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 900;
+  color: #111827;
+  letter-spacing: -0.025em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+// Navigation Arrow Buttons (GoStudy Circular Control Style)
+.perks-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  @media (max-width: 640px) {
+    display: none; // Native touch swipe on mobile
+  }
+}
+
+.nav-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover:not(:disabled) {
+    background: #111827;
+    color: #ffffff;
+    border-color: #111827;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    border-color: #e5e7eb;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Horizontal Scroll Track / Grid Layout
+// ---------------------------------------------------------------------------
+.perks-scroll-track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(14px, 1.8vw, 24px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 4px 28px 4px;
+  margin: 0 -4px;
+  scroll-behavior: smooth;
+
+  // Hide scrollbar while preserving smooth swipe
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Individual Card Wrapper (Includes Top Floating Avatars & Count)
+// ---------------------------------------------------------------------------
+.perk-card-wrapper {
+  flex: 0 0 calc((100% - (3 * clamp(14px, 1.8vw, 24px))) / 4);
+  min-width: 290px;
+  max-width: 360px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+
+  @media (max-width: 1200px) {
+    flex: 0 0 320px;
+  }
+
+  @media (max-width: 768px) {
+    flex: 0 0 84vw;
+    max-width: 320px;
+  }
+}
+
+// Floating Student Avatars + Count Pill (Above each card)
+.floating-people-badge {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-right: 12px;
+  height: 32px;
+  white-space: nowrap;
+  transition: transform 0.25s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.avatar-stack,
+.badge-avatar-stack {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: row;
+  flex-shrink: 0;
+}
+
+.avatar-thumb,
+.badge-avatar-img {
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+  border-radius: 50% !important;
+  border: 2px solid #ffffff !important;
+  object-fit: cover !important;
+  margin-right: -8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+  display: inline-block !important;
+  flex-shrink: 0;
+  vertical-align: middle;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  &:hover {
+    transform: scale(1.18) translateY(-2px);
+    z-index: 5;
+  }
+}
+
+.count-badge,
+.badge-count-text {
+  font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+}
+
+// ---------------------------------------------------------------------------
+// Main Feature Card
+// ---------------------------------------------------------------------------
+.perk-card {
+  position: relative;
+  border-radius: 32px;
+  padding: 24px 24px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 440px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  box-sizing: border-box;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 42px rgba(0, 0, 0, 0.1);
+
+    .card-banner-img {
+      transform: scale(1.04) translateY(-3px);
+    }
+
+    .cta-arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+// Background Themes Matching GoStudy & Reference Image
+.perk-bg-peach {
+  background-color: #ffdeae;
+}
+
+.perk-bg-lime {
+  background-color: #d4f879;
+}
+
+.perk-bg-coral {
+  background-color: #ff7c77;
+}
+
+.perk-bg-lavender {
+  background-color: #ca90ff;
+}
+
+// Top Right Guides Badge
+.card-guides-btn {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 999px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 2;
+
+  span {
+    font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1f2937;
+  }
+
+  .guides-download-icon {
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+
+    .guides-download-icon {
+      transform: translateY(2px);
+    }
+  }
+}
+
+// Banner Image Illustration with Floating Animation
+.card-banner-box {
+  width: 100%;
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  perspective: 600px;
+}
+
+.card-banner-picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.card-banner-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.06));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: floatPerkIllustration 4.5s ease-in-out infinite alternate;
+}
+
+// Stagger floating animations across cards for organic lively feel
+.perk-card-wrapper:nth-child(2) .card-banner-img {
+  animation-duration: 5.2s;
+  animation-delay: -1.2s;
+}
+
+.perk-card-wrapper:nth-child(3) .card-banner-img {
+  animation-duration: 4.8s;
+  animation-delay: -2.4s;
+}
+
+.perk-card-wrapper:nth-child(4) .card-banner-img {
+  animation-duration: 5.5s;
+  animation-delay: -0.7s;
+}
+
+@keyframes floatPerkIllustration {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(0.6deg);
+  }
+  100% {
+    transform: translateY(3px) rotate(-0.6deg);
+  }
+}
+
+// Card Text Content
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #111827;
+  margin: 0 0 10px 0;
+  letter-spacing: -0.02em;
+}
+
+.card-desc {
+  font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: #272727;
+  margin: 0 0 22px 0;
+  opacity: 0.92;
+}
+
+// Card Action CTA Button (Black Rounded Pill)
+.card-action-wrap {
+  margin-top: auto;
+}
+
+.card-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background-color: #18181b;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 42px;
+
+  .cta-arrow {
+    font-size: 14px;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    background-color: #000000;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+
+    .cta-arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// GoStudy Pop-up Modal (Matching User Reference Image 2)
+// ---------------------------------------------------------------------------
+.guide-modal-backdrop,
+.expert-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 2.5vw, 24px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.guide-modal-dialog,
+.expert-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  background: #ffffff;
+  border-radius: clamp(24px, 3.2vw, 32px);
+  padding: clamp(34px, 4.5vw, 42px) clamp(24px, 4vw, 38px) clamp(22px, 3vw, 28px);
+  box-shadow:
+    0 24px 60px -12px rgba(0, 0, 0, 0.35),
+    0 12px 28px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  text-align: center;
+  animation: modalSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  margin: auto;
+}
+
+@keyframes modalSlideUp {
+  from {
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+
+// Close Button (× in top-right)
+.modal-close-btn {
+  position: absolute;
+  top: clamp(14px, 2vw, 18px);
+  right: clamp(14px, 2vw, 18px);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: all 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  svg {
+    display: block;
+  }
+
+  &:hover {
+    color: #0f172a;
+    background: #f1f5f9;
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+// Modal Content Area
+.guide-modal-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-align: center;
+}
+
+// Main Heading (Exact text from Reference Image 2)
+.guide-modal-title {
+  margin: 0 0 clamp(20px, 3vw, 26px) 0;
+  font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  font-size: clamp(20px, 2.4vw, 23.5px);
+  font-weight: 800;
+  line-height: 1.32;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+  text-align: center;
+}
+
+// Form Elements
+.guide-modal-form,
+.callback-form,
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+// Input Group: +91 | Mobile Number
+.phone-input-group {
+  display: flex;
+  align-items: center;
+  background: #f1f5f9;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 0 18px;
+  min-height: 52px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+
+  &:focus-within {
+    background: #ffffff;
+    border-color: #0f172a;
+    box-shadow: 0 0 0 3px rgba(226, 254, 84, 0.65);
+  }
+
+  &.has-error {
+    border-color: #ef4444;
+    background: #fff5f5;
+  }
+
+  .country-prefix-pill,
+  .country-code {
+    font-family: var(--font-sans, 'Satoshi', sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    padding: 0;
+    margin: 0;
+  }
+
+  .input-divider {
+    width: 1px;
+    height: 22px;
+    background: #cbd5e1;
+    margin: 0 14px;
+    flex-shrink: 0;
+  }
+
+  .mobile-input-field,
+  .phone-input,
+  input[type='tel'] {
+    flex: 1;
+    width: 100%;
+    height: 100% !important;
+    min-height: 48px;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    padding: 0 !important;
+    font-family: var(--font-sans, 'Satoshi', sans-serif);
+    font-size: 15.5px;
+    font-weight: 500;
+    color: #0f172a;
+    margin: 0 !important;
+
+    &:focus,
+    &:active,
+    &:hover {
+      border: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      background-color: transparent !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+
+    &::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+      opacity: 1;
+    }
+  }
+}
+
+.form-error-msg,
+.error-msg {
+  margin: 8px 0 0 16px;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #dc2626;
+  font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+}
+
+// Submit Button Wrap & Button (Vibrant GoStudy Lime Pill Button)
+.modal-submit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+  width: 100%;
+}
+
+.guide-submit-btn,
+.callback-submit-btn,
+.modal-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #d9fe43;
+  background: linear-gradient(180deg, #e4fe4e 0%, #d4fd36 100%);
+  color: #092B2A;
+  font-family: var(--font-sans, 'Satoshi', sans-serif);
+  font-size: 15.5px;
+  font-weight: 800;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 44px;
+  min-width: 195px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(217, 254, 67, 0.45);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(217, 254, 67, 0.65);
+    filter: brightness(1.03);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+// Divider Line Below Button (Matching Reference Image 2)
+.modal-footer-divider {
+  width: 100%;
+  height: 1px;
+  background: #f1f5f9;
+  margin: 26px 0 16px 0;
+}
+
+// Legal Disclaimer Copy (Matching Reference Image 2)
+.modal-legal-copy {
+  margin: 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: #64748b;
+  font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+  line-height: 1.5;
+
+  a {
+    color: #334155;
+    text-decoration: underline;
+    font-weight: 500;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #000000;
+    }
+  }
+}
+
+// Success Card
+.callback-success-card,
+.modal-success-wrap {
+  padding: 24px 16px;
+  border-radius: 20px;
+  background: #fbfded;
+  border: 1.5px solid #d8fa42;
+  text-align: center;
+  margin: 10px 0;
+
+  .success-icon-wrap,
+  .success-icon-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #092B2A;
+    color: #e2fe54;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 auto 12px auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(226, 254, 84, 0.35);
+  }
+
+  .success-title {
+    margin: 0 0 6px 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: #092B2A;
+    font-family: var(--font-display, 'Cabinet Grotesk', 'Satoshi', sans-serif);
+  }
+
+  .success-desc {
+    margin: 0;
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.5;
+    font-family: var(--font-sans, 'Satoshi', system-ui, sans-serif);
+  }
+}
+
+@media (max-width: 480px) {
+  .guide-modal-dialog,
+  .expert-modal-dialog {
+    padding: 30px 20px 22px;
+    border-radius: 24px;
+  }
+
+  .guide-modal-title {
+    font-size: 18.5px;
+    margin-bottom: 20px;
+  }
+
+  .guide-submit-btn,
+  .callback-submit-btn,
+  .modal-submit-btn {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 20px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Responsive Breakpoints: Tablet & Mobile
+// ---------------------------------------------------------------------------
+@media (max-width: 1024px) {
+  .perk-card-wrapper {
+    flex: 0 0 320px;
+  }
+
+  .perks-scroll-track {
+    padding-bottom: 22px;
+  }
+
+  .perk-card {
+    min-height: 420px;
+    padding: 22px;
+  }
+
+  .card-banner-box {
+    height: 165px;
+  }
+
+  .card-title {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 768px) {
+  .students-perks-section {
+    padding: 44px 0;
+  }
+
+  .perks-header-row {
+    margin-bottom: 14px;
+  }
+
+  .perks-main-heading {
+    font-size: 22px;
+  }
+
+  .perks-scroll-track {
+    gap: 14px;
+    padding-bottom: 18px;
+  }
+
+  .perk-card-wrapper {
+    flex: 0 0 82vw;
+    max-width: 320px;
+    min-width: 270px;
+  }
+
+  .floating-people-badge {
+    margin-bottom: 8px;
+  }
+
+  .perk-card {
+    border-radius: 26px;
+    min-height: 410px;
+    padding: 20px;
+  }
+
+  .card-banner-box {
+    height: 155px;
+  }
+
+  .card-title {
+    font-size: 20px;
+  }
+
+  .card-desc {
+    font-size: 13px;
+  }
+}

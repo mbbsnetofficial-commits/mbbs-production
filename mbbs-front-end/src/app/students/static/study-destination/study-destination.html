@@ -1,0 +1,770 @@
+<div class="gs-body-content-container study-in-uk-container"
+     [style.--hero-light-bg]="destination().heroLightBg"
+     [style.--hero-primary-color]="destination().heroPrimaryColor"
+     [style.--hero-border-color]="destination().heroBorderColor"
+     [style.--hero-card-bg]="destination().heroCardBg">
+
+  <!-- =========================================================================
+       1. HERO SECTION (.gs-first-section)
+       ========================================================================= -->
+  <section class="gs-first-section limitwidth">
+    <!-- Breadcrumb: Home > Destination -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/" class="inactive">Home</a>
+      <span class="bc-sep">&gt;</span>
+      <span class="breadcrumb-text active" [style.color]="destination().heroPrimaryColor">{{ destination().name }}</span>
+    </nav>
+
+    <div class="gs-first-container">
+      
+      <!-- Left Column: Primary Copy & Green Callback Pill -->
+      <div class="gs-first-container-left">
+        <h1 class="article-heading-one">
+          Why Study Medicine &amp; Higher Education in <span [style.color]="destination().heroPrimaryColor">{{ destination().name }}</span>?
+        </h1>
+
+        <div class="article-content" [class.crop-content]="!isReadMoreExpanded()">
+          <p>
+            <b>Studying in <span [style.color]="destination().heroPrimaryColor">{{ destination().name }}</span></b> {{ destination().heroP1 }}
+          </p>
+          <p>
+            {{ destination().heroP2 }}
+          </p>
+          @if (isReadMoreExpanded()) {
+            <p>
+              {{ destination().heroP3 }}
+            </p>
+            <p>
+              {{ destination().heroP4 }}
+            </p>
+          }
+        </div>
+
+        <button type="button" class="read-more-btn" (click)="toggleReadMore()">
+          {{ isReadMoreExpanded() ? 'Read Less' : 'Read More' }}
+        </button>
+
+        <div class="hero-action-box">
+          <button type="button" class="hero-primary-btn" (click)="openExpertModal('Study in ' + destination().name + ' - Hero Callback')">
+            Request Callback
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: GoStudy Peach Rotating Card -->
+      <div class="gs-first-container-right">
+        <!-- Top Meta Row -->
+        <div class="right-header-meta">
+          <span class="meta-label">Students often interested in</span>
+          <div class="students-badge">
+            <img src="/assets/gostudy/student-one.png" alt="Student" class="avatar-circle" />
+            <span class="count-text">+ 4127</span>
+          </div>
+        </div>
+
+        <!-- Peach Card Container -->
+        <div class="hero-peach-card">
+          
+          <!-- Slide 0: Test Prep -->
+          @if (activeHeroCard() === 0) {
+            <div class="peach-card-inner">
+              <div class="hero-illustration-box">
+                <img src="/assets/gostudy/best-university.png" [alt]="'Test Prep ' + destination().name" class="hero-illustration" />
+                <img src="/assets/gostudy/paper-one.png" alt="Paper" class="floating-paper paper-left" />
+                <img src="/assets/gostudy/paper-three.png" alt="Paper" class="floating-paper paper-right" />
+              </div>
+              <div class="peach-card-content">
+                <h3 class="card-main-title">
+                  Test Prep <span class="card-sub-paren">(NEET | UCAT | MCAT)</span>
+                </h3>
+                <p class="card-description">
+                  Worried about getting the score you need? Take classes with us, get access to free mock tests, clarify your doubts with our experts &amp; you are sure to crack the test. Call now for a Free Demo.
+                </p>
+                <button type="button" class="gs-btn-dark hero-card-action-btn" (click)="openExpertModal('NEET, UCAT & MCAT Test Prep Demo - ' + destination().name)">
+                  Request Callback
+                </button>
+              </div>
+            </div>
+          }
+
+          <!-- Slide 1: Education Loan -->
+          @if (activeHeroCard() === 1) {
+            <div class="peach-card-inner">
+              <div class="hero-illustration-box">
+                <img src="/assets/gostudy/best-university-one.png" alt="Education Loan" class="hero-illustration" />
+                <img src="/assets/gostudy/paper-one.png" alt="Paper" class="floating-paper paper-left" />
+                <img src="/assets/gostudy/paper-three.png" alt="Paper" class="floating-paper paper-right" />
+              </div>
+              <div class="peach-card-content">
+                <h3 class="card-main-title">
+                  Education Loan <span class="card-sub-paren">(Up to ₹1.5 Crore)</span>
+                </h3>
+                <p class="card-description">
+                  Finance your tuition and living expenses with zero financial strain. Collateral and non-collateral medical education loans with subsidized interest rates via our 15+ partner banks. Sanction in 48 to 72 hours.
+                </p>
+                <button type="button" class="gs-btn-dark hero-card-action-btn" (click)="openExpertModal(destination().name + ' Medical Education Loan Guidance')">
+                  Request Callback
+                </button>
+              </div>
+            </div>
+          }
+
+          <!-- Slide 2: Scholarships -->
+          @if (activeHeroCard() === 2) {
+            <div class="peach-card-inner">
+              <div class="hero-illustration-box">
+                <img src="/assets/gostudy/best-university-two.png" [alt]="destination().name + ' Scholarships'" class="hero-illustration" />
+                <img src="/assets/gostudy/paper-one.png" alt="Paper" class="floating-paper paper-left" />
+                <img src="/assets/gostudy/paper-three.png" alt="Paper" class="floating-paper paper-right" />
+              </div>
+              <div class="peach-card-content">
+                <h3 class="card-main-title">
+                  Scholarships <span class="card-sub-paren">(Up to 100% Tuition Waiver)</span>
+                </h3>
+                <p class="card-description">
+                  Access prestigious government and university medical funding: international vice-chancellor merit grants, faculty tuition waivers, and early applicant subsidies. Automatic fee reductions available.
+                </p>
+                <button type="button" class="gs-btn-dark hero-card-action-btn" (click)="openExpertModal(destination().name + ' Medical Scholarships Guidance')">
+                  Request Callback
+                </button>
+              </div>
+            </div>
+          }
+
+        </div>
+
+        <!-- 3 Pagination Dots Below Card -->
+        <div class="peach-card-dots">
+          <button type="button" class="dot" [class.active]="activeHeroCard() === 0" (click)="setActiveHeroCard(0)" aria-label="Slide 1"></button>
+          <button type="button" class="dot" [class.active]="activeHeroCard() === 1" (click)="setActiveHeroCard(1)" aria-label="Slide 2"></button>
+          <button type="button" class="dot" [class.active]="activeHeroCard() === 2" (click)="setActiveHeroCard(2)" aria-label="Slide 3"></button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       2. TRUSTED BY 20,000+ PEOPLE & UNIVERSITY TICKER
+       ========================================================================= -->
+  <section class="gs-trust-section limitwidth">
+    <p class="trust-heading-text">
+      We are trusted by 20,000+ people and 250+ Universities worldwide
+    </p>
+
+    <div class="trust-marquee-wrap">
+      <div class="trust-marquee-track">
+        @for (u of destination().universities; track $index) {
+          <div class="trust-univ-item">
+            @if (u.logo && u.logo.includes('mbbs-logo')) {
+              <img [src]="u.logo" alt="MBBS.net" class="trust-univ-logo-img" loading="lazy" />
+            }
+            <span class="univ-crest-name">{{ u.name }}</span>
+          </div>
+        }
+        @for (u of destination().universities; track $index) {
+          <div class="trust-univ-item">
+            @if (u.logo && u.logo.includes('mbbs-logo')) {
+              <img [src]="u.logo" alt="MBBS.net" class="trust-univ-logo-img" loading="lazy" />
+            }
+            <span class="univ-crest-name">{{ u.name }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       3. PANORAMIC DESTINATION BANNER & INTRODUCTORY COPY
+       ========================================================================= -->
+  <section class="gs-panoramic-section limitwidth">
+    <div class="panoramic-banner-container">
+      <img [src]="destination().panoramicImg" [alt]="'Study in ' + destination().name" class="panoramic-banner-img" />
+    </div>
+
+    <div class="panoramic-subtext-container">
+      <p>
+        {{ destination().panoramicText }}
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       4. HIGHLIGHTS OF STUDYING IN THE DESTINATION & 4-FEATURE PEACH CARD
+       ========================================================================= -->
+  <section class="gs-highlights-section limitwidth" id="highlights">
+    <div class="highlights-grid">
+      
+      <!-- Highlights Left: Clean Numbered List 1 - 10 -->
+      <div class="highlights-left">
+        <h2 class="section-bold-title">
+          Highlights of studying in {{ destination().name }}
+        </h2>
+        <ol class="highlights-numbered-list">
+          @for (h of destination().highlights; track $index) {
+            <li>{{ h }}</li>
+          }
+        </ol>
+      </div>
+
+      <!-- Highlights Right: GoStudy Peach Card with 2x2 White 3D Icon Cards -->
+      <div class="highlights-right">
+        <div class="dream-peach-card">
+          <h2 class="dream-card-title">
+            {{ destination().dreamTitle }}
+          </h2>
+
+          <div class="dream-icons-grid">
+            <div class="dream-icon-card">
+              <span class="dream-icon-label">Personalised guidance</span>
+              <img src="/assets/gostudy/guidance.png" alt="Personalised guidance" class="dream-3d-img" />
+            </div>
+
+            <div class="dream-icon-card">
+              <span class="dream-icon-label">NEET &amp; UCAT Coaching</span>
+              <img src="/assets/gostudy/guidance-coaching.png" alt="NEET & UCAT Coaching" class="dream-3d-img" />
+            </div>
+
+            <div class="dream-icon-card">
+              <span class="dream-icon-label">University shortlist</span>
+              <img src="/assets/gostudy/univ.png" alt="University shortlist" class="dream-3d-img" />
+            </div>
+
+            <div class="dream-icon-card">
+              <span class="dream-icon-label">Visa Assurance</span>
+              <img src="/assets/gostudy/visa-guidance.png" alt="Visa Assurance" class="dream-3d-img" />
+            </div>
+          </div>
+
+          <p class="dream-download-text">
+            {{ destination().dreamSubtext }}
+          </p>
+
+          <!-- GoStudy White Rounded Input Pill -->
+          <form class="dream-pill-form" (ngSubmit)="submitInlineCallback()">
+            @if (!inlinePhoneSubmitted()) {
+              <div class="pill-input-wrap">
+                <span class="pill-prefix">+91</span>
+                <input
+                  type="tel"
+                  class="mobile-input-field pill-clean-input"
+                  placeholder="Mobile Number"
+                  name="inlinePhone"
+                  [ngModel]="inlinePhone()"
+                  (ngModelChange)="inlinePhone.set($event)"
+                  maxlength="10"
+                  required
+                />
+                <button type="submit" class="pill-dark-submit">
+                  Request Callback
+                </button>
+              </div>
+              @if (inlinePhoneError()) {
+                <p class="pill-error-text">{{ inlinePhoneError() }}</p>
+              }
+            } @else {
+              <div class="pill-success-banner">
+                ✓ Callback requested! Our {{ destination().name }} admissions director will call you shortly.
+              </div>
+            }
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. WE CAN HELP YOU STUDY ABROAD (STANDARD MBBS.NET ADVISORS)
+       ========================================================================= -->
+  <app-study-abroad-advisors></app-study-abroad-advisors>
+
+  <!-- =========================================================================
+       6. TOP PROGRAMS TO STUDY IN DESTINATION (2-COLUMN MINT TABLES)
+       ========================================================================= -->
+  <section class="gs-programs-section limitwidth" id="programs">
+    <h2 class="section-bold-title">
+      {{ destination().programsTitle }}
+    </h2>
+
+    <div class="programs-intro-text">
+      <p>
+        {{ destination().programsIntro }}
+      </p>
+      <p>
+        Every featured institution is officially accredited by national medical authorities ({{ destination().accreditationBody }}), compliant with the <b>National Medical Commission (NMC)</b> regulations, and listed in the <b>World Directory of Medical Schools (WDOMS)</b>.
+      </p>
+      <p>
+        For personalized eligibility evaluation and medical admissions counseling, speak with our admissions directors.
+      </p>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="programs-filter-row">
+      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'all'" (click)="setProgramCategory('all')">All Medical Programs</button>
+      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'mbbs'" (click)="setProgramCategory('mbbs')">MBBS / Primary Medical Degrees</button>
+      <button type="button" class="filter-tab" [class.active]="selectedCategory() === 'md'" (click)="setProgramCategory('md')">Doctor of Medicine (MD / Postgrad)</button>
+    </div>
+
+    <!-- 2-Column Mint Striped Program Card Table -->
+    <div class="mint-table-card">
+      <div class="table-card-head">
+        <h3>Top Accredited Medical Programs in {{ destination().name }}</h3>
+      </div>
+      <div class="mint-rows-container">
+        @for (p of (showAllPrograms() ? filteredPrograms() : filteredPrograms().slice(0, 5)); track p.title) {
+          <div class="mint-table-row">
+            <div class="row-left">
+              <span class="program-name-bold">{{ p.title }}</span>
+              <span class="program-duration-tag">{{ p.duration }} · Intake: {{ p.intakes }}</span>
+            </div>
+            <div class="row-right">
+              <span class="program-fee-bold">{{ p.feeGbp }}</span>
+              <button type="button" class="prog-action-btn" (click)="openExpertModal('Inquire: ' + p.title)">
+                View Details &gt;
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- Toggle Button: Show More / Show Less -->
+      @if (filteredPrograms().length > 5) {
+        <div class="table-card-footer">
+          <button type="button" class="show-more-pill-btn" (click)="toggleShowAllPrograms()">
+            {{ showAllPrograms() ? 'Show Fewer Programs ⌃' : 'Show All ' + filteredPrograms().length + ' Medical Programs ⌵' }}
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. GUIDES BANNER (PEACH CARD WITH 4 3D ICON CARDS)
+       ========================================================================= -->
+  <section class="gs-guides-banner-section limitwidth">
+    <div class="guides-peach-card">
+      
+      <!-- Left side: Badge & Title -->
+      <div class="guides-card-left">
+        <span class="guides-dark-badge">GUIDES</span>
+        <h2 class="guides-card-title">
+          Download free {{ destination().name }} medical study guides curated by our experts
+        </h2>
+      </div>
+
+      <!-- Right side: 4 white cards -->
+      <div class="guides-card-right">
+        <!-- 1. Study Abroad -->
+        <div class="guide-item-card">
+          <span class="guide-item-head">STUDY ABROAD</span>
+          <div class="guide-img-wrap">
+            <img src="/assets/gostudy/goals-cta-icons.png" alt="Study Abroad Guide" class="guide-3d-icon" />
+          </div>
+          <button type="button" class="guide-download-link" (click)="openExpertModal('Guide Download: Study in ' + destination().name)">
+            Download <span class="dl-arr">⤓</span>
+          </button>
+        </div>
+
+        <!-- 2. Test Prep -->
+        <div class="guide-item-card">
+          <span class="guide-item-head">TEST PREP</span>
+          <div class="guide-img-wrap">
+            <img src="/assets/gostudy/gs-book-icon.png" alt="Test Prep Guide" class="guide-3d-icon" />
+          </div>
+          <button type="button" class="guide-download-link" (click)="openExpertModal('Guide Download: Test Prep (NEET, UCAT, MCAT) - ' + destination().name)">
+            Download <span class="dl-arr">⤓</span>
+          </button>
+        </div>
+
+        <!-- 3. Education Loan -->
+        <div class="guide-item-card">
+          <span class="guide-item-head">EDUCATION LOAN</span>
+          <div class="guide-img-wrap">
+            <img src="/assets/gostudy/gs-loan-cta-icon.png" alt="Education Loan Guide" class="guide-3d-icon" />
+          </div>
+          <button type="button" class="guide-download-link" (click)="openExpertModal('Guide Download: Education Loan - ' + destination().name)">
+            Download <span class="dl-arr">⤓</span>
+          </button>
+        </div>
+
+        <!-- 4. Scholarship -->
+        <div class="guide-item-card">
+          <span class="guide-item-head">SCHOLARSHIP</span>
+          <div class="guide-img-wrap">
+            <img src="/assets/gostudy/gs-scholarship-icon.png" alt="Scholarship Guide" class="guide-3d-icon" />
+          </div>
+          <button type="button" class="guide-download-link" (click)="openExpertModal('Guide Download: Scholarships & Grants - ' + destination().name)">
+            Download <span class="dl-arr">⤓</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8. TOP MEDICAL UNIVERSITIES TABLE
+       ========================================================================= -->
+  <section class="gs-masters-section limitwidth" id="universities-table">
+    <h2 class="section-bold-title">
+      {{ destination().universitiesTitle }}
+    </h2>
+
+    <div class="masters-intro-text">
+      <p>
+        {{ destination().universitiesIntro }}
+      </p>
+      <p>
+        Explore verified university medical programs below, complete with 12th board eligibility benchmarks, admission testing, and annual international tuition fees.
+      </p>
+    </div>
+
+    <!-- 2-Column Striped Table Card -->
+    <div class="mint-table-card">
+      <div class="table-card-head two-col-head">
+        <span class="col-head-title">Top {{ destination().name }} Medical Universities (Accredited)</span>
+        <span class="col-head-fee">Degree &amp; Annual Tuition Fee</span>
+      </div>
+
+      <div class="mint-rows-container">
+        @for (u of (showAllMasters() ? destination().universities : destination().universities.slice(0, 8)); track u.name + u.popularCourse) {
+          <div class="mint-table-row two-col-row">
+            <div class="univ-row-left">
+              <span class="univ-row-name">{{ u.name }}</span>
+              <span class="univ-row-sub">{{ u.city }} · <span class="course-pill">{{ u.popularCourse }}</span></span>
+            </div>
+            <div class="univ-row-right">
+              <span class="univ-row-fee">{{ u.tuitionFeeRange }}</span>
+              <button type="button" class="univ-action-btn" (click)="openExpertModal('University Details: ' + u.name + ' - ' + u.popularCourse)">
+                Inquire &gt;
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (destination().universities.length > 8) {
+        <div class="table-card-footer">
+          <button type="button" class="show-more-pill-btn" (click)="toggleShowAllMasters()">
+            {{ showAllMasters() ? 'Show Fewer Universities ⌃' : 'Show All ' + destination().universities.length + ' Medical Universities ⌵' }}
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       9. MID-PAGE CONSULTATION BANNER
+       ========================================================================= -->
+  <section class="gs-mid-banner-section limitwidth">
+    <div class="top-univ-peach-card">
+      <div class="banner-text-side">
+        <p class="banner-pitch">
+          <b>{{ destination().midBannerPitch }}</b>
+        </p>
+      </div>
+      <div class="banner-action-side">
+        <button type="button" class="gs-btn-banner-talk" (click)="openExpertModal('Top ' + destination().name + ' Medical School Assistance')">
+          Talk to Expert
+        </button>
+        <span class="banner-sub-proof">{{ destination().midBannerProof }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       10. COST OF LIVING IN DESTINATION
+       ========================================================================= -->
+  <section class="gs-living-section limitwidth" id="living-costs">
+    <h2 class="section-bold-title">
+      Cost of Living in {{ destination().name }}
+    </h2>
+
+    <div class="living-intro-text">
+      <p>
+        {{ destination().livingCostsIntro }}
+      </p>
+      <p>
+        Understanding living costs helps students and parents budget effectively and ensure a seamless financial transition while studying abroad. For personalized advice and bank balance compliance, speak with our expert consultants.
+      </p>
+    </div>
+
+    <!-- 2-Column Mint Striped Living Cost Table Card -->
+    <div class="mint-table-card">
+      <div class="table-card-head two-col-head">
+        <span class="col-head-title">Expense Category</span>
+        <span class="col-head-fee">{{ destination().livingCostsColHeader }}</span>
+      </div>
+
+      <div class="mint-rows-container">
+        @for (c of destination().livingCosts; track c.category) {
+          <div class="mint-table-row two-col-row" [class.highlight-row]="c.category.includes('TOTAL')">
+            <span class="living-cat-name">{{ c.category }}</span>
+            <span class="living-cat-val">{{ c.outerLondonGbp }} (approx. {{ c.inrEstimate }})</span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       11. 6 STEPS TO STUDY IN DESTINATION
+       ========================================================================= -->
+  <section class="gs-steps-section limitwidth">
+    <h2 class="section-bold-title">
+      6 Easy Steps to Study in {{ destination().name }}
+    </h2>
+
+    <div class="steps-cards-grid">
+      <div class="step-white-card">
+        <span class="step-num-pill">01</span>
+        <h3 class="step-card-title">Profile Evaluation</h3>
+        <p class="step-card-desc">We review your academic transcripts, NEET scores, and financial goals to match your target medical schools in {{ destination().name }}.</p>
+      </div>
+
+      <div class="step-white-card">
+        <span class="step-num-pill">02</span>
+        <h3 class="step-card-title">Course &amp; University Shortlist</h3>
+        <p class="step-card-desc">Receive a personalized shortlist of accredited and recognized universities with high international acceptance rates.</p>
+      </div>
+
+      <div class="step-white-card">
+        <span class="step-num-pill">03</span>
+        <h3 class="step-card-title">Application &amp; SOP Perfection</h3>
+        <p class="step-card-desc">Our expert editorial team refines your personal statement, motivation letter, and faculty letters of recommendation.</p>
+      </div>
+
+      <div class="step-white-card">
+        <span class="step-num-pill">04</span>
+        <h3 class="step-card-title">Offer Letter &amp; Funding</h3>
+        <p class="step-card-desc">Secure your unconditional offer letter, scholarship allocations, and collateral-free education loan.</p>
+      </div>
+
+      <div class="step-white-card">
+        <span class="step-num-pill">05</span>
+        <h3 class="step-card-title">Student Visa &amp; Compliance</h3>
+        <p class="step-card-desc">Complete visa filing support, apostille document certification, embassy appointments, and financial maintenance audits.</p>
+      </div>
+
+      <div class="step-white-card">
+        <span class="step-num-pill">06</span>
+        <h3 class="step-card-title">Pre-Departure &amp; Briefing</h3>
+        <p class="step-card-desc">Accommodation booking, airport pickup, local SIM card, foreign exchange, and clinical hospital orientation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       12. FREQUENTLY ASKED QUESTIONS (Collapsed by default with + symbol)
+       ========================================================================= -->
+  <section class="gs-faq-section limitwidth" id="faq">
+    <h2 class="faq-heading">Frequently Asked Questions</h2>
+
+    <div class="faq-card-box">
+      <div class="faq-accordion" role="list">
+        @for (faq of destination().faqs; track $index; let last = $last) {
+          <div
+            class="faq-item"
+            [class.is-open]="isFaqOpen($index)"
+            [class.is-last]="last"
+            role="listitem"
+          >
+            <button
+              type="button"
+              class="faq-trigger"
+              [attr.aria-expanded]="isFaqOpen($index)"
+              (click)="toggleFaq($index)"
+            >
+              <span class="faq-question">{{ faq.question }}</span>
+              <span class="faq-toggle-icon" aria-hidden="true">
+                <span class="icon-line icon-h"></span>
+                <span
+                  class="icon-line icon-v"
+                  [class.is-hidden]="isFaqOpen($index)"
+                ></span>
+              </span>
+            </button>
+
+            <div
+              class="faq-panel"
+              [class.is-expanded]="isFaqOpen($index)"
+            >
+              <div class="faq-answer-inner">
+                <p class="faq-answer-text">{{ faq.answer }}</p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       13. CONTACT US LOCATION MAP (Canonical mbbs.net homepage component)
+       ========================================================================= -->
+  <app-contact-location-map id="contact"></app-contact-location-map>
+
+</div>
+
+<!-- =========================================================================
+     MODAL: TALK TO DESTINATION EXPERT / CALLBACK MODAL (Single Unified Popup)
+     ========================================================================= -->
+@if (isExpertModalOpen()) {
+  <div
+    class="expert-modal-backdrop"
+    (click)="closeExpertModal()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="expert-modal-heading"
+  >
+    <div
+      class="expert-modal-dialog"
+      (click)="$event.stopPropagation()"
+      tabindex="-1"
+    >
+      <!-- Modal Close Button (×) -->
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="closeExpertModal()"
+        aria-label="Close dialog"
+      >
+        &times;
+      </button>
+
+      <div class="modal-grid">
+        <!-- LEFT BANNER: Festive Green (#e2fe54) with Confetti & 3D Graduation Cap -->
+        <div class="modal-banner-col">
+          <!-- Falling Celebration Confetti -->
+          <div class="confetti-container" aria-hidden="true">
+            <span class="confetti c1"></span>
+            <span class="confetti c2"></span>
+            <span class="confetti c3"></span>
+            <span class="confetti c4"></span>
+            <span class="confetti c5"></span>
+            <span class="confetti c6"></span>
+            <span class="confetti c7"></span>
+            <span class="confetti c8"></span>
+          </div>
+
+          <h2 class="modal-banner-title">
+            Save<br />
+            big on your<br />
+            application<br />
+            fees!
+          </h2>
+
+          <!-- 3D Graduation Cap Art -->
+          <div class="grad-cap-art" aria-hidden="true">
+            <img
+              src="/images/grad-cap-3d-clean.png"
+              alt="Graduation celebration"
+              class="grad-cap-3d-img"
+            />
+          </div>
+        </div>
+
+        <!-- RIGHT FORM: White Form Column (Single Phone Number Input) -->
+        <div class="modal-form-col">
+          <!-- Brand Logo -->
+          <div class="modal-brand-header">
+            <div class="modal-brand-logo">
+              <img
+                src="/images/app-logo.png"
+                alt="MBBS Logo"
+                class="modal-brand-logo-img"
+              />
+              <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+            </div>
+          </div>
+
+          <!-- Main Heading -->
+          <h3 id="expert-modal-heading" class="modal-lead-heading">
+            We are just a call away from making your <strong>dreams into reality!!</strong>
+          </h3>
+
+          @if (!modalSubmitted()) {
+            <form class="callback-form" (submit)="submitExpertModalLead($event)">
+              <div class="phone-input-group" [class.has-error]="modalError()">
+                <span class="country-prefix-pill">+91</span>
+                <input
+                  type="tel"
+                  class="mobile-input-field"
+                  placeholder="10-digit Mobile Number *"
+                  maxlength="10"
+                  name="mobile"
+                  [ngModel]="modalPhone()"
+                  (ngModelChange)="modalPhone.set($event)"
+                  autocomplete="tel"
+                  aria-label="Mobile Number"
+                  required
+                />
+              </div>
+
+              @if (modalError()) {
+                <p class="form-error-msg" role="alert">{{ modalError() }}</p>
+              }
+
+              <button type="submit" class="callback-submit-btn" [disabled]="modalLoading()">
+                {{ modalLoading() ? 'Requesting...' : 'Request Callback' }}
+              </button>
+            </form>
+          } @else {
+            <div class="callback-success-card">
+              <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+              <h4 class="success-title">Callback Requested!</h4>
+              <p class="success-desc">
+                An MBBS.net <strong>{{ destination().name }} Medical Admissions</strong> specialist will call you shortly within 15 minutes.
+              </p>
+            </div>
+          }
+
+          <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+          <div class="secondary-contact-wrap">
+            <!-- Scan to Chat QR -->
+            <div class="scan-chat-block">
+              <span class="chat-label">SCAN TO CHAT</span>
+              <a
+                [href]="'https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20studying%20medicine%20in%20' + destination().name"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="qr-code-link"
+                [attr.aria-label]="'Chat with a ' + destination().name + ' admissions specialist on WhatsApp (+91 78100 28959)'"
+                title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+              >
+                <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                  <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                  <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Phone Reach Block -->
+            <div class="phone-reach-block">
+              <span class="reach-label">You can always reach us on</span>
+              <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+            </div>
+          </div>
+
+          <!-- Legal Disclaimer -->
+          <p class="modal-legal-copy">
+            By continuing, you agree to our
+            <a routerLink="/terms-and-conditions" (click)="closeExpertModal()">terms</a> and
+            <a routerLink="/privacy-policy" (click)="closeExpertModal()">privacy policy</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- TOAST ALERT -->
+@if (isToastActive()) {
+  <div class="floating-toast">
+    <span class="toast-tick">✓</span>
+    <span>{{ toastMessage() }}</span>
+  </div>
+}

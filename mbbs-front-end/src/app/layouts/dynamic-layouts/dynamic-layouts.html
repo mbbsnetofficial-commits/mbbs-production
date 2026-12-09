@@ -1,0 +1,474 @@
+<div class="workspace">
+  @if (sidebarOpen()) {
+    <button
+      class="nav-backdrop"
+      type="button"
+      aria-label="Close navigation"
+      (click)="closeMobileNav()"
+    ></button>
+  }
+
+  <aside class="sidebar" [class.open]="sidebarOpen()" aria-label="Student navigation">
+    <div class="brand-row">
+      <a
+        class="brand"
+        routerLink="/dynamic/ai-chat"
+        aria-label="MBBS.NET Knowledge Base"
+        (click)="closeMobileNav()"
+      >
+        <span class="brand-mark"><img src="/images/app-logo.png" alt="MBBS.NET Logo" /></span>
+      </a>
+      <button
+        type="button"
+        class="mobile-close-btn"
+        aria-label="Close navigation"
+        (click)="closeMobileNav()"
+      >
+        <app-icon name="close" [size]="18" />
+      </button>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Primary">
+
+      <a
+        routerLink="/dynamic/ai-chat"
+        routerLinkActive="active"
+        aria-label="Knowledge Base"
+        (click)="closeMobileNav()"
+      >
+        <span class="nav-icon"><app-icon name="chat" [size]="24" /></span>
+      </a>
+
+      <a
+        routerLink="/dynamic/invites"
+        routerLinkActive="active"
+        aria-label="Invites"
+        (click)="closeMobileNav()"
+      >
+        <span class="nav-icon"><app-icon name="heart" [size]="28" /></span>
+      </a>
+
+      <a
+        routerLink="/dynamic/neet"
+        routerLinkActive="active"
+        aria-label="NEET"
+        (click)="closeMobileNav()"
+      >
+        <span class="nav-icon"><app-icon name="india" [size]="24" /></span>
+      </a>
+
+      <a
+        routerLink="/dynamic/ucat"
+        routerLinkActive="active"
+        aria-label="UCAT"
+        (click)="closeMobileNav()"
+      >
+        <span class="nav-icon"><app-icon name="plus" [size]="24" /></span>
+      </a>
+
+      <a
+        routerLink="/dynamic/gamsat"
+        routerLinkActive="active"
+        aria-label="GAMSAT"
+        (click)="closeMobileNav()"
+      >
+        <span class="nav-icon"><app-icon name="microscope" [size]="24" /></span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button
+        class="sidebar-action"
+        type="button"
+        aria-label="Notifications"
+        (click)="toggleNotifications()"
+        [attr.aria-expanded]="notificationOpen()"
+      >
+        <span class="nav-icon">
+          <app-icon name="bell" [size]="24" />
+          @if (unreadCount() > 0) {
+            <span class="badge">{{ unreadCount() > 9 ? '9+' : unreadCount() }}</span>
+          }
+        </span>
+      </button>
+
+      <button
+        class="sidebar-profile"
+        type="button"
+        aria-label="Student Profile"
+        (click)="toggleProfile()"
+        [attr.aria-expanded]="profileOpen()"
+      >
+        <span class="avatar">
+          @if (hasCustomAvatar()) {
+            <img
+              [src]="studentProfile().avatarUrl"
+              [alt]="studentProfile().personal.fullName || displayName"
+            />
+          } @else {
+            <span class="avatar-letter" aria-hidden="true">{{ userInitial() }}</span>
+          }
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Global Popover Backdrop for Mobile & Desktop -->
+  @if (notificationOpen() || profileOpen()) {
+    <div class="popover-backdrop" (click)="closeOverlays()"></div>
+  }
+
+  <!-- Notifications Popover -->
+  @if (notificationOpen()) {
+    <section class="popover notification-popover" aria-label="Notifications">
+      <header>
+        <div>
+          <span>Updates</span>
+          <strong>Notifications</strong>
+        </div>
+        <div class="popover-header-actions">
+          @if (unreadCount() > 0) {
+            <button
+              type="button"
+              class="btn-mark-all-read"
+              (click)="onMarkAllAsRead($event)"
+              title="Mark all notifications as read"
+            >
+              Mark all read
+            </button>
+          }
+          <small class="unread-pill">{{ unreadCount() }} unread</small>
+        </div>
+      </header>
+
+      <div class="notification-list">
+        @if (loadingNotifications() && !notifications().length) {
+          <div class="popover-loading">
+            <app-icon name="clock" [size]="18" />
+            <span>Loading updates...</span>
+          </div>
+        } @else if (notifications().length) {
+          @for (
+            notification of notifications();
+            track notification._id ?? $index
+          ) {
+            <article
+              class="notification-item"
+              [class.is-unread]="!notification.is_read"
+              [class.is-clickable]="!!notification.action_url"
+              (click)="onNotificationClick(notification)"
+            >
+              <span class="notification-icon" [attr.data-type]="notification.notification_type">
+                <app-icon [name]="notificationIcon(notification.notification_type)" [size]="16" />
+              </span>
+              <div class="notif-body">
+                <div class="notif-header-line">
+                  <strong class="notif-title">{{ notificationTitle(notification) }}</strong>
+                  @if (!notification.is_read) {
+                    <span class="unread-dot" title="Unread notification"></span>
+                  }
+                </div>
+                @if (notification.message) {
+                  <p class="notif-msg">{{ notification.message }}</p>
+                }
+                <small class="notif-meta">{{ notificationMeta(notification) }}</small>
+              </div>
+              <button
+                type="button"
+                class="btn-dismiss"
+                (click)="onDismissNotification($event, notification._id)"
+                title="Dismiss notification"
+                aria-label="Dismiss notification"
+              >
+                <app-icon name="close" [size]="12" />
+              </button>
+            </article>
+          }
+        } @else {
+          <div class="popover-empty">
+            <app-icon name="check" [size]="20" />
+            <strong>You’re all caught up</strong>
+            <span>No new student updates right now.</span>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Profile Popover -->
+  @if (profileOpen()) {
+    <section class="popover profile-popover" aria-label="Student Profile Menu">
+      <!-- Popover Header: Student Identity -->
+      <header class="profile-popover-header">
+        <div class="popover-avatar-wrap">
+          <label class="popover-avatar-label" title="Change Profile Photo">
+            <input
+              type="file"
+              (change)="onPopoverPhotoSelected($event)"
+              accept="image/png,image/jpeg,image/jpg,image/webp"
+              hidden
+            />
+            @if (hasCustomAvatar()) {
+              <img
+                [src]="studentProfile().avatarUrl"
+                [alt]="studentProfile().personal.fullName || displayName"
+              />
+            } @else {
+              <div class="popover-initial-avatar" aria-hidden="true">{{ userInitial() }}</div>
+            }
+            <span class="upload-badge" aria-hidden="true" title="Change Photo">
+              <app-icon name="pencil" [size]="10" />
+            </span>
+          </label>
+        </div>
+
+        <div class="popover-user-info">
+          <strong class="popover-name">{{ studentProfile().personal.fullName || displayName }}</strong>
+          <span class="popover-email">{{ studentProfile().personal.email || userEmail }}</span>
+          @if (studentProfile().isDiscoverable) {
+            <div class="popover-tags">
+              <span class="verified-tag">
+                <span class="pulse-dot"></span> Active
+              </span>
+            </div>
+          }
+        </div>
+      </header>
+
+      <!-- Profile Strength Bar -->
+      <div class="profile-strength-bar">
+        <div class="strength-labels">
+          <span class="strength-title">Profile Strength</span>
+          <span class="strength-val">{{ studentProfile().completionPercentage || 0 }}%</span>
+        </div>
+        <div class="strength-track">
+          <div
+            class="strength-fill"
+            [style.width.%]="studentProfile().completionPercentage || 0"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Action Items -->
+      <nav class="profile-popover-menu" aria-label="Profile options">
+        <a
+          routerLink="/dynamic/profile"
+          class="popover-menu-item primary"
+          (click)="closeOverlays()"
+        >
+          <span class="item-icon"><app-icon name="pencil" [size]="16" /></span>
+          <div class="item-text">
+            <strong>Edit Student Profile</strong>
+            <small>Personal details, DOB, scores & documents</small>
+          </div>
+          <app-icon name="arrow-right" [size]="14" class="chevron-icon" />
+        </a>
+
+        <a
+          routerLink="/dynamic/invites"
+          class="popover-menu-item"
+          (click)="closeOverlays()"
+        >
+          <span class="item-icon"><app-icon name="categories" [size]="16" /></span>
+          <div class="item-text">
+            <strong>University Invites</strong>
+            <small>View and respond to offers</small>
+          </div>
+        </a>
+
+        <a
+          routerLink="/dynamic/ai-chat"
+          class="popover-menu-item"
+          (click)="closeOverlays()"
+        >
+          <span class="item-icon"><app-icon name="chat" [size]="16" /></span>
+          <div class="item-text">
+            <strong>Knowledge Base AI</strong>
+            <small>Ask admissions questions</small>
+          </div>
+        </a>
+
+        <a
+          routerLink="/delete-account"
+          class="popover-menu-item danger-item"
+          (click)="closeOverlays()"
+        >
+          <span class="item-icon danger-icon"><app-icon name="trash" [size]="15" /></span>
+          <div class="item-text">
+            <strong class="danger-text">Delete Account</strong>
+            <small>Permanent data erasure & closure</small>
+          </div>
+          <app-icon name="arrow-right" [size]="14" class="chevron-icon" />
+        </a>
+      </nav>
+
+      <!-- Popover Footer: Logout Action -->
+      <div class="profile-popover-footer">
+        <button
+          type="button"
+          class="btn-logout"
+          [disabled]="loggingOut()"
+          (click)="onLogout()"
+        >
+          <app-icon name="logout" [size]="16" />
+          <span>{{ loggingOut() ? 'Logging out...' : 'Log Out' }}</span>
+        </button>
+      </div>
+    </section>
+  }
+
+  <section class="main-shell">
+    <header class="topbar">
+      <div class="topbar-title">
+        <button
+          class="mobile-menu"
+          type="button"
+          aria-label="Open navigation"
+          (click)="sidebarOpen.set(true)"
+        >
+          <app-icon name="menu" [size]="20" />
+        </button>
+        <div>
+          <span>{{ pageMeta().eyebrow }}</span
+          ><strong>{{ pageMeta().title }}</strong>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        @if (router.url.startsWith('/dynamic/neet')) {
+          <button type="button" class="build-test-btn" (click)="triggerBuildTestModal($event)">
+            <app-icon name="sparkles" [size]="16" />
+            <span>Build test</span>
+          </button>
+        } @else if (router.url.startsWith('/dynamic/ucat')) {
+          <button type="button" class="build-test-btn" (click)="triggerUcatBuildTestModal($event)">
+            <app-icon name="sparkles" [size]="16" />
+            <span>Build test</span>
+          </button>
+        } @else if (router.url.startsWith('/dynamic/gamsat')) {
+          <button type="button" class="build-test-btn" (click)="triggerGamsatBuildTestModal($event)">
+            <app-icon name="sparkles" [size]="16" />
+            <span>Build test</span>
+          </button>
+        }
+
+        <!-- Topbar Notification Bell for Mobile/Tablet -->
+        <button
+          type="button"
+          class="topbar-icon-btn topbar-bell-btn"
+          aria-label="Notifications"
+          (click)="toggleNotifications()"
+        >
+          <app-icon name="bell" [size]="19" />
+          @if (unreadCount() > 0) {
+            <span class="badge">{{ unreadCount() > 9 ? '9+' : unreadCount() }}</span>
+          }
+        </button>
+
+        <!-- Topbar Profile Avatar for Mobile/Tablet -->
+        <button
+          type="button"
+          class="topbar-profile-btn"
+          aria-label="Student Profile"
+          (click)="toggleProfile()"
+        >
+          <span class="avatar topbar-avatar">
+            @if (hasCustomAvatar()) {
+              <img
+                [src]="studentProfile().avatarUrl"
+                [alt]="studentProfile().personal.fullName || displayName"
+              />
+            } @else {
+              <span class="avatar-letter" aria-hidden="true">{{ userInitial() }}</span>
+            }
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" tabindex="-1"><router-outlet /></main>
+  </section>
+</div>
+
+@if (neetModalService.buildTestModalOpen()) {
+  <div class="modal-overlay" (click)="closeQuickTestModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close-btn" (click)="closeQuickTestModal()" aria-label="Close modal">
+        <app-icon name="close" [size]="18" />
+      </button>
+      <div class="modal-body">
+        <app-quick-test (testSaved)="onTestSaved($event)" />
+      </div>
+    </div>
+  </div>
+}
+
+@if (ucatModalService.buildTestModalOpen()) {
+  <div class="modal-overlay" (click)="closeUcatQuickTestModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close-btn" (click)="closeUcatQuickTestModal()" aria-label="Close modal">
+        <app-icon name="close" [size]="18" />
+      </button>
+      <div class="modal-body">
+        <app-ucat-quick-test (testSaved)="onUcatTestSaved($event)" />
+      </div>
+    </div>
+  </div>
+}
+
+@if (gamsatModalService.buildTestModalOpen()) {
+  <div class="modal-overlay" (click)="closeGamsatQuickTestModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close-btn" (click)="closeGamsatQuickTestModal()" aria-label="Close modal">
+        <app-icon name="close" [size]="18" />
+      </button>
+      <div class="modal-body">
+        <app-gamsat-quick-test (testSaved)="onGamsatTestSaved($event)" />
+      </div>
+    </div>
+  </div>
+}
+
+@if (commandOpen()) {
+  <div class="command-layer" role="presentation" (click)="closeOverlays()">
+    <section
+      class="command-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="command-title"
+      (click)="$event.stopPropagation()"
+    >
+      <header>
+        <app-icon name="search" [size]="20" /><input
+          id="workspace-search"
+          type="search"
+          aria-label="Search workspace"
+          placeholder="Where do you want to go?"
+          [value]="searchQuery()"
+          (input)="searchQuery.set($any($event.target).value)"
+        /><button type="button" aria-label="Close search" (click)="closeOverlays()">
+          <app-icon name="close" [size]="17" />
+        </button>
+      </header>
+      <div class="command-results">
+        <p id="command-title">
+          {{ searchQuery() ? 'Matching destinations' : 'Quick destinations' }}
+        </p>
+        @for (item of filteredDestinations; track item.route) {
+          <button type="button" (click)="navigateTo(item.route)">
+            <span class="result-icon"><app-icon [name]="item.icon" [size]="18" /></span
+            ><span
+              ><strong>{{ item.label }}</strong
+              ><small>{{ item.description }}</small></span
+            ><app-icon class="result-arrow" name="arrow-right" [size]="16" />
+          </button>
+        } @empty {
+          <div class="command-empty">
+            <strong>No destination found</strong
+            ><span>Try “NEET”, “UCAT”, or “insights”.</span>
+          </div>
+        }
+      </div>
+    </section>
+  </div>
+}

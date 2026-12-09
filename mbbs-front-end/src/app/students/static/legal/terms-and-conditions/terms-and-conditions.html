@@ -1,0 +1,247 @@
+<div class="legal-page">
+  <!-- Top Navigation Bar with Back Button & Breadcrumbs (No tabs) -->
+  <nav class="legal-nav-bar" aria-label="Page navigation">
+    <div class="nav-container">
+      <div class="nav-left">
+        <button type="button" class="back-btn" (click)="goBack()" aria-label="Go back">
+          <span class="back-arrow-icon"><app-icon name="arrow-right" [size]="15" /></span>
+          <span>Back</span>
+        </button>
+        <div class="breadcrumbs">
+          <a routerLink="/" class="crumb-link">Home</a>
+          <span class="crumb-separator">/</span>
+          <span class="crumb-current">Terms of Service</span>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" class="print-nav-btn" (click)="printPage()" title="Print Terms of Service">
+          <app-icon name="share" [size]="15" />
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Document Header Hero -->
+  <header class="legal-hero">
+    <div class="hero-container">
+      <div class="hero-pill-badge">
+        <span class="badge-dot"></span>
+        <span>Official Documentation</span>
+      </div>
+
+      <h1 class="hero-title">Terms of Service</h1>
+
+      <p class="hero-subtitle">
+        These Terms of Service govern your access to and use of the MBBS.NET mobile application,
+        test evaluation engine, and educational services.
+      </p>
+
+      <div class="metadata-bar">
+        <div class="meta-item">
+          <span class="meta-label">Version</span>
+          <span class="meta-value">{{ version }}</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-label">Effective Date</span>
+          <span class="meta-value">{{ effectiveDate }}</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-label">Applicable Scope</span>
+          <span class="meta-value">All Registered Students & Portal Users</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout with Sidebar -->
+  <div class="legal-body-container">
+    <aside class="legal-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-card">
+        <h3 class="sidebar-heading">Contents</h3>
+        <ul class="toc-list">
+          @for (sec of sections; track sec.id) {
+            <li>
+              <button
+                type="button"
+                class="toc-link"
+                [class.active]="activeSection() === sec.id"
+                (click)="scrollToSection(sec.id)"
+              >
+                <span class="toc-num">{{ sec.number }}</span>
+                <span class="toc-text">{{ sec.title }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+
+        <div class="sidebar-callout">
+          <span class="callout-icon">
+            <app-icon name="sparkles" [size]="16" />
+          </span>
+          <div>
+            <strong>Legal Inquiries</strong>
+            <p>Direct all formal questions to our legal team.</p>
+            <a href="mailto:legal@mbbs.net" class="sidebar-email">legal&#64;mbbs.net</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="legal-content">
+      <!-- Section 1 -->
+      <section id="acceptance" class="policy-section">
+        <div class="section-header">
+          <span class="section-badge">01</span>
+          <h2>1. Acceptance of Terms</h2>
+        </div>
+        <div class="section-body">
+          <p>
+            By accessing, downloading, or using <strong>MBBS.NET</strong>, you agree to comply with and be
+            bound by these Terms of Service. If you do not agree to these terms in their entirety, you
+            must not access or use the application.
+          </p>
+          <div class="alert-box alert-info">
+            <app-icon name="check" [size]="17" />
+            <p>
+              Your ongoing access to the application signifies continuous agreement to these published
+              standards.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section id="educational-services" class="policy-section">
+        <div class="section-header">
+          <span class="section-badge">02</span>
+          <h2>2. Educational Services Scope</h2>
+        </div>
+        <div class="section-body">
+          <p>
+            MBBS.NET provides digital entrance examination preparation, simulated test series, custom
+            test generation, chapter analytics, and educational resources for medical entrance exams
+            including:
+          </p>
+          <ul class="exam-list">
+            <li>
+              <span class="exam-tag">NEET UG</span>
+              <span>National Eligibility cum Entrance Test (Undergraduate)</span>
+            </li>
+            <li>
+              <span class="exam-tag">UCAT</span>
+              <span>University Clinical Aptitude Test</span>
+            </li>
+            <li>
+              <span class="exam-tag">GAMSAT</span>
+              <span>Graduate Medical School Admissions Test</span>
+            </li>
+            <li>
+              <span class="exam-tag">MCAT</span>
+              <span>Medical College Admission Test</span>
+            </li>
+            <li>
+              <span class="exam-tag">ISAT</span>
+              <span>International Student Admissions Test</span>
+            </li>
+          </ul>
+          <p class="highlight-note">
+            All test simulations and question banks are designed strictly for educational,
+            self-evaluation, and preparatory purposes.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section id="student-accounts" class="policy-section">
+        <div class="section-header">
+          <span class="section-badge">03</span>
+          <h2>3. Student Accounts & Authentication</h2>
+        </div>
+        <div class="section-body">
+          <p>
+            To access full functionality, students authenticate using a verified WhatsApp phone number.
+            You are solely responsible for maintaining the confidentiality of your account
+            authentication codes and all activities conducted through your device.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section id="intellectual-property" class="policy-section">
+        <div class="section-header">
+          <span class="section-badge">04</span>
+          <h2>4. Intellectual Property Rights</h2>
+        </div>
+        <div class="section-body">
+          <p>
+            All proprietary questions, solutions, performance algorithms, question banks, user
+            interfaces, logos, and software code are the exclusive intellectual property of MBBS.NET.
+          </p>
+          <div class="alert-box alert-warning">
+            <app-icon name="close" [size]="17" />
+            <p>
+              You may not copy, reverse-engineer, scrape, distribute, reproduce, or resell any part of the
+              content without prior written permission.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section id="admissions-disclaimer" class="policy-section">
+        <div class="section-header">
+          <span class="section-badge">05</span>
+          <h2>5. Admissions & University Disclaimer</h2>
+        </div>
+        <div class="section-body">
+          <p>
+            MBBS.NET is an independent digital preparation platform. While institutional profiles and
+            admissions invitations may appear within the platform, official medical college admissions,
+            seat allotments, and visa clearances remain strictly under the jurisdiction of the designated
+            regulatory authorities (such as NTA/NMC) and respective universities.
+          </p>
+          <div class="disclaimer-card">
+            <h4>Admissions Authority Notice</h4>
+            <p>
+              Admission offers, eligibility criteria, and visa requirements are set independently by
+              colleges and official authorities. MBBS.NET does not grant official admissions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6 -->
+      <section id="contact-notices" class="policy-section">
+        <div class="section-header">
+          <span class="section-badge">06</span>
+          <h2>6. Contact & Legal Notices</h2>
+        </div>
+        <div class="section-body">
+          <p>
+            For any questions, legal notices, or feedback regarding these terms, contact our legal team:
+          </p>
+          <div class="contact-channels">
+            <div class="channel-card">
+              <span class="channel-icon"><app-icon name="bookmark" [size]="18" /></span>
+              <div class="channel-details">
+                <strong>Legal Notices</strong>
+                <a href="mailto:legal@mbbs.net">legal&#64;mbbs.net</a>
+              </div>
+            </div>
+            <div class="channel-card">
+              <span class="channel-icon"><app-icon name="chat" [size]="18" /></span>
+              <div class="channel-details">
+                <strong>Student Support</strong>
+                <a href="mailto:support@mbbs.net">support&#64;mbbs.net</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>

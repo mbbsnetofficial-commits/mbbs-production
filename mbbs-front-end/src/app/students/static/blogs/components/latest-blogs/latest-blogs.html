@@ -1,0 +1,9 @@
+<div class="feed-list">
+  @if (blogs().length) {
+    @for (blog of blogs(); track blog._id) {
+      <app-blog-card [blog]="blog"/>
+    }
+  } @else {
+    <app-blog-empty-state message="No articles available in this topic."/>
+  }
+</div>

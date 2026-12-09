@@ -1,0 +1,414 @@
+<section class="quick-test-shell">
+
+  <ng-container *ngIf="view() === 'wizard'">
+    <!-- Modern Sleek Modal Header -->
+    <header class="modal-wizard-header">
+      <div class="header-left">
+        <div class="header-badge">
+          <span class="sparkle-icon">✨</span>
+          <span>NEET PREPARATION</span>
+        </div>
+        <h1 class="header-title">Create Custom Test</h1>
+      </div>
+
+      <div class="header-right">
+        <div class="step-meta">
+          <span class="step-count">Step {{ step() }} of 4</span>
+          <span class="step-title">
+            <ng-container [ngSwitch]="step()">
+              <ng-container *ngSwitchCase="1">Test Name</ng-container>
+              <ng-container *ngSwitchCase="2">Pick Subjects</ng-container>
+              <ng-container *ngSwitchCase="3">Pick Chapters</ng-container>
+              <ng-container *ngSwitchCase="4">Configure Test</ng-container>
+            </ng-container>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sleek Progress Track -->
+    <div class="step-progress-track">
+      <div class="progress-fill" [style.width.%]="(step() / 4) * 100"></div>
+    </div>
+
+    <p *ngIf="errorMessage()" class="error-message">{{ errorMessage() }}</p>
+
+    <!-- Step 1: Test Name -->
+    <div *ngIf="step() === 1" class="step-body">
+      <div class="step-heading">
+        <h2>Name Your Test</h2>
+        <p>Give your custom practice session a memorable title to track your progress.</p>
+      </div>
+
+      <div class="input-group">
+        <label for="test-name-input">Test Title</label>
+        <input
+          id="test-name-input"
+          type="text"
+          class="custom-input"
+          placeholder="e.g. Organic Chemistry & Physics Mechanics Drill"
+          [value]="testName()"
+          (input)="testName.set($any($event.target).value)"
+        />
+      </div>
+
+      <div class="wizard-actions">
+        <div></div>
+        <button
+          type="button"
+          class="primary-action-btn"
+          [disabled]="!testName().trim()"
+          (click)="goToSubjects()">
+          <span>Next: Pick Subjects</span>
+          <span class="arrow">&rarr;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 2: Pick Subjects -->
+    <div *ngIf="step() === 2" class="step-body">
+      <div class="step-heading">
+        <h2>Pick Subjects</h2>
+        <p>Select one or more subjects for your test session.</p>
+      </div>
+
+      <div *ngIf="isLoading()" class="selection-skeleton subject-skeleton" role="status">
+        <span *ngFor="let item of [1, 2, 3, 4]; trackBy: trackByValue"></span>
+      </div>
+
+      <div *ngIf="!isLoading()" class="subject-grid">
+        <button
+          *ngFor="let subject of subjects(); trackBy: trackByValue"
+          type="button"
+          class="subject-card"
+          [class.selected]="selectedSubjects().includes(subject)"
+          [attr.aria-pressed]="selectedSubjects().includes(subject)"
+          (click)="toggleSubject(subject)">
+          <span class="subject-icon">{{ subject.charAt(0) }}</span>
+          <strong class="subject-name">{{ subject }}</strong>
+          <span class="selection-check">&#10003;</span>
+        </button>
+      </div>
+
+      <div class="wizard-actions">
+        <button type="button" class="back-action-btn" (click)="previousStep()">&larr; Back</button>
+        <span class="selection-counter">{{ selectedSubjects().length }} selected</span>
+        <button
+          type="button"
+          class="primary-action-btn"
+          [disabled]="selectedSubjects().length === 0 || isLoading()"
+          (click)="goToChapters()">
+          <span>Next: Pick Chapters</span>
+          <span class="arrow">&rarr;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 3: Pick Chapters -->
+    <div *ngIf="step() === 3" class="step-body">
+      <div class="step-heading flex-between">
+        <div>
+          <h2>Pick Chapters</h2>
+          <p>{{ selectedSubjects().join(', ') }}</p>
+        </div>
+        <button
+          type="button"
+          class="secondary-action-btn"
+          [disabled]="chapters().length === 0"
+          (click)="toggleAllChapters()">
+          {{ selectedChapters().length === chapters().length ? 'Clear All' : 'Select All' }}
+        </button>
+      </div>
+
+      <div *ngIf="isLoading()" class="selection-skeleton chapter-skeleton" role="status">
+        <span *ngFor="let item of [1, 2, 3, 4, 5]; trackBy: trackByValue"></span>
+      </div>
+
+      <div *ngIf="!isLoading()" class="chapter-list">
+        <button
+          *ngFor="let chapter of chapters(); trackBy: trackByValue"
+          type="button"
+          class="chapter-row"
+          [class.selected]="selectedChapters().includes(chapter)"
+          [attr.aria-pressed]="selectedChapters().includes(chapter)"
+          (click)="toggleChapter(chapter)">
+          <span class="checkbox">&#10003;</span>
+          <span>{{ chapter }}</span>
+        </button>
+      </div>
+
+      <div class="wizard-actions">
+        <button type="button" class="back-action-btn" (click)="previousStep()">&larr; Back</button>
+        <span class="selection-counter">{{ selectedChapters().length }} of {{ chapters().length }} selected</span>
+        <button
+          type="button"
+          class="primary-action-btn"
+          [disabled]="selectedChapters().length === 0 || isLoading()"
+          (click)="goToConfiguration()">
+          <span>Next: Configure</span>
+          <span class="arrow">&rarr;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 4: Configure Test -->
+    <div *ngIf="step() === 4" class="step-body">
+      <div class="step-heading">
+        <h2>Configure Test</h2>
+        <p>Set question count and time duration.</p>
+      </div>
+
+      <div class="config-section">
+        <h3>Number of Questions</h3>
+        <div class="count-grid">
+          <button
+            *ngFor="let count of questionCountOptions; trackBy: trackByValue"
+            type="button"
+            [class.selected]="questionCount() === count"
+            (click)="setQuestionCount(count)">
+            {{ count }} Questions
+          </button>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <div class="duration-heading">
+          <h3>Time Limit</h3>
+          <strong class="duration-badge">{{ duration() }} minutes</strong>
+        </div>
+        <input
+          class="duration-slider"
+          type="range"
+          min="1"
+          max="60"
+          step="1"
+          [value]="duration()"
+          (input)="setDuration($event)">
+        <div class="range-labels"><span>1 min</span><span>60 min</span></div>
+      </div>
+
+      <dl class="test-summary">
+        <div><dt>Test Title</dt><dd><strong>{{ testName() }}</strong></dd></div>
+        <div><dt>Subjects</dt><dd>{{ selectedSubjects().join(', ') }}</dd></div>
+        <div><dt>Chapters</dt><dd>{{ selectedChapters().length }} selected</dd></div>
+        <div><dt>Topics pool</dt><dd>{{ topicCount() }} topics</dd></div>
+        <div><dt>Questions</dt><dd>{{ questionCount() }}</dd></div>
+        <div><dt>Duration</dt><dd>{{ duration() }} minutes</dd></div>
+      </dl>
+
+      <div class="wizard-actions">
+        <button type="button" class="back-action-btn" (click)="previousStep()">&larr; Back</button>
+        <button
+          type="button"
+          class="start-test-btn"
+          [disabled]="isSaving() || isLoading()"
+          (click)="saveTest()">
+          {{ isSaving() ? 'Saving Test...' : '💾 Save Test' }}
+        </button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="view() === 'test' && activeSession() as session">
+    <header class="test-header">
+      <div>
+        <p class="eyebrow">NEET Quick Test</p>
+        <h1>Practice Session</h1>
+      </div>
+      <div class="timer" [class.warning]="remainingSeconds() <= 60">
+        <span>Time Remaining</span>
+        <strong>{{ formattedTime() }}</strong>
+      </div>
+    </header>
+
+    <p *ngIf="errorMessage()" class="error-message test-error">
+      {{ errorMessage() }}
+      <button
+        *ngIf="remainingSeconds() === 0"
+        type="button"
+        (click)="retrySubmission()">
+        Retry submission
+      </button>
+    </p>
+
+    <div class="test-layout">
+      <aside class="question-panel">
+        <h2>Questions</h2>
+        <div class="question-palette">
+          <button
+            *ngFor="let question of session.questions; let index = index; trackBy: trackByQuestion"
+            type="button"
+            [class.current]="currentQuestionIndex() === index"
+            [ngClass]="questionStatusClass(index)"
+            (click)="goToQuestion(index)">
+            {{ index + 1 }}
+          </button>
+        </div>
+
+        <div class="legend">
+          <span><i class="answered"></i>Answered</span>
+          <span><i class="marked"></i>Marked</span>
+          <span><i class="visited"></i>Not answered</span>
+        </div>
+
+        <dl class="test-stats">
+          <div><dt>Total</dt><dd>{{ session.questions.length }}</dd></div>
+          <div><dt>Answered</dt><dd>{{ answeredCount() }}</dd></div>
+          <div><dt>Marked</dt><dd>{{ markedCount() }}</dd></div>
+        </dl>
+
+        <button
+          type="button"
+          class="submit-test-button"
+          [disabled]="isSubmitting()"
+          (click)="submitTest()">
+          {{ isSubmitting() ? 'Submitting...' : 'Submit Test' }}
+        </button>
+      </aside>
+
+      <main class="question-card" *ngIf="currentQuestion() as question">
+        <div class="question-toolbar">
+          <span>Question {{ currentQuestionIndex() + 1 }} of {{ session.questions.length }}</span>
+          <div>
+            <button
+              type="button"
+              class="review-button"
+              [class.active]="currentQuestionState()?.markedForReview"
+              (click)="toggleMarkForReview()">
+              {{ currentQuestionState()?.markedForReview ? '★ Marked' : '☆ Mark for Review' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="question-meta" *ngIf="question.difficulty || question.question_type">
+          <span *ngIf="question.difficulty">{{ question.difficulty }}</span>
+          <span *ngIf="question.question_type">{{ question.question_type }}</span>
+        </div>
+
+        <h3 class="question-text">{{ question.question }}</h3>
+
+        <div class="answer-options">
+          <button
+            type="button"
+            [class.selected]="currentQuestionState()?.selectedOption === 'A'"
+            (click)="selectOption('A')">
+            <span class="option-letter">A</span>
+            <span>{{ question.option_a }}</span>
+          </button>
+          <button
+            type="button"
+            [class.selected]="currentQuestionState()?.selectedOption === 'B'"
+            (click)="selectOption('B')">
+            <span class="option-letter">B</span>
+            <span>{{ question.option_b }}</span>
+          </button>
+          <button
+            type="button"
+            [class.selected]="currentQuestionState()?.selectedOption === 'C'"
+            (click)="selectOption('C')">
+            <span class="option-letter">C</span>
+            <span>{{ question.option_c }}</span>
+          </button>
+          <button
+            type="button"
+            [class.selected]="currentQuestionState()?.selectedOption === 'D'"
+            (click)="selectOption('D')">
+            <span class="option-letter">D</span>
+            <span>{{ question.option_d }}</span>
+          </button>
+        </div>
+
+        <div class="question-actions">
+          <button
+            type="button"
+            class="text-button"
+            [disabled]="currentQuestionIndex() === 0"
+            (click)="previousQuestion()">
+            &larr; Previous
+          </button>
+          <button
+            type="button"
+            class="primary-button"
+            [disabled]="currentQuestionIndex() === session.questions.length - 1"
+            (click)="nextQuestion()">
+            Next &rarr;
+          </button>
+        </div>
+      </main>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="view() === 'result'">
+    <div *ngIf="isLoadingResult()" class="result-loading" role="status">
+      <div class="result-spinner"></div>
+      <p>Loading test results...</p>
+    </div>
+
+    <div *ngIf="!isLoadingResult() && testResult() as result" class="result-container">
+      <header class="result-header">
+        <div>
+          <p class="eyebrow">NEET Quick Test</p>
+          <h1>Test Results</h1>
+          <p>Session completed on {{ result.submitted_at | date:'medium' }}</p>
+        </div>
+      </header>
+
+      <section class="result-summary">
+        <article class="score-card">
+          <span>Score</span>
+          <strong>{{ result.score }} / {{ result.total_questions * 4 }}</strong>
+          <small>{{ result.accuracy }}% Accuracy</small>
+        </article>
+        <article class="correct-stat">
+          <span>Correct</span>
+          <strong>{{ result.correct }}</strong>
+          <small>+{{ result.correct * 4 }} marks</small>
+        </article>
+        <article class="wrong-stat">
+          <span>Incorrect</span>
+          <strong>{{ result.wrong }}</strong>
+          <small>-{{ result.wrong }} marks</small>
+        </article>
+        <article class="skipped-stat">
+          <span>Skipped</span>
+          <strong>{{ result.skipped }}</strong>
+          <small>0 marks</small>
+        </article>
+      </section>
+
+      <section class="review-section">
+        <div class="review-heading">
+          <h2>Question Review</h2>
+        </div>
+
+        <div class="review-list">
+          <article
+            *ngFor="let q of filteredReview(); trackBy: trackByReview"
+            class="review-card"
+            [class.correct-review]="q.is_correct"
+            [class.wrong-review]="!q.is_correct && !q.is_skipped"
+            [class.skipped-review]="q.is_skipped">
+            <div class="review-card-header">
+              <div>
+                <span class="review-number">Q{{ q.id }}</span>
+                <span
+                  class="review-status"
+                  [class.correct]="q.is_correct"
+                  [class.wrong]="!q.is_correct && !q.is_skipped"
+                  [class.skipped]="q.is_skipped">
+                  {{ q.is_correct ? 'Correct' : q.is_skipped ? 'Skipped' : 'Incorrect' }}
+                </span>
+              </div>
+            </div>
+            <p class="review-question">{{ q.question }}</p>
+            <div class="explanation" *ngIf="q.explanation">
+              <strong>Explanation:</strong>
+              <p>{{ q.explanation }}</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </ng-container>
+
+</section>

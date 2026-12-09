@@ -1,0 +1,38 @@
+// =============================================================================
+// MBBS.NET - UNIVERSAL STUDY DESTINATION COMPONENT STYLES
+// Reuses GoStudy Design System (#E2FE54 & #092B2A) from study-in-uk.scss
+// with authentic light unique country colors in the hero section
+// =============================================================================
+
+:host {
+  display: block;
+}
+
+
+.gs-first-section {
+  position: relative;
+  background: transparent;
+}
+
+.gs-panoramic-section {
+  .panoramic-banner-container {
+    max-height: none;
+    overflow: hidden;
+    border-radius: 20px;
+    background-color: #092b2a;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+
+    .panoramic-banner-img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      aspect-ratio: 1774 / 887;
+      object-fit: cover;
+      display: block;
+
+      @media (max-width: 768px) {
+        max-height: none;
+      }
+    }
+  }
+}

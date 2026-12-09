@@ -1,0 +1,844 @@
+<div class="gs-body-content-container landing-gs-body-content-container">
+
+  <!-- 1. HERO SECTION -->
+  <section class="test-prep-container loan-banner">
+    <div class="test-prep-list-items">
+      <div class="test-prep-first-section">
+        <div class="enroll-sphere-container">
+          <img loading="lazy" class="sphere-img" src="/assets/education-loan/coin-cash.png" alt="Cash Sphere">
+          <img loading="lazy" class="sphere-img" src="/assets/education-loan/cash-coin.png" alt="Coin Sphere">
+          <img loading="lazy" class="sphere-img" src="/assets/education-loan/coin.png" alt="Coin Sphere Blur">
+        </div>
+        <div class="test-enroll-left">
+          <img loading="lazy" src="/assets/education-loan/loan-banner.png" alt="Educational Loan Graphic">
+        </div>
+        <div class="test-enroll-right">
+          <p class="loan-tittle">EDUCATIONAL LOAN</p>
+          <h1 class="article-heading-one">
+            Finance won’t hold back your dreams anymore!
+          </h1>
+          <button type="button" class="test-prep-enroll-btn" (click)="openEnquiryModal()">Enquire now</button>
+          <button type="button" class="test-prep-enroll-btn right-bank-btn" (click)="scrollToSection('banks')">Find Right Bank</button>
+          <div class="testprep-google-review">
+            <img loading="lazy" class="review-stars" src="/assets/education-loan/review-stars.png" alt="Review stars">
+            <p><span>4.9/5</span>Google reviews</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MEDIA / PARTNER TICKER -->
+  <section class="gs-university-icons-container media-icons-container">
+    <div class="gs-university-scrolling">
+      <div class="scroll-public-logo scroll-blurred-left"></div>
+      <div class="scroll-public-logo scroll-blurred-right"></div>
+      <div class="gs-media-icons">
+        <div class="media-track">
+          @for (m of mediaLogos; track $index) {
+            <div class="media-item">
+              <img loading="lazy" [src]="m.src" [alt]="m.name" class="media-logo">
+            </div>
+          }
+          @for (m of mediaLogos; track $index) {
+            <div class="media-item">
+              <img loading="lazy" [src]="m.src" [alt]="m.name" class="media-logo">
+            </div>
+          }
+          @for (m of mediaLogos; track $index) {
+            <div class="media-item">
+              <img loading="lazy" [src]="m.src" [alt]="m.name" class="media-logo">
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BANK HIGHLIGHTS CARDS SHOWCASE -->
+  <section class="gs-country-highlights educ-loan" id="banks">
+    <div class="country-list">
+      @for (bank of bankCards; track bank.id) {
+        <div
+          class="country-card"
+          [class.hide]="selectedBankId() !== bank.id"
+          [id]="bank.id"
+        >
+          <img loading="lazy" class="education-loan-card-img" src="/assets/education-loan/education-loan-card.png" alt="Education Loan Card">
+          <img loading="lazy" class="education-loan-card-img-mob" src="/assets/education-loan/education-loan-card-mobile.png" alt="Education Loan Card Mobile">
+          <div class="country-card-desc">
+            <h2 class="bank-name">{{ bank.name }}</h2>
+            <p>{{ bank.question }}</p>
+            <ul>
+              @for (point of bank.benefits; track $index) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+            <button type="button" class="cta-country-specific" (click)="openEnquiryModal(bank)">
+              {{ bank.ctaText }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Bank Pills Carousel -->
+    <div class="country-list-scroll">
+      <p class="desc">Choose your best product</p>
+      <div class="country-slider-wrapper">
+        <div class="country-glass-tray">
+          <button
+            type="button"
+            class="slide-arrow-btn prev-arrow"
+            id="prev-country"
+            [class.hidden]="!canSlidePrev()"
+            (click)="slidePrev()"
+            aria-label="Previous Banks"
+          >
+            <svg width="10" height="14" viewBox="0 0 8 12" fill="none">
+              <path d="M6.5 1.5L2 6L6.5 10.5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div #slideContainer id="country_slide_container" class="country-slide-container" (scroll)="onSlideScroll()">
+            <!-- Slide 1 -->
+            <ul id="country-slide" class="country-slide">
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'avanse_card'"
+                (click)="selectBank('avanse_card')"
+              >
+                <p>Avanse</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'hdfc_card'"
+                (click)="selectBank('hdfc_card')"
+              >
+                <p>Credila</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'axis_card'"
+                (click)="selectBank('axis_card')"
+              >
+                <p>Axis</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'bob_card'"
+                (click)="selectBank('bob_card')"
+              >
+                <p>Bank of Baroda</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'icici_card'"
+                (click)="selectBank('icici_card')"
+              >
+                <p>ICICI</p>
+              </li>
+            </ul>
+
+            <!-- Slide 2 -->
+            <ul id="country-slide-one" class="country-slide">
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'auxilo_card'"
+                (click)="selectBank('auxilo_card')"
+              >
+                <p>Auxilo</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'idfc_card'"
+                (click)="selectBank('idfc_card')"
+              >
+                <p>IDFC</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'sbi_card'"
+                (click)="selectBank('sbi_card')"
+              >
+                <p>SBI</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'incred_card'"
+                (click)="selectBank('incred_card')"
+              >
+                <p>INCRED</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'mpower_card'"
+                (click)="selectBank('mpower_card')"
+              >
+                <p>MPower</p>
+              </li>
+            </ul>
+
+            <!-- Slide 3 -->
+            <ul id="country-slide-two" class="country-slide">
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'prodigy_card'"
+                (click)="selectBank('prodigy_card')"
+              >
+                <p>Prodigy</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'tata_card'"
+                (click)="selectBank('tata_card')"
+              >
+                <p>Tata Capital</p>
+              </li>
+              <li
+                class="country-cards"
+                [class.active]="selectedBankId() === 'yes_card'"
+                (click)="selectBank('yes_card')"
+              >
+                <p>Yes Bank</p>
+              </li>
+              <li class="country-cards none"></li>
+              <li class="country-cards none"></li>
+            </ul>
+          </div>
+
+          <button
+            type="button"
+            class="slide-arrow-btn next-arrow"
+            id="next-country"
+            [class.hidden]="!canSlideNext()"
+            (click)="slideNext()"
+            aria-label="Next Banks"
+          >
+            <svg width="10" height="14" viewBox="0 0 8 12" fill="none">
+              <path d="M1.5 1.5L6 6L1.5 10.5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE EDUCATION LOAN EMI CALCULATOR (MBBS.net Section) -->
+  <section class="calculator-section limitwidth" id="calculator" aria-label="Education Loan EMI Calculator">
+    <div class="calculator-header-block">
+      <span class="calc-sub-badge">Financial Planning Tool</span>
+      <h2 class="calc-main-title">Education Loan EMI & Repayment Calculator</h2>
+      <p class="calc-main-subtitle">
+        Estimate your monthly EMI, total interest liability, and overall repayment timeline with real-time calculations.
+      </p>
+    </div>
+
+    <div class="calculator-card-layout">
+      <!-- Sliders Controls Column -->
+      <div class="calc-sliders-col">
+        <!-- 1. Loan Amount Slider -->
+        <div class="calc-control-group">
+          <div class="control-header">
+            <label for="loan-amount-slider" class="control-label">Loan Amount Needed</label>
+            <span class="control-value-badge">{{ formatCurrency(loanAmount()) }}</span>
+          </div>
+          <input
+            type="range"
+            id="loan-amount-slider"
+            class="calc-slider"
+            min="500000"
+            max="15000000"
+            step="100000"
+            [value]="loanAmount()"
+            (input)="onAmountChange($event)"
+          />
+          <div class="slider-bounds">
+            <span>₹5 Lakhs</span>
+            <span>₹75 Lakhs</span>
+            <span>₹1.50 Crore</span>
+          </div>
+          <!-- Quick Preset Chips -->
+          <div class="quick-preset-chips">
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 2000000" (click)="setLoanPreset(2000000)">₹20L</button>
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 3500000" (click)="setLoanPreset(3500000)">₹35L</button>
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 5000000" (click)="setLoanPreset(5000000)">₹50L</button>
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 7500000" (click)="setLoanPreset(7500000)">₹75L</button>
+            <button type="button" class="preset-chip" [class.active]="loanAmount() === 10000000" (click)="setLoanPreset(10000000)">₹1.0Cr</button>
+          </div>
+        </div>
+
+        <!-- 2. Interest Rate Slider -->
+        <div class="calc-control-group">
+          <div class="control-header">
+            <label for="interest-rate-slider" class="control-label">Annual Interest Rate</label>
+            <span class="control-value-badge">{{ interestRate() }}% p.a.</span>
+          </div>
+          <input
+            type="range"
+            id="interest-rate-slider"
+            class="calc-slider"
+            min="8.5"
+            max="16.0"
+            step="0.25"
+            [value]="interestRate()"
+            (input)="onRateChange($event)"
+          />
+          <div class="slider-bounds">
+            <span>8.5% (Govt PSU)</span>
+            <span>11.5% (Avg NBFC)</span>
+            <span>16.0% (Unsecured)</span>
+          </div>
+        </div>
+
+        <!-- 3. Loan Tenure Slider -->
+        <div class="calc-control-group">
+          <div class="control-header">
+            <label for="tenure-slider" class="control-label">Repayment Tenure</label>
+            <span class="control-value-badge">{{ tenureYears() }} Years ({{ tenureYears() * 12 }} Months)</span>
+          </div>
+          <input
+            type="range"
+            id="tenure-slider"
+            class="calc-slider"
+            min="3"
+            max="15"
+            step="1"
+            [value]="tenureYears()"
+            (input)="onTenureChange($event)"
+          />
+          <div class="slider-bounds">
+            <span>3 Years</span>
+            <span>10 Years</span>
+            <span>15 Years</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Summary Display Card -->
+      <div class="calc-summary-col">
+        <div class="summary-result-card">
+          <span class="result-label">Estimated Monthly EMI</span>
+          <div class="result-emi-box">
+            <span class="currency-sign">₹</span>
+            <span class="emi-value">{{ formatCurrency(monthlyEmi()).replace('₹', '').trim() }}</span>
+            <span class="per-month-text">/ month</span>
+          </div>
+
+          <div class="amortization-split-bar">
+            <div
+              class="split-segment principal-segment"
+              [style.width.%]="principalPercent()"
+              title="Principal {{ principalPercent() }}%"
+            ></div>
+            <div
+              class="split-segment interest-segment"
+              [style.width.%]="interestPercent()"
+              title="Interest {{ interestPercent() }}%"
+            ></div>
+          </div>
+
+          <div class="amortization-legend">
+            <div class="legend-item">
+              <span class="legend-dot principal-dot"></span>
+              <div class="legend-text-col">
+                <span class="legend-title">Principal Loan Amount</span>
+                <span class="legend-amount">{{ formatCurrency(loanAmount()) }} ({{ principalPercent() }}%)</span>
+              </div>
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-dot interest-dot"></span>
+              <div class="legend-text-col">
+                <span class="legend-title">Total Interest Payable</span>
+                <span class="legend-amount">{{ formatCurrency(totalInterest()) }} ({{ interestPercent() }}%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="total-payable-strip">
+            <span class="total-title">Total Repayment Amount:</span>
+            <span class="total-value">{{ formatCurrency(totalPayable()) }}</span>
+          </div>
+
+          <button type="button" class="apply-calc-btn" (click)="openEnquiryModal()">
+            <span>Apply with This Estimate</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHY MBBS.NET COMPARISON -->
+  <section class="why-gostudy-comparison limitwidth landing-gostudy-comparison">
+    <h2>
+      <span>Why MBBS.net?</span>
+    </h2>
+    <p class="first-para">
+      At MBBS.net, we ensure that financial barriers don’t hinder your dreams of studying abroad. As trusted loan partners with top banks and NBFCs, we help you secure the best interest rates on study loans.
+    </p>
+
+    <div class="gostudy-comparison">
+      <!-- Left Card: MBBS.net (Expands on click) -->
+      <div
+        class="comparison-container bg-aeroblue"
+        [class.active]="activeComparisonSide() === 'left'"
+        id="comparison_left"
+        (click)="setComparisonSide('left')"
+      >
+        <div class="comparison-brand-logo-wrap">
+          <span class="comparison-brand-logo">mbbs<span class="dot">.</span>net</span>
+        </div>
+        <ul class="gostudy-comparison-true">
+          <li>
+            <img class="black-tick-icon" src="/assets/education-loan/black-tick-icon.png" alt="Check">
+            <p>Free services with high approval chances</p>
+          </li>
+          <li>
+            <img class="black-tick-icon" src="/assets/education-loan/black-tick-icon.png" alt="Check">
+            <p>Tie-up with leading Indian banks</p>
+          </li>
+          <li>
+            <img class="black-tick-icon" src="/assets/education-loan/black-tick-icon.png" alt="Check">
+            <p>Collateral-free loan options available</p>
+          </li>
+          <li>
+            <img class="black-tick-icon" src="/assets/education-loan/black-tick-icon.png" alt="Check">
+            <p>Zero EMI during the study period</p>
+          </li>
+          <li>
+            <img class="black-tick-icon" src="/assets/education-loan/black-tick-icon.png" alt="Check">
+            <p>Flexible repayment terms: 7-12 years</p>
+          </li>
+          <li>
+            <img class="black-tick-icon" src="/assets/education-loan/black-tick-icon.png" alt="Check">
+            <p>Low interest rates of up to 9% for students</p>
+          </li>
+          <li>
+            <img class="black-tick-icon" src="/assets/education-loan/black-tick-icon.png" alt="Check">
+            <p>100% digital & paperless application process</p>
+          </li>
+          <li>
+            <img class="black-tick-icon" src="/assets/education-loan/black-tick-icon.png" alt="Check">
+            <p>Quickest loan sanction in the industry</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right Card: Others (Expands on click) -->
+      <div
+        class="comparison-container bg-grey"
+        [class.active]="activeComparisonSide() === 'right'"
+        id="comparison_right"
+        (click)="setComparisonSide('right')"
+      >
+        <div class="others-header">Others</div>
+        <ul class="gostudy-comparison-other">
+          <li>
+            <img class="black-cancel-icon" src="/assets/education-loan/black-cancel-icon.png" alt="Cross">
+            <p>Paid services with low approval chances</p>
+          </li>
+          <li>
+            <img class="black-cancel-icon" src="/assets/education-loan/black-cancel-icon.png" alt="Cross">
+            <p>Very less tie-ups with banks</p>
+          </li>
+          <li>
+            <img class="black-cancel-icon" src="/assets/education-loan/black-cancel-icon.png" alt="Cross">
+            <p>Loan options not flexible</p>
+          </li>
+          <li>
+            <img class="black-cancel-icon" src="/assets/education-loan/black-cancel-icon.png" alt="Cross">
+            <p>Expensive EMI rates</p>
+          </li>
+          <li>
+            <img class="black-cancel-icon" src="/assets/education-loan/black-cancel-icon.png" alt="Cross">
+            <p>Inflexible repayment terms</p>
+          </li>
+          <li>
+            <img class="black-cancel-icon" src="/assets/education-loan/black-cancel-icon.png" alt="Cross">
+            <p>High interest rates</p>
+          </li>
+          <li>
+            <img class="black-cancel-icon" src="/assets/education-loan/black-cancel-icon.png" alt="Cross">
+            <p>Manual & paperwork-heavy application process</p>
+          </li>
+          <li>
+            <img class="black-cancel-icon" src="/assets/education-loan/black-cancel-icon.png" alt="Cross">
+            <p>Delay in Loan Processing</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VIDEO SHOWCASE (HOW WE WORK CINEMA BANNER - MATCHING LANDING PAGE) -->
+  <section class="how-we-work-video-section limitwidth" id="how-it-works" aria-label="Education Loan Process Video">
+    <div
+      class="how-we-work-cinema-banner"
+      (click)="toggleVideo()"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="toggleVideo()"
+      (keydown.space)="toggleVideo()"
+      aria-label="Play How We Work Video"
+    >
+      <video
+        #videoPlayer
+        id="howitworksvideo"
+        [src]="videoUrl"
+        [poster]="videoPoster"
+        playsinline
+        class="background-cinema-video"
+        [attr.controls]="isVideoPlaying() ? true : null"
+        (pause)="onVideoPause()"
+        (ended)="onVideoEnded()"
+      >
+        Your browser does not support the video tag.
+      </video>
+
+      @if (!isVideoPlaying()) {
+        <div class="cinema-video-overlay">
+          <img
+            [src]="videoPoster"
+            alt="How we work video poster"
+            class="cinema-poster-fallback"
+            loading="lazy"
+          />
+          <h2 class="cinema-video-heading">
+            How we<br />work?
+          </h2>
+          <img
+            src="/images/gs-play-button.webp"
+            alt="Play Video"
+            class="cinema-play-triangle"
+          />
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- 7. STUDY ABROAD ADVISORS (MATCHING IMAGE 3) -->
+  <section class="study-abroad-advisors-section" aria-label="Study Abroad Admissions Advisors">
+    <div class="site-container">
+      <div class="section-header-wrap">
+        <h2 class="advisors-section-heading">We can help you study abroad</h2>
+      </div>
+
+      <div class="advisors-cards-track" role="list">
+        @for (advisor of advisorsList; track advisor.id) {
+          <article class="advisor-card" role="listitem">
+            <!-- Portrait photo -->
+            <img
+              [src]="advisor.image"
+              [alt]="advisor.name + ' - ' + advisor.role"
+              class="advisor-photo"
+              loading="eager"
+            />
+
+            <!-- Bottom gradient overlay containing name, verified check and WhatsApp CTA -->
+            <div class="advisor-info-overlay">
+              <div class="advisor-name-tag">
+                <span class="advisor-name">{{ advisor.name }}</span>
+                <svg
+                  class="verified-tick-icon"
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  aria-label="Verified Expert"
+                >
+                  <circle cx="12" cy="12" r="10" fill="#16a34a" />
+                  <path
+                    d="M7.5 12l3 3 6-6"
+                    stroke="#ffffff"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <!-- Chat with me WhatsApp Button -->
+              <a
+                [href]="advisor.whatsappUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="chat-with-me-btn"
+                [attr.aria-label]="'Chat with ' + advisor.name + ' on WhatsApp'"
+              >
+                <span>Chat with me</span>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. TRUST US / FREE MASTERCLASS BANNER (#e2fe54 Primary Lime Theme - Matching Image 2) -->
+  <section class="trust-masterclass-section limitwidth" aria-label="Medical Mentorship Masterclass">
+    <div class="trust-masterclass-card">
+      
+      <!-- Top-Left Corner Geometric Ribbon -->
+      <div class="card-decor decor-top-left" aria-hidden="true">
+        <svg width="68" height="68" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="0,0 68,0 0,68" fill="#ffffff" fill-opacity="0.38" />
+          <polygon points="0,0 46,0 0,46" fill="#092B2A" fill-opacity="0.12" />
+        </svg>
+      </div>
+
+      <!-- Bottom-Left Corner Geometric Ribbon -->
+      <div class="card-decor decor-bottom-left" aria-hidden="true">
+        <svg width="58" height="58" viewBox="0 0 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="0,58 58,58 0,0" fill="#ffffff" fill-opacity="0.4" />
+          <polygon points="0,58 38,58 0,20" fill="#092B2A" fill-opacity="0.12" />
+        </svg>
+      </div>
+
+      <!-- Right Edge Semi-Circular Tab Accent -->
+      <div class="card-decor decor-right" aria-hidden="true">
+        <svg width="60" height="96" viewBox="0 0 60 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M60,0 C38,18 28,32 28,48 C28,64 38,78 60,96 L60,0 Z" fill="#ffffff" fill-opacity="0.45" />
+          <path d="M60,12 C44,26 36,36 36,48 C36,60 44,70 60,84 L60,12 Z" fill="#092B2A" fill-opacity="0.1" />
+        </svg>
+      </div>
+
+      <!-- Central Editorial Content -->
+      <div class="trust-masterclass-content">
+        <h2 class="trust-masterclass-title">
+          Trust us on helping you with what you need!
+        </h2>
+
+        <button
+          type="button"
+          class="btn-masterclass"
+          (click)="openEnquiryModal()"
+          aria-haspopup="dialog"
+          aria-label="Join free Masterclass"
+        >
+          <span>Join free Masterclass</span>
+        </button>
+      </div>
+
+      <!-- High-Resolution Faculty Team Cutout -->
+      <div class="trust-faculty-wrap">
+        <img
+          src="/images/medical-mentors-team.png"
+          alt="MBBS.net Academic Doctors and Expert Medical Mentors"
+          class="trust-faculty-img"
+          loading="lazy"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 10. FAQ SECTION (Exact MBBS.NET Landing Page FAQ Design & Accordion) -->
+  <section class="landing-faq-section" id="faq" aria-labelledby="faq-heading">
+    <div class="faq-container">
+      <h2 id="faq-heading" class="faq-heading">FAQ’s</h2>
+
+      <div class="faq-card-box" role="region" aria-label="Frequently Asked Questions">
+        <div class="faq-accordion" role="list">
+          @for (faq of faqsList; track $index; let idx = $index; let last = $last) {
+            <div
+              class="faq-item"
+              [class.is-open]="isFaqOpen(idx)"
+              [class.is-last]="last"
+              role="listitem"
+            >
+              <button
+                type="button"
+                class="faq-trigger"
+                [id]="'loan-faq-trigger-' + idx"
+                [attr.aria-expanded]="isFaqOpen(idx)"
+                [attr.aria-controls]="'loan-faq-panel-' + idx"
+                (click)="toggleFaq(idx)"
+                (keydown)="onFaqTriggerKeyDown($event, idx)"
+              >
+                <span class="faq-question">{{ faq.question }}</span>
+                <span class="faq-toggle-icon" aria-hidden="true">
+                  <span class="icon-line icon-h"></span>
+                  <span
+                    class="icon-line icon-v"
+                    [class.is-hidden]="isFaqOpen(idx)"
+                  ></span>
+                </span>
+              </button>
+
+              <div
+                class="faq-panel"
+                [id]="'loan-faq-panel-' + idx"
+                role="region"
+                [attr.aria-labelledby]="'loan-faq-trigger-' + idx"
+                [class.is-expanded]="isFaqOpen(idx)"
+              >
+                <div class="faq-answer-inner">
+                  <p class="faq-answer-text">{{ faq.answer }}</p>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. LOCATION AND CONTACT US SECTION (Matching MBBS.NET Landing Page) -->
+  <app-contact-location-map id="contact" />
+
+</div>
+
+<!-- 11. ENQUIRY CALLBACK MODAL (Matching Image 2 / Masterclass Pop-up) -->
+@if (isEnquiryModalOpen()) {
+  <div
+    class="expert-modal-backdrop"
+    (click)="closeEnquiryModal()"
+    role="presentation"
+  >
+    <div
+      class="expert-modal-dialog masterclass-modal-card"
+      (click)="$event.stopPropagation()"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="education-loan-modal-heading"
+    >
+      <!-- Modal Close Button (×) -->
+      <button
+        type="button"
+        class="modal-close-btn"
+        (click)="closeEnquiryModal()"
+        aria-label="Close dialog"
+      >
+        &times;
+      </button>
+
+      <div class="modal-grid">
+        <!-- LEFT BANNER: Festive Green with Celebration, Confetti & 3D Graduation Cap -->
+        <div class="modal-banner-col">
+          <!-- Falling Celebration Confetti -->
+          <div class="confetti-container" aria-hidden="true">
+            <span class="confetti c1"></span>
+            <span class="confetti c2"></span>
+            <span class="confetti c3"></span>
+            <span class="confetti c4"></span>
+            <span class="confetti c5"></span>
+            <span class="confetti c6"></span>
+            <span class="confetti c7"></span>
+            <span class="confetti c8"></span>
+          </div>
+
+          <h2 class="modal-banner-title">
+            Save<br />
+            big on your<br />
+            application<br />
+            fees!
+          </h2>
+
+          <!-- 3D Graduation Cap Art (Matching Reference Image) -->
+          <div class="grad-cap-art" aria-hidden="true">
+            <img
+              src="/images/grad-cap-3d-clean.png"
+              alt="Graduation celebration"
+              class="grad-cap-3d-img"
+            />
+          </div>
+        </div>
+
+        <!-- RIGHT FORM: White Form Column -->
+        <div class="modal-form-col">
+          <!-- Brand Logo -->
+          <div class="modal-brand-header">
+            <div class="modal-brand-logo">
+              <img
+                src="/images/app-logo.png"
+                alt="MBBS Logo"
+                class="modal-brand-logo-img"
+              />
+              <span class="brand-text">Mbbs<span class="brand-dot">.net</span></span>
+            </div>
+          </div>
+
+          <!-- Main Heading -->
+          <h3 id="education-loan-modal-heading" class="modal-lead-heading">
+            We are just a call away from making your <strong>dreams into reality!!</strong>
+          </h3>
+
+          @if (!enquirySubmitted()) {
+            <form class="callback-form" (submit)="submitEnquiry($event)">
+              <div class="phone-input-group" [class.has-error]="enquiryError()">
+                <span class="country-prefix-pill">+91</span>
+                <input
+                  type="tel"
+                  class="mobile-input-field"
+                  placeholder="Mobile Number"
+                  maxlength="10"
+                  name="mobile"
+                  [ngModel]="mobileNumber()"
+                  (ngModelChange)="onMobileInput($event)"
+                  autocomplete="tel"
+                  aria-label="Mobile Number"
+                />
+              </div>
+
+              @if (enquiryError()) {
+                <p class="form-error-msg" role="alert">{{ enquiryError() }}</p>
+              }
+
+              <button type="submit" class="callback-submit-btn" [disabled]="isSubmitting()">
+                @if (isSubmitting()) {
+                  <span>Submitting...</span>
+                } @else {
+                  <span>Request Callback</span>
+                }
+              </button>
+            </form>
+          } @else {
+            <div class="callback-success-card">
+              <div class="success-icon-wrap" aria-hidden="true">&#10003;</div>
+              <h4 class="success-title">Callback Requested!</h4>
+              <p class="success-desc">
+                An MBBS.net <strong>Education Loan</strong> specialist will call you shortly on <strong>+91 {{ mobileNumber() }}</strong>.
+              </p>
+            </div>
+          }
+
+          <!-- Secondary Contact Section (Scan to Chat + Hotline) -->
+          <div class="secondary-contact-wrap">
+            <!-- Scan to Chat QR -->
+            <div class="scan-chat-block">
+              <span class="chat-label">SCAN TO CHAT</span>
+              <a
+                href="https://wa.me/917810028959?text=Hi%20MBBS.net%20advisors,%20I%20would%20like%20guidance%20for%20Education%20Loans"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="qr-code-link"
+                aria-label="Scan or click QR code to chat with an education loan specialist on WhatsApp (+91 78100 28959)"
+                title="Click or scan to chat on WhatsApp (+91 78100 28959)"
+              >
+                <svg viewBox="0 0 29 29" class="qr-svg" shape-rendering="crispEdges" aria-hidden="true">
+                  <path fill="#ffffff" d="M0 0h29v29H0z"/>
+                  <path stroke="#000000" stroke-width="1" d="M2 2.5h7m4 0h1m1 0h2m3 0h7M2 3.5h1m5 0h1m1 0h1m7 0h1m1 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m2 0h1m1 0h4m3 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 9.5h1m3 0h1M2 10.5h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m7 0h1m2 0h1M3 11.5h1m1 0h1m3 0h2m8 0h2m5 0h1M2 12.5h1m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m2 0h3M5 13.5h1m1 0h1m5 0h1m3 0h1m7 0h1M2 14.5h2m1 0h1m2 0h2m4 0h2m4 0h2m1 0h1m1 0h2M3 15.5h1m2 0h1m2 0h2m1 0h3m1 0h2m1 0h2m2 0h1m2 0h1M2 16.5h1m2 0h2m1 0h1m1 0h1m1 0h3m4 0h1m1 0h1m2 0h3M3 17.5h3m1 0h1m2 0h2m2 0h2m2 0h3m1 0h1m2 0h1M2 18.5h1m2 0h1m1 0h2m4 0h1m2 0h8M10 19.5h4m3 0h2m3 0h2m1 0h2M2 20.5h7m3 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M2 21.5h1m5 0h1m4 0h1m3 0h2m3 0h2m1 0h2M2 22.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h6m1 0h1M2 23.5h1m1 0h3m1 0h1m2 0h1m1 0h3m5 0h5M2 24.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m3 0h1m3 0h1M2 25.5h1m5 0h1m3 0h1m1 0h5m1 0h1m1 0h2m1 0h1M2 26.5h7m1 0h4m2 0h6m3 0h2"/>
+                </svg>
+              </a>
+            </div>
+
+            <!-- Phone Reach Block -->
+            <div class="phone-reach-block">
+              <span class="reach-label">You can always reach us on</span>
+              <a href="tel:+917810028959" class="reach-number">+91 78100 28959</a>
+            </div>
+          </div>
+
+          <!-- Legal Disclaimer -->
+          <p class="modal-legal-copy">
+            By continuing, you agree to our
+            <a routerLink="/terms-and-conditions" (click)="closeEnquiryModal()">terms</a> and
+            <a routerLink="/privacy-policy" (click)="closeEnquiryModal()">privacy policy</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+}
